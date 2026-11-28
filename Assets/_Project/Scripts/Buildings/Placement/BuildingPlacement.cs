@@ -26,6 +26,7 @@ public class BuildingPlacement : MonoBehaviour
     private SegmentStorage segmentStorage;
 
     public bool isPlacing => currentPreview != null;
+    private bool lockDragging = true;
 
 
     public void Start()
@@ -92,6 +93,11 @@ public class BuildingPlacement : MonoBehaviour
     {
         isDragging = false;
 
+        if (lockDragging == false)
+        {
+            return;
+        }
+
         if (currentPreview == null)
         {
             return;
@@ -117,6 +123,11 @@ public class BuildingPlacement : MonoBehaviour
 
     public void OnTouchMoved(Vector2 pos) //Ein Ray von der camera zur Fingerposition erzeugen, wenn der MeshCollider der Baufläche getroffen wird, den Trefferpunkt in GridKoordinaten umrechen. Das Objekt dann auf diese GridKoordianten setzen
     {
+        if (lockDragging == false)
+        {
+            return;
+        }
+
         if (currentPreview == null || isDragging == false)
         {
             return;
@@ -205,6 +216,12 @@ public class BuildingPlacement : MonoBehaviour
         {
             placementPanel.SetActive(false);
         }
+    }
+
+    public void LockDragging(bool b)
+    {
+        b = lockDragging;
+        isDragging = false;
     }
 
     private void OnDisable() //Events wieder abmelden und alle werte resetten

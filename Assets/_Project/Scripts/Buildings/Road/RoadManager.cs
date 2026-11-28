@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.Mathematics;
+using UnityEditor;
 using UnityEngine;
 
 public class RoadManager : MonoBehaviour
@@ -30,14 +31,8 @@ public class RoadManager : MonoBehaviour
     private Vector2Int endPosition;
     private Vector2Int constructionDirection;
 
-    private List<Vector2Int> previews;
-    private List<Vector2Int> planedWayPoints;
-
-    private GameObject rightArrow;
-    private GameObject leftArrow;
-    private GameObject topArrow;
-    private GameObject bottomArrow;
-
+    public Dictionary<Vector2Int, BuildingModel> previews = new Dictionary<Vector2Int, BuildingModel>();
+    private List<Vector2Int> cells = new List<Vector2Int>();
 
     public void OnEnable()
     {
@@ -151,33 +146,149 @@ public class RoadManager : MonoBehaviour
             {
                if (hit.collider.gameObject.TryGetComponent<ArrowDirection>(out ArrowDirection arrowDirection))
                {
+                    placement.LockDragging(false);
                     constructionDirection = arrowDirection.direction;
                     int x = grid.WorldToGridPosition(placement.currentPreview.transform.position).x;
                     int z = grid.WorldToGridPosition(placement.currentPreview.transform.position).z;
                     startPos = new Vector2Int(x, z);
                     currentBuildingState = BuildingState.DRAGING;
+                    
                     break;
                }
             }
         }  
     }
 
-    public void OnArrowDragged(Vector2 pos)
+    public void OnArrowDragged(Vector2 pos) //Jede Zelle über die Gedraggd wurde im Grid ermitteln und dann die Strecke berechnen
     {
         Ray ray = mainCamera.ScreenPointToRay(pos);
 
-        if(meshCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))
+        if (meshCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))
         {
             (int x, int z) = grid.WorldToGridPosition(hitInfo.point);
-            
+
+            if (currentBuildingState == BuildingState.DRAGING)
+            {
+                DistanceCalculation(x, z);
+            }
         }
     }
 
     public void OnArrowRelease(Vector2 pos)
     {
+        if (currentBuildingState == BuildingState.DRAGING)
+        {
+            currentBuildingState = BuildingState.CONFIRMING;
+        }
+        
+    }
 
+    public void DistanceCalculation(int x, int z) //Berechnet die Distance zwischen der StartZelle und der aktuellen letzten Zelle. So lassen sich alle  Zellen bestimmen über die Gedragt wird
+    {
+        cells.Clear();
+        endPosition = new Vector2Int(x, z);
+        Vector2Int difference = new Vector2Int(endPosition.x - startPos.x, endPosition.y - startPos.y);
+        int stepCount = 0;
 
-        endPosition = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.y));
+        if (constructionDirection.x > 0)
+        {
+            stepCount = difference.x;
+        }
+        else if (constructionDirection.x < 0)
+        {
+            stepCount = -difference.x;
+        }
+        else if (constructionDirection.y > 0)
+        {
+            stepCount = difference.y;
+        }
+        else if (constructionDirection.y < 0)
+        {
+            stepCount = -difference.y;
+        }
+
+        if (stepCount < 0)
+        {
+            stepCount = 0;
+        }
+
+        for (int i = 1; i <= stepCount; i++)
+        {
+           Vector2Int cell = startPos + constructionDirection * i;
+           Vector3 worldPos = grid.GridToWorldCenterPosition(cell.x, cell.y);
+
+           List<Vector3> positions = new List<Vector3> {worldPos};
+
+            if (grid.CanBuild(positions) == false)
+            {
+                break;
+            }
+
+            cells.Add(cell);
+        }
+
+        UpdatePreview(cells);
+    }
+
+    public void UpdatePreview(List<Vector2Int> markedCells)
+    {
+        List<Vector2Int> cellsToRemove = new List<Vector2Int>();
+
+        foreach(var entry in previews)
+        {
+            if (markedCells.Contains(entry.Key) == false)
+            {
+                cellsToRemove.Add(entry.Key);
+            }
+        }
+
+        foreach (Vector2Int cell in cellsToRemove)
+        {
+            BuildingModel preview = previews[cell];
+
+            if (preview != null)
+            {
+                preview.gameObject.SetActive(false);
+                Destroy(preview.gameObject);
+            }
+
+            previews.Remove(cell);
+        }
+
+        foreach(Vector2Int cell in markedCells)
+        {
+            if (previews.ContainsKey(cell) == true)
+            {
+                continue;
+            }
+
+            Vector3 worldPos = grid.GridToWorldCenterPosition(cell.x, cell.y);
+            BuildingModel preview = Instantiate(currentBuilding, worldPos, grid.transform.rotation, placement.currentPreview.transform.parent);
+
+            preview.BeginPreview();
+
+            if (preview.TryGetComponent<RoadDirection>(out var arrows) == true)
+            {
+                arrows.DeactivateArrows();
+            }
+
+            previews.Add(cell, preview);
+        }
+    }
+
+   private void ClearPreviews()
+    {
+        foreach (var key in new List<Vector2Int>(previews.Keys))
+        {
+            BuildingModel preview = previews[key];
+            preview.gameObject.SetActive(false);
+            Destroy(preview);
+        }
+
+        previews.Clear();
+        cells.Clear();
+        currentBuildingState = BuildingState.IDLE;
+        placement.LockDragging(true);
     }
 
     public void OnDisable()
