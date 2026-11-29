@@ -17475,7 +17475,7 @@ MonoBehaviour:
   buildingUI: {fileID: 1338792684}
   placement: {fileID: 869379425}
   mainCamera: {fileID: 1904973879}
-  meshCollider: {fileID: 0}
+  material: {fileID: 2100000, guid: 6fc23b2874cc70f48ac8f3878bf0740b, type: 2}
 --- !u!1 &392826507
 GameObject:
   m_ObjectHideFlags: 0

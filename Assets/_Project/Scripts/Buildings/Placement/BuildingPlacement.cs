@@ -22,11 +22,13 @@ public class BuildingPlacement : MonoBehaviour
     private ResourceData buildingResource;
     private bool isDragging;
     public GridManager grid {  get; private set; }
-    private MeshCollider meshCollider;
+    public MeshCollider meshCollider { get; private set; }
     private SegmentStorage segmentStorage;
 
     public bool isPlacing => currentPreview != null;
     private bool lockDragging = true;
+
+    public event Action OnBreakUpBuilding;
 
 
     public void Start()
@@ -75,6 +77,7 @@ public class BuildingPlacement : MonoBehaviour
 
     private void CanclePlacement() //Bricht den Bau vorgang ab und schliest die UI
     {
+        OnBreakUpBuilding?.Invoke();
         ClearPreview();
         buildingUI.BuildingFinished();
     }
@@ -220,7 +223,7 @@ public class BuildingPlacement : MonoBehaviour
 
     public void LockDragging(bool b)
     {
-        b = lockDragging;
+        lockDragging = b;
         isDragging = false;
     }
 

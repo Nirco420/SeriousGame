@@ -20,7 +20,8 @@ public class RoadManager : MonoBehaviour
     [SerializeField] private BuildingUI buildingUI;
     [SerializeField] private BuildingPlacement placement;
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private MeshCollider meshCollider;
+    [SerializeField] private Material material;
+    private MeshCollider meshCollider;
     
     
     private RoadDirection roadDirection;
@@ -40,6 +41,7 @@ public class RoadManager : MonoBehaviour
         input.OnFingerBegan += OnArrowTouchStart;
         input.OnFingerMoved += OnArrowDragged;
         input.OnFingerEnded += OnArrowRelease;
+        placement.OnBreakUpBuilding += ClearPreviews;
     }
 
     public void Awake()
@@ -68,7 +70,9 @@ public class RoadManager : MonoBehaviour
 
     private void OnRoadStartBuilding(BuildingModel road) //Wenn ein Weg ausgewählt wird, dann event Triggern und State aktualisieren
     {
+        ClearPreviews();
         currentBuilding = road;
+
 
         if (currentBuilding.BuildingData.type == BuildingData.BuildingType.ROAD)
         {
@@ -86,6 +90,7 @@ public class RoadManager : MonoBehaviour
 
 
         grid = placement.grid;
+        meshCollider = placement.meshCollider;
         roadDirection = placement.currentPreview.GetComponent<RoadDirection>();
         (int x, int z) = grid.WorldToGridPosition(placement.currentPreview.transform.position);
         if (grid.CanBuild(placement.currentPreview.GetAllBuildingPositions()) == true && placement.currentPreview.BuildingData.type == BuildingData.BuildingType.ROAD)
@@ -183,7 +188,7 @@ public class RoadManager : MonoBehaviour
         
     }
 
-    public void DistanceCalculation(int x, int z) //Berechnet die Distance zwischen der StartZelle und der aktuellen letzten Zelle. So lassen sich alle  Zellen bestimmen über die Gedragt wird
+    public void DistanceCalculation(int x, int z) //Berechnet die Distance zwischen der StartZelle und der aktuellen letzten Zelle. So lassen sich alle Zellen bestimmen über die Gedragt wird
     {
         cells.Clear();
         endPosition = new Vector2Int(x, z);
@@ -266,6 +271,7 @@ public class RoadManager : MonoBehaviour
             BuildingModel preview = Instantiate(currentBuilding, worldPos, grid.transform.rotation, placement.currentPreview.transform.parent);
 
             preview.BeginPreview();
+            preview.SetPreviewMaterial(material);
 
             if (preview.TryGetComponent<RoadDirection>(out var arrows) == true)
             {
@@ -276,7 +282,7 @@ public class RoadManager : MonoBehaviour
         }
     }
 
-   private void ClearPreviews()
+    private void ClearPreviews()
     {
         foreach (var key in new List<Vector2Int>(previews.Keys))
         {
@@ -291,12 +297,54 @@ public class RoadManager : MonoBehaviour
         placement.LockDragging(true);
     }
 
+    public bool PlaceRoads(SegmentStorage storage)
+    {
+        if(placement.currentPreview == null)
+        {
+            return false;
+        }
+
+        List<BuildingModel> roads = new List<BuildingModel> { placement.currentPreview};
+
+        roads.AddRange(previews.Values);
+
+        foreach(BuildingModel road in roads)
+        {
+            if (road == null || grid.CanBuild(road.GetAllBuildingPositions()) == false)
+            {
+                return false;
+            }
+        }
+
+        foreach(BuildingModel road in roads)
+        {
+            if (road.CompletePlacement(grid, storage) == false)
+            {
+                return false;
+            }
+
+            if(road.TryGetComponent<RoadDirection>(out var arrows))
+            {
+                arrows.DeactivateArrows();
+            }
+        }
+
+        previews.Clear();
+        cells.Clear();
+        currentBuildingState = BuildingState.IDLE;
+
+        return true;
+    }
+
     public void OnDisable()
     {
         buildingUI.OnBuildingSelected -= OnRoadStartBuilding;
         input.OnFingerMoved -= OnArrowDragged;
         input.OnFingerBegan -= OnArrowTouchStart;
         input.OnFingerEnded -= OnArrowRelease;
+        placement.OnBreakUpBuilding -= ClearPreviews;
+
+        ClearPreviews();
     }
 
 
