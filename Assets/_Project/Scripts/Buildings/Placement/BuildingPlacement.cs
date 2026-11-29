@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,14 +18,20 @@ public class BuildingPlacement : MonoBehaviour
     [SerializeField] private Button cancelButton;
     [SerializeField] private Button rotateButton; 
 
-    private BuildingModel currentPreview;
+    public BuildingModel currentPreview {  get; private set; }
     private ResourceData buildingResource;
     private bool isDragging;
-    private GridManager grid;
-    private MeshCollider meshCollider;
+    public GridManager grid {  get; private set; }
+    public MeshCollider meshCollider { get; private set; }
     private SegmentStorage segmentStorage;
 
     public bool isPlacing => currentPreview != null;
+    private bool lockDragging = true;
+
+    public event Action OnBreakUpBuilding;
+
+    public Func<SegmentStorage, bool> placementHandler;
+    public int placementCount = 1;
 
 
     public void Start()
@@ -55,9 +62,9 @@ public class BuildingPlacement : MonoBehaviour
 
         bool canBuild = grid.CanBuild(currentPreview.GetAllBuildingPositions()); //Bool speichern um Buttons darüber zu steuern
         
-        BuildingData data = currentPreview.Data;
+        BuildingData data = currentPreview.BuildingData;
 
-        canBuild = canBuild && mainStorrage.HasResources(data.cost, data.costResource);
+        canBuild = canBuild && mainStorrage.HasResources(data.cost * placementCount, data.costResource);
 
         confirmButton.interactable = canBuild;
 
@@ -73,6 +80,7 @@ public class BuildingPlacement : MonoBehaviour
 
     private void CanclePlacement() //Bricht den Bau vorgang ab und schliest die UI
     {
+        OnBreakUpBuilding?.Invoke();
         ClearPreview();
         buildingUI.BuildingFinished();
     }
@@ -90,6 +98,11 @@ public class BuildingPlacement : MonoBehaviour
     public void OnTouchBegan(Vector2 pos) //Erzeugt einen Ray von der Camera zum Objekt. Wenn einer der Objektcollider getroffen wurde, dann treffer position übergeben
     {
         isDragging = false;
+
+        if (lockDragging == false)
+        {
+            return;
+        }
 
         if (currentPreview == null)
         {
@@ -116,6 +129,11 @@ public class BuildingPlacement : MonoBehaviour
 
     public void OnTouchMoved(Vector2 pos) //Ein Ray von der camera zur Fingerposition erzeugen, wenn der MeshCollider der Baufläche getroffen wird, den Trefferpunkt in GridKoordinaten umrechen. Das Objekt dann auf diese GridKoordianten setzen
     {
+        if (lockDragging == false)
+        {
+            return;
+        }
+
         if (currentPreview == null || isDragging == false)
         {
             return;
@@ -164,24 +182,35 @@ public class BuildingPlacement : MonoBehaviour
             return;
         }
 
-        BuildingData data = currentPreview.Data;
+        BuildingData data = currentPreview.BuildingData;
+        int totalCost = data.cost * placementCount;
 
-
-        if (mainStorrage.HasResources(data.cost, data.costResource) == false)
-        {
-            return;
-
-        }
-
-        // Das Modell registriert sich und verwendet seine eigenen Gebäudedaten.
-        if (!currentPreview.CompletePlacement(grid, segmentStorage))
+        if (mainStorrage.HasResources(totalCost, data.costResource) == false)
         {
             return;
         }
 
-        mainStorrage.RemoveResource(data.cost, data.costResource);
+        bool success;
+
+        if(placementHandler  != null)
+        {
+            success = placementHandler(segmentStorage);
+        }
+        else
+        {
+            success = currentPreview.CompletePlacement(grid, segmentStorage);
+        }
+
+        if (success == false)
+        {
+            return;
+        }
+
+        mainStorrage.RemoveResource(totalCost, data.costResource);
 
         // Dieselbe Instanz bleibt bestehen.
+        placementHandler = null;
+        placementCount = 1;
         currentPreview = null;
         isDragging = false;
         buildingUI.BuildingFinished();
@@ -204,6 +233,12 @@ public class BuildingPlacement : MonoBehaviour
         {
             placementPanel.SetActive(false);
         }
+    }
+
+    public void LockDragging(bool b)
+    {
+        lockDragging = b;
+        isDragging = false;
     }
 
     private void OnDisable() //Events wieder abmelden und alle werte resetten
