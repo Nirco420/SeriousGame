@@ -76,6 +76,7 @@ public class RoadManager : MonoBehaviour
 
         if (currentBuilding.BuildingData.type == BuildingData.BuildingType.ROAD)
         {
+            placement.placementHandler = PlaceRoads;
             currentBuildingState = BuildingState.PLACING;
         }
         
@@ -166,6 +167,11 @@ public class RoadManager : MonoBehaviour
 
     public void OnArrowDragged(Vector2 pos) //Jede Zelle über die Gedraggd wurde im Grid ermitteln und dann die Strecke berechnen
     {
+        if (currentBuildingState != BuildingState.DRAGING)
+        {
+            return;
+        }
+
         Ray ray = mainCamera.ScreenPointToRay(pos);
 
         if (meshCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))
@@ -280,6 +286,7 @@ public class RoadManager : MonoBehaviour
 
             previews.Add(cell, preview);
         }
+        placement.placementCount = previews.Count +1;
     }
 
     private void ClearPreviews()
@@ -288,7 +295,7 @@ public class RoadManager : MonoBehaviour
         {
             BuildingModel preview = previews[key];
             preview.gameObject.SetActive(false);
-            Destroy(preview);
+            Destroy(preview.gameObject);
         }
 
         previews.Clear();
@@ -332,6 +339,9 @@ public class RoadManager : MonoBehaviour
         previews.Clear();
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
+
+        placement.placementHandler = null;
+        placement.placementCount = 1;
 
         return true;
     }

@@ -30,6 +30,9 @@ public class BuildingPlacement : MonoBehaviour
 
     public event Action OnBreakUpBuilding;
 
+    public Func<SegmentStorage, bool> placementHandler;
+    public int placementCount = 1;
+
 
     public void Start()
     {
@@ -61,7 +64,7 @@ public class BuildingPlacement : MonoBehaviour
         
         BuildingData data = currentPreview.BuildingData;
 
-        canBuild = canBuild && mainStorrage.HasResources(data.cost, data.costResource);
+        canBuild = canBuild && mainStorrage.HasResources(data.cost * placementCount, data.costResource);
 
         confirmButton.interactable = canBuild;
 
@@ -180,23 +183,34 @@ public class BuildingPlacement : MonoBehaviour
         }
 
         BuildingData data = currentPreview.BuildingData;
+        int totalCost = data.cost * placementCount;
 
-
-        if (mainStorrage.HasResources(data.cost, data.costResource) == false)
-        {
-            return;
-
-        }
-
-        // Das Modell registriert sich und verwendet seine eigenen Gebäudedaten.
-        if (!currentPreview.CompletePlacement(grid, segmentStorage))
+        if (mainStorrage.HasResources(totalCost, data.costResource) == false)
         {
             return;
         }
 
-        mainStorrage.RemoveResource(data.cost, data.costResource);
+        bool success;
+
+        if(placementHandler  != null)
+        {
+            success = placementHandler(segmentStorage);
+        }
+        else
+        {
+            success = currentPreview.CompletePlacement(grid, segmentStorage);
+        }
+
+        if (success == false)
+        {
+            return;
+        }
+
+        mainStorrage.RemoveResource(totalCost, data.costResource);
 
         // Dieselbe Instanz bleibt bestehen.
+        placementHandler = null;
+        placementCount = 1;
         currentPreview = null;
         isDragging = false;
         buildingUI.BuildingFinished();
