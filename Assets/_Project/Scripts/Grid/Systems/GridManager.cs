@@ -139,12 +139,21 @@ public class GridManager : MonoBehaviour
     {
         return transform.TransformPoint(new Vector3((x + 0.5f) * cellSize, 0f, (z + 0.5f) * cellSize));
     }
+
+    public BuildingModel GetBuilding(int x, int z)
+    {
+        if (IsReady == false || x < 0 || x >= width || z < 0 || z >= height)
+        {
+            return null;
+        }
+        return grid[x, z].building;
+    }
 }
 
 public class BuildingGridCell
 {
 
-    private BuildingModel building;
+    public BuildingModel building {  get; private set; }
 
     private bool isBuildable;
 

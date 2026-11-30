@@ -97,10 +97,12 @@ public class RoadManager : MonoBehaviour
         if (grid.CanBuild(placement.currentPreview.GetAllBuildingPositions()) == true && placement.currentPreview.BuildingData.type == BuildingData.BuildingType.ROAD)
         {
             CreateArrows(x, z);
+            UpdateRoadConnection();
         }
         else
         {
             roadDirection.DeactivateArrows();
+
         }
 
     }
@@ -287,6 +289,7 @@ public class RoadManager : MonoBehaviour
             previews.Add(cell, preview);
         }
         placement.placementCount = previews.Count +1;
+        UpdateRoadConnection();
     }
 
     private void ClearPreviews()
@@ -346,6 +349,32 @@ public class RoadManager : MonoBehaviour
         return true;
     }
 
+    private void UpdateRoadConnection()
+    {
+        if (placement.currentPreview == null)
+        {
+            return;
+        }
+
+        List <Vector2Int> markedCells = new List<Vector2Int>(cells);
+
+        (int x, int z) = grid.WorldToGridPosition(placement.currentPreview.transform.position);
+
+        markedCells.Add(new Vector2Int(x, z));
+
+        if (placement.currentPreview.TryGetComponent<RoadConnection>(out var startConnection))
+        {
+            startConnection.UpadeteConnections(grid, markedCells);
+        }
+
+        foreach(BuildingModel preview in previews.Values)
+        {
+            if (preview.TryGetComponent<RoadConnection>(out var connection))
+            {
+                connection.UpadeteConnections(grid, markedCells);
+            }
+        }
+    }
     public void OnDisable()
     {
         buildingUI.OnBuildingSelected -= OnRoadStartBuilding;
