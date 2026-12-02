@@ -23516,7 +23516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0510012323b3a74bbad09cac3ab461a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainStorrage
-  startWood: 10
+  startWood: 100
   startWheed: 10
   startFlachs: 10
   startGold: 10
@@ -38102,6 +38102,7 @@ MonoBehaviour:
   confirmButton: {fileID: 1013731412}
   cancelButton: {fileID: 1013731414}
   rotateButton: {fileID: 1013731413}
+  placementCount: 1
 --- !u!4 &869379426
 Transform:
   m_ObjectHideFlags: 0
