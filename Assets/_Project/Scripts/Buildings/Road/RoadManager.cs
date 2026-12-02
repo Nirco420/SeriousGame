@@ -339,6 +339,7 @@ public class RoadManager : MonoBehaviour
             }
         }
 
+        UpdatePlacedRoadConnections(roads);
         previews.Clear();
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
@@ -375,6 +376,35 @@ public class RoadManager : MonoBehaviour
             }
         }
     }
+
+    private void UpdatePlacedRoadConnections(List<BuildingModel> roads)
+    {
+        List<Vector2Int> markedCells = new List<Vector2Int>();
+
+        foreach (BuildingModel road in roads)
+        {
+            (int x, int z) = grid.WorldToGridPosition(road.transform.position);
+
+            Vector2Int[] cellsToUpdate = { new Vector2Int(x, z), new Vector2Int(x + 1, z), new Vector2Int(x - 1, z), new Vector2Int(x, z + 1), new Vector2Int(x, z - 1) };
+
+            foreach (Vector2Int cell in cellsToUpdate)
+            {
+                BuildingModel building = grid.GetBuilding(cell.x, cell.y);
+
+                if (building == null || building.BuildingData.type != BuildingData.BuildingType.ROAD)
+                {
+                    continue;
+                }
+
+                if (building.TryGetComponent<RoadConnection>(out var connection))
+                {
+                    connection.UpadeteConnections(grid, markedCells);
+                }
+
+            }
+        }
+    }
+
     public void OnDisable()
     {
         buildingUI.OnBuildingSelected -= OnRoadStartBuilding;

@@ -7,12 +7,15 @@ public class RoadConnection : MonoBehaviour
 {
     private Mesh currentMesh;
 
-    private Mesh onePiece;
-    private Mesh endPiece;
-    private Mesh straight;
-    private Mesh curve;
-    private Mesh tintersection;
-    private Mesh intersection;
+    [SerializeField] private Mesh onePiece;
+    [SerializeField] private Mesh endPiece;
+    [SerializeField] private Mesh straight;
+    [SerializeField] private Mesh curve;
+    [SerializeField] private Mesh tintersection;
+    [SerializeField] private Mesh intersection;
+
+    [SerializeField] private MeshFilter meshFilter;
+    [SerializeField] private Transform roatationPivot;
 
 
     private BuildingGridCell cell;
@@ -68,22 +71,102 @@ public class RoadConnection : MonoBehaviour
 
     public void UpadateModel(int connectionCount)
     {
+        float angle = 0f;
+
         switch (connectionCount)
         {
             case 0:
+
+                currentMesh = onePiece;
+
                 break;
 
             case 1:
-                break;
+
+                currentMesh = endPiece;
+
+                if (leftConnected == true)
+                {
+                    angle = 0f;
+                }
+                else if (upperConnected == true)
+                {
+                    angle = 90f;
+                }
+                else if(rightConnected == true)
+                {
+                    angle = 180f;
+                }
+                else if(downConnected == true)
+                {
+                    angle = 270f;
+                }
+
+                    break;
 
             case 2:
-                break;
+               if (rightConnected == true && leftConnected == true)
+               {
+                    currentMesh = straight;
+                    angle = 0f;
+               }
+               else if(upperConnected == true && downConnected == true)
+               {
+                    currentMesh = straight;
+                    angle = 90f;
+               }
+               else
+               {
+                    currentMesh = curve;
+
+                    if (rightConnected == true && upperConnected == true)
+                    {
+                        angle = 0f;
+                    }
+                    else if (rightConnected == true && downConnected == true)
+                    {
+                        angle = 90f;
+                    }
+                    else if (leftConnected == true && downConnected == true)
+                    {
+                        angle = 180f;
+                    }
+                    else if (leftConnected == true && upperConnected == true)
+                    {
+                        angle = 270f;
+                    }
+               }
+
+                    break;
 
             case 3:
-                break;
+
+                currentMesh = tintersection;
+
+                if (downConnected == false) 
+                {
+                    angle = 0f;
+                }
+                else if (leftConnected == false)
+                {
+                    angle = 90f;
+                }
+                else if (upperConnected == false)
+                {
+                    angle = 180f;
+                }
+                else if (rightConnected == false)
+                {
+                    angle = 270f;
+                } 
+
+                    break;
 
             case 4:
+                currentMesh = intersection;
                 break;
         }
+        meshFilter.sharedMesh = currentMesh;
+        roatationPivot.localRotation = Quaternion.Euler(0f, angle, 0f);
     }
 }
