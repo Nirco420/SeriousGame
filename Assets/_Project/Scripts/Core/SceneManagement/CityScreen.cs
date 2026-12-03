@@ -11,7 +11,6 @@ public class CityScreen : MonoBehaviour
     [SerializeField] private SplineAnimate splineAnimate;
     [SerializeField] private Collider cityCollider;
 
-    private bool isMoving;
 
     
     private void OnEnable()
@@ -26,22 +25,17 @@ public class CityScreen : MonoBehaviour
         if (cityCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))
         {
             StartCoroutine(StartCamera());
-            isMoving = true;
+            Debug.Log("Stadt wurde getippt");
         }
     }
 
     public IEnumerator StartCamera()
     {
-        if (isMoving == true)
-        {
-            yield return null;
-        }
-
         splineAnimate.MaxSpeed = speed;
 
         while (splineAnimate.NormalizedTime < 1)
         {
-            splineAnimate.NormalizedTime = Mathf.MoveTowards(splineAnimate.NormalizedTime, 0f, Time.deltaTime / splineAnimate.Duration);
+            splineAnimate.NormalizedTime = Mathf.MoveTowards(splineAnimate.NormalizedTime, 1f, Time.deltaTime / splineAnimate.Duration);
             yield return null;
         }
         yield return null;
