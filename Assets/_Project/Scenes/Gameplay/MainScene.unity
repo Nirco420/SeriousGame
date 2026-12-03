@@ -38102,6 +38102,7 @@ MonoBehaviour:
   confirmButton: {fileID: 1013731412}
   cancelButton: {fileID: 1013731414}
   rotateButton: {fileID: 1013731413}
+  placementCount: 1
 --- !u!4 &869379426
 Transform:
   m_ObjectHideFlags: 0
@@ -77736,6 +77737,7 @@ GameObject:
   - component: {fileID: 1904973880}
   - component: {fileID: 1904973879}
   - component: {fileID: 1904973878}
+  - component: {fileID: 1904973881}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -77817,6 +77819,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 28.44, y: 0, z: 0}
+--- !u!114 &1904973881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904973877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29a074d529cf945029ef7cf40540c9df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineAnimate
+  m_Target: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_LoopMode: 1
+  m_Method: 0
+  m_Duration: 1
+  m_MaxSpeed: 10
+  m_EasingMode: 0
+  m_AlignmentMode: 1
+  m_ObjectForwardAxis: 2
+  m_ObjectUpAxis: 1
+  m_StartOffset: 0
 --- !u!1 &1906956289
 GameObject:
   m_ObjectHideFlags: 0
