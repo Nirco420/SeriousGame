@@ -1114,6 +1114,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2224,6 +2228,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2603,6 +2611,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2782,6 +2794,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3047,6 +3063,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 683006388707028189, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
@@ -3631,6 +3651,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3806,6 +3830,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4741,6 +4769,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4826,6 +4858,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_03 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4911,6 +4947,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5146,6 +5186,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5231,6 +5275,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5777,6 +5825,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6700,6 +6752,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7980,6 +8036,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8280,6 +8340,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9177,6 +9241,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9662,6 +9730,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_03 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10034,6 +10106,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10588,6 +10664,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10681,6 +10761,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10766,6 +10850,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11129,6 +11217,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12077,6 +12169,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_03
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 39d30113fa38ff14a91b846a3a90778d, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13516,6 +13612,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13609,6 +13709,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -16652,6 +16756,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17163,6 +17271,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18183,6 +18295,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18542,6 +18658,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18766,6 +18886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20115,6 +20239,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20216,6 +20344,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21346,6 +21478,10 @@ PrefabInstance:
       propertyPath: segmentStorage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 5ea2f54163988194a97d28f0d5961436, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21463,6 +21599,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21940,6 +22080,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -22380,6 +22524,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23000,6 +23148,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23093,6 +23245,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23700,6 +23856,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23785,6 +23945,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24634,6 +24798,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24942,6 +25110,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -25546,6 +25718,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26038,6 +26214,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26773,6 +26953,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27082,6 +27266,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27550,6 +27738,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27643,6 +27835,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28949,6 +29145,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29481,6 +29681,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -29664,6 +29868,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30616,6 +30824,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31484,6 +31696,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32039,6 +32255,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32406,6 +32626,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32585,6 +32809,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33064,6 +33292,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33341,6 +33573,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34326,6 +34562,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34909,6 +35149,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36117,6 +36361,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36304,6 +36552,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37200,6 +37452,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37419,6 +37675,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38027,6 +38287,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38112,6 +38376,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_03 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 39d30113fa38ff14a91b846a3a90778d, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38747,6 +39015,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39485,6 +39757,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39882,6 +40158,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40032,6 +40312,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41320,6 +41604,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41445,6 +41733,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -42582,6 +42874,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45999,6 +46295,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46178,6 +46478,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46490,6 +46794,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -47351,6 +47659,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49813,6 +50125,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50371,6 +50687,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50562,6 +50882,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50917,6 +51241,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51109,6 +51437,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -53917,6 +54249,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55431,6 +55767,10 @@ PrefabInstance:
       propertyPath: segmentStorage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 5ea2f54163988194a97d28f0d5961436, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55605,6 +55945,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -56043,6 +56387,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -56189,6 +56537,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -57112,6 +57464,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58229,6 +58585,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58404,6 +58764,10 @@ PrefabInstance:
       propertyPath: segmentStorage
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 5ea2f54163988194a97d28f0d5961436, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59860,6 +60224,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_03 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 39d30113fa38ff14a91b846a3a90778d, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60238,6 +60606,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60335,6 +60707,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60980,6 +61356,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61896,6 +62276,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62687,6 +63071,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62862,6 +63250,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65273,6 +65665,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_03
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65985,6 +66381,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66572,6 +66972,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66657,6 +67061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -67424,6 +67832,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -67559,6 +67971,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -67820,6 +68236,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68640,6 +69060,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68725,6 +69149,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68810,6 +69238,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68903,6 +69335,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -71158,6 +71594,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72903,6 +73343,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73181,6 +73625,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73834,6 +74282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74549,6 +75001,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -75007,6 +75463,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -75092,6 +75552,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78422,6 +78886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78507,6 +78975,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_03 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78592,6 +79064,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -78689,6 +79165,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -79300,6 +79780,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -79655,6 +80139,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -80105,6 +80593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -82566,6 +83058,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree_02 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -84594,6 +85090,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -84769,6 +85269,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -85223,6 +85727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -85798,6 +86306,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86153,6 +86665,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_03 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 39d30113fa38ff14a91b846a3a90778d, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86422,6 +86938,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86507,6 +87027,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86870,6 +87394,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86955,6 +87483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_MossyStone (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -87134,6 +87666,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tree (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -87314,6 +87850,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -87415,6 +87955,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PF_Tannenbaum_02
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 94533679aecf5b845960820400bf46a2, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -87978,6 +88522,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -88264,6 +88812,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 9000341530887952606, guid: 1a074d64278183e47a4e24811c5a98f5, type: 3}
+      propertyPath: buildingData
+      value: 
+      objectReference: {fileID: 11400000, guid: e583370a6fb25b84e8e8ba724ac6ae61, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
