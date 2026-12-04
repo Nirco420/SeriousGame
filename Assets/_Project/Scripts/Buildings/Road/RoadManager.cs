@@ -140,6 +140,11 @@ public class RoadManager : MonoBehaviour
 
     public void OnArrowTouchStart(Vector2 pos) //Prüfen welcher Pfeil getroffen wurde und dann seine Richtung speichern
     {
+        if (currentBuildingState != BuildingState.PLACING)
+        {
+            return;
+        }
+
         if (placement.currentPreview == null)
         {
             return;
@@ -159,6 +164,10 @@ public class RoadManager : MonoBehaviour
                     int x = grid.WorldToGridPosition(placement.currentPreview.transform.position).x;
                     int z = grid.WorldToGridPosition(placement.currentPreview.transform.position).z;
                     startPos = new Vector2Int(x, z);
+
+                    cells.Clear();
+                    UpdatePreview(cells);
+
                     currentBuildingState = BuildingState.DRAGING;
                     
                     break;
@@ -198,48 +207,53 @@ public class RoadManager : MonoBehaviour
 
     public void DistanceCalculation(int x, int z) //Berechnet die Distance zwischen der StartZelle und der aktuellen letzten Zelle. So lassen sich alle Zellen bestimmen über die Gedragt wird
     {
-        cells.Clear();
-        endPosition = new Vector2Int(x, z);
-        Vector2Int difference = new Vector2Int(endPosition.x - startPos.x, endPosition.y - startPos.y);
-        int stepCount = 0;
+       endPosition = new Vector2Int(x, z);
 
-        if (constructionDirection.x > 0)
+        if (endPosition == startPos)
         {
-            stepCount = difference.x;
-        }
-        else if (constructionDirection.x < 0)
-        {
-            stepCount = -difference.x;
-        }
-        else if (constructionDirection.y > 0)
-        {
-            stepCount = difference.y;
-        }
-        else if (constructionDirection.y < 0)
-        {
-            stepCount = -difference.y;
+            cells.Clear();
+            UpdatePreview(cells);
+            return;
         }
 
-        if (stepCount < 0)
+        int index = cells.IndexOf(endPosition);
+
+        if (index >= 0)
         {
-            stepCount = 0;
+            cells.RemoveRange(index + 1, cells.Count - index - 1);
+            UpdatePreview(cells);
+            return;
         }
 
-        for (int i = 1; i <= stepCount; i++)
+        Vector2Int lastCell = startPos;
+
+        if (cells.Count > 0)
         {
-           Vector2Int cell = startPos + constructionDirection * i;
-           Vector3 worldPos = grid.GridToWorldCenterPosition(cell.x, cell.y);
-
-           List<Vector3> positions = new List<Vector3> {worldPos};
-
-            if (grid.CanBuild(positions) == false)
-            {
-                break;
-            }
-
-            cells.Add(cell);
+            lastCell = cells[cells.Count - 1];
         }
 
+        Vector2Int difference = endPosition - lastCell;
+
+        if (Mathf.Abs(difference.x) + Mathf.Abs(difference.y) != 1)
+        {
+            return;
+        }
+
+        if (cells.Count == 0 && difference != constructionDirection)
+        {
+            return;
+        }
+
+        Vector3 worldPos = grid.GridToWorldCenterPosition(endPosition.x, endPosition.y);
+
+        List <Vector3> positions = new List<Vector3> { worldPos };
+
+        if (grid.CanBuild(positions) == false)
+        {
+            return;
+        }
+
+        cells.Add(endPosition);
         UpdatePreview(cells);
     }
 
