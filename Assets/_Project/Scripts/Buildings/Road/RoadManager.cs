@@ -34,6 +34,7 @@ public class RoadManager : MonoBehaviour
 
     public Dictionary<Vector2Int, BuildingModel> previews = new Dictionary<Vector2Int, BuildingModel>();
     private List<Vector2Int> cells = new List<Vector2Int>();
+    private HashSet<RoadConnection> previewAffectRoads = new HashSet<RoadConnection>();
 
     public void OnEnable()
     {
@@ -102,7 +103,7 @@ public class RoadManager : MonoBehaviour
         else
         {
             roadDirection.DeactivateArrows();
-
+            ResetPreviewConnection();
         }
 
     }
@@ -308,6 +309,8 @@ public class RoadManager : MonoBehaviour
 
     private void ClearPreviews()
     {
+        ResetPreviewConnection();
+
         foreach (var key in new List<Vector2Int>(previews.Keys))
         {
             BuildingModel preview = previews[key];
@@ -353,7 +356,7 @@ public class RoadManager : MonoBehaviour
             }
         }
 
-        UpdatePlacedRoadConnections(roads);
+        UpdatePlacedRoadConnections(roads, new List<Vector2Int>());
         previews.Clear();
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
@@ -371,37 +374,35 @@ public class RoadManager : MonoBehaviour
             return;
         }
 
-        List <Vector2Int> markedCells = new List<Vector2Int>(cells);
+        List <BuildingModel> roads = new List<BuildingModel> { placement.currentPreview };
+
+        roads.AddRange(previews.Values);
+        List<Vector2Int> markedCells = new List<Vector2Int>(cells);
 
         (int x, int z) = grid.WorldToGridPosition(placement.currentPreview.transform.position);
 
         markedCells.Add(new Vector2Int(x, z));
 
-        if (placement.currentPreview.TryGetComponent<RoadConnection>(out var startConnection))
-        {
-            startConnection.UpadeteConnections(grid, markedCells);
-        }
-
-        foreach(BuildingModel preview in previews.Values)
-        {
-            if (preview.TryGetComponent<RoadConnection>(out var connection))
-            {
-                connection.UpadeteConnections(grid, markedCells);
-            }
-        }
+        UpdatePlacedRoadConnections(roads, markedCells);
+       
     }
 
-    private void UpdatePlacedRoadConnections(List<BuildingModel> roads)
+    private void UpdatePlacedRoadConnections(List<BuildingModel> roads, List<Vector2Int> markedCells)
     {
-        List<Vector2Int> markedCells = new List<Vector2Int>();
+        ResetPreviewConnection();
 
         foreach (BuildingModel road in roads)
         {
+            if (road.TryGetComponent<RoadConnection>(out var roadConnection))
+            {
+                roadConnection.UpadeteConnections(grid, markedCells);
+            }
+
             (int x, int z) = grid.WorldToGridPosition(road.transform.position);
 
-            Vector2Int[] cellsToUpdate = { new Vector2Int(x, z), new Vector2Int(x + 1, z), new Vector2Int(x - 1, z), new Vector2Int(x, z + 1), new Vector2Int(x, z - 1) };
+            Vector2Int[] neighbors = { new Vector2Int(x + 1, z), new Vector2Int(x - 1, z), new Vector2Int(x, z + 1), new Vector2Int(x, z - 1) };
 
-            foreach (Vector2Int cell in cellsToUpdate)
+            foreach (Vector2Int cell in neighbors)
             {
                 BuildingModel building = grid.GetBuilding(cell.x, cell.y);
 
@@ -413,10 +414,29 @@ public class RoadManager : MonoBehaviour
                 if (building.TryGetComponent<RoadConnection>(out var connection))
                 {
                     connection.UpadeteConnections(grid, markedCells);
-                }
 
+                    if (markedCells.Count > 0)
+                    {
+                        previewAffectRoads.Add(connection);
+                    }
+                }
             }
         }
+    }
+
+    private void ResetPreviewConnection()
+    {
+        List <Vector2Int> markedCells = new List<Vector2Int>();
+
+        foreach (RoadConnection connection in previewAffectRoads)
+        {
+            if (connection != null)
+            {
+                connection.UpadeteConnections(grid, markedCells);
+            }
+        }
+
+        previewAffectRoads.Clear();
     }
 
     public void OnDisable()
