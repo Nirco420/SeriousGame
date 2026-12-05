@@ -34,6 +34,7 @@ public class RoadManager : MonoBehaviour
 
     public Dictionary<Vector2Int, BuildingModel> previews = new Dictionary<Vector2Int, BuildingModel>();
     private List<Vector2Int> cells = new List<Vector2Int>();
+    private HashSet<RoadConnection> previewAffectRoads = new HashSet<RoadConnection>();
 
     public void OnEnable()
     {
@@ -102,7 +103,7 @@ public class RoadManager : MonoBehaviour
         else
         {
             roadDirection.DeactivateArrows();
-
+            ResetPreviewConnection();
         }
 
     }
@@ -140,6 +141,11 @@ public class RoadManager : MonoBehaviour
 
     public void OnArrowTouchStart(Vector2 pos) //Prüfen welcher Pfeil getroffen wurde und dann seine Richtung speichern
     {
+        if (currentBuildingState != BuildingState.PLACING)
+        {
+            return;
+        }
+
         if (placement.currentPreview == null)
         {
             return;
@@ -159,6 +165,10 @@ public class RoadManager : MonoBehaviour
                     int x = grid.WorldToGridPosition(placement.currentPreview.transform.position).x;
                     int z = grid.WorldToGridPosition(placement.currentPreview.transform.position).z;
                     startPos = new Vector2Int(x, z);
+
+                    cells.Clear();
+                    UpdatePreview(cells);
+
                     currentBuildingState = BuildingState.DRAGING;
                     
                     break;
@@ -198,48 +208,53 @@ public class RoadManager : MonoBehaviour
 
     public void DistanceCalculation(int x, int z) //Berechnet die Distance zwischen der StartZelle und der aktuellen letzten Zelle. So lassen sich alle Zellen bestimmen über die Gedragt wird
     {
-        cells.Clear();
-        endPosition = new Vector2Int(x, z);
-        Vector2Int difference = new Vector2Int(endPosition.x - startPos.x, endPosition.y - startPos.y);
-        int stepCount = 0;
+       endPosition = new Vector2Int(x, z);
 
-        if (constructionDirection.x > 0)
+        if (endPosition == startPos)
         {
-            stepCount = difference.x;
-        }
-        else if (constructionDirection.x < 0)
-        {
-            stepCount = -difference.x;
-        }
-        else if (constructionDirection.y > 0)
-        {
-            stepCount = difference.y;
-        }
-        else if (constructionDirection.y < 0)
-        {
-            stepCount = -difference.y;
+            cells.Clear();
+            UpdatePreview(cells);
+            return;
         }
 
-        if (stepCount < 0)
+        int index = cells.IndexOf(endPosition);
+
+        if (index >= 0)
         {
-            stepCount = 0;
+            cells.RemoveRange(index + 1, cells.Count - index - 1);
+            UpdatePreview(cells);
+            return;
         }
 
-        for (int i = 1; i <= stepCount; i++)
+        Vector2Int lastCell = startPos;
+
+        if (cells.Count > 0)
         {
-           Vector2Int cell = startPos + constructionDirection * i;
-           Vector3 worldPos = grid.GridToWorldCenterPosition(cell.x, cell.y);
-
-           List<Vector3> positions = new List<Vector3> {worldPos};
-
-            if (grid.CanBuild(positions) == false)
-            {
-                break;
-            }
-
-            cells.Add(cell);
+            lastCell = cells[cells.Count - 1];
         }
 
+        Vector2Int difference = endPosition - lastCell;
+
+        if (Mathf.Abs(difference.x) + Mathf.Abs(difference.y) != 1)
+        {
+            return;
+        }
+
+        if (cells.Count == 0 && difference != constructionDirection)
+        {
+            return;
+        }
+
+        Vector3 worldPos = grid.GridToWorldCenterPosition(endPosition.x, endPosition.y);
+
+        List <Vector3> positions = new List<Vector3> { worldPos };
+
+        if (grid.CanBuild(positions) == false)
+        {
+            return;
+        }
+
+        cells.Add(endPosition);
         UpdatePreview(cells);
     }
 
@@ -294,6 +309,8 @@ public class RoadManager : MonoBehaviour
 
     private void ClearPreviews()
     {
+        ResetPreviewConnection();
+
         foreach (var key in new List<Vector2Int>(previews.Keys))
         {
             BuildingModel preview = previews[key];
@@ -339,7 +356,7 @@ public class RoadManager : MonoBehaviour
             }
         }
 
-        UpdatePlacedRoadConnections(roads);
+        UpdatePlacedRoadConnections(roads, new List<Vector2Int>());
         previews.Clear();
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
@@ -357,37 +374,35 @@ public class RoadManager : MonoBehaviour
             return;
         }
 
-        List <Vector2Int> markedCells = new List<Vector2Int>(cells);
+        List <BuildingModel> roads = new List<BuildingModel> { placement.currentPreview };
+
+        roads.AddRange(previews.Values);
+        List<Vector2Int> markedCells = new List<Vector2Int>(cells);
 
         (int x, int z) = grid.WorldToGridPosition(placement.currentPreview.transform.position);
 
         markedCells.Add(new Vector2Int(x, z));
 
-        if (placement.currentPreview.TryGetComponent<RoadConnection>(out var startConnection))
-        {
-            startConnection.UpadeteConnections(grid, markedCells);
-        }
-
-        foreach(BuildingModel preview in previews.Values)
-        {
-            if (preview.TryGetComponent<RoadConnection>(out var connection))
-            {
-                connection.UpadeteConnections(grid, markedCells);
-            }
-        }
+        UpdatePlacedRoadConnections(roads, markedCells);
+       
     }
 
-    private void UpdatePlacedRoadConnections(List<BuildingModel> roads)
+    private void UpdatePlacedRoadConnections(List<BuildingModel> roads, List<Vector2Int> markedCells)
     {
-        List<Vector2Int> markedCells = new List<Vector2Int>();
+        ResetPreviewConnection();
 
         foreach (BuildingModel road in roads)
         {
+            if (road.TryGetComponent<RoadConnection>(out var roadConnection))
+            {
+                roadConnection.UpadeteConnections(grid, markedCells);
+            }
+
             (int x, int z) = grid.WorldToGridPosition(road.transform.position);
 
-            Vector2Int[] cellsToUpdate = { new Vector2Int(x, z), new Vector2Int(x + 1, z), new Vector2Int(x - 1, z), new Vector2Int(x, z + 1), new Vector2Int(x, z - 1) };
+            Vector2Int[] neighbors = { new Vector2Int(x + 1, z), new Vector2Int(x - 1, z), new Vector2Int(x, z + 1), new Vector2Int(x, z - 1) };
 
-            foreach (Vector2Int cell in cellsToUpdate)
+            foreach (Vector2Int cell in neighbors)
             {
                 BuildingModel building = grid.GetBuilding(cell.x, cell.y);
 
@@ -399,10 +414,29 @@ public class RoadManager : MonoBehaviour
                 if (building.TryGetComponent<RoadConnection>(out var connection))
                 {
                     connection.UpadeteConnections(grid, markedCells);
-                }
 
+                    if (markedCells.Count > 0)
+                    {
+                        previewAffectRoads.Add(connection);
+                    }
+                }
             }
         }
+    }
+
+    private void ResetPreviewConnection()
+    {
+        List <Vector2Int> markedCells = new List<Vector2Int>();
+
+        foreach (RoadConnection connection in previewAffectRoads)
+        {
+            if (connection != null)
+            {
+                connection.UpadeteConnections(grid, markedCells);
+            }
+        }
+
+        previewAffectRoads.Clear();
     }
 
     public void OnDisable()
