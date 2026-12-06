@@ -24,6 +24,10 @@ public class SegmentStorageUI : MonoBehaviour
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;
 
+    [SerializeField] private GameObject startPoint;
+
+    public GameObject StartPoint => startPoint;
+
     private SegmentStorage segmentStorage;
 
     public void OnEnable()
