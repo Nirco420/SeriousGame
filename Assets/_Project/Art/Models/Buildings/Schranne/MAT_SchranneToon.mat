@@ -29,15 +29,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Ambient: 0.2
+    - _Ambient: 0.518
     - _FixedLight: 0
     - _LightTintStrength: 0.3
     - _MidLevel: 0.5
-    - _OutlineWidth: 0.03
+    - _OutlineWidth: 0.007
     - _PaletteAmount: 0
     - _ReceiveShadowAmount: 1
     - _RimPower: 3
-    - _RimStrength: 0.15
+    - _RimStrength: 0.248
     - _ShadowStrength: 0.7
     - _Softness: 0.02
     - _Threshold1: 0.4
