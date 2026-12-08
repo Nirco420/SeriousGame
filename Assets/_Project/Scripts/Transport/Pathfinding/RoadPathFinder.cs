@@ -42,6 +42,8 @@ public class RoadPathFinder : MonoBehaviour
 
     public List<Vector2Int> SearchForRoad(GridManager segmentGrid, Vector3 startPos, Vector3 targetPos)
     {
+        ResetSearch();
+
         (int startX, int startZ) = segmentGrid.WorldToGridPosition(startPos);
         (int targetX, int targetZ) = segmentGrid.WorldToGridPosition(targetPos);
         List<Vector2Int> emptyRout = new List<Vector2Int>();
@@ -114,14 +116,26 @@ public class RoadPathFinder : MonoBehaviour
                 {
                     return rout;
                 }
-
                 currentCell = predecessorCell;
                 rout.Add(currentCell);
             }
+            else
+            {
+                List<Vector2Int> emptyRout = new List<Vector2Int>();
+                return emptyRout;
+            }
+
         }
 
         rout.Reverse();
         return rout;
+    }
+
+    public void ResetSearch()
+    {
+        checkQueue.Clear();
+        visitedCells.Clear();
+        predecessorAssignments.Clear();
     }
 
 }
