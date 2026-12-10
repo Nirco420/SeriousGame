@@ -11,6 +11,15 @@ public class CityScreen : MonoBehaviour
     [SerializeField] private SplineAnimate splineAnimate;
     [SerializeField] private Collider cityCollider;
 
+    [SerializeField] private GameObject leftPanel;
+    [SerializeField] private GameObject rightPanel;
+
+    [SerializeField] private Transform startPositionLeft;
+    [SerializeField] private Transform startPositionRight;
+
+    [SerializeField] private Transform endPositionLeft;
+    [SerializeField] private Transform endPositionRight;
+     
 
     
     private void OnEnable()
@@ -25,11 +34,10 @@ public class CityScreen : MonoBehaviour
         if (cityCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))
         {
             StartCoroutine(StartCamera());
-            Debug.Log("Stadt wurde getippt");
         }
     }
 
-    public IEnumerator StartCamera()
+    public IEnumerator StartCamera() // Startet die Camerafahrt, wenn die stadt getippt wurde
     {
         splineAnimate.MaxSpeed = speed;
 
@@ -47,6 +55,11 @@ public class CityScreen : MonoBehaviour
         // Hier aublauf mit Wolken FadeIn einfügen, für Szenenwechsel
         //Methode für den WolkenFade in wenn StartCamera am Ziel
         //Dann Scene zur CityView wechseln, dort dann ebenfalls wieder Die Wolken einfügen und ausfaden lassen
+
+        if (splineAnimate.NormalizedTime == 1)
+        {
+            
+        }
 
         yield return null;
     }
