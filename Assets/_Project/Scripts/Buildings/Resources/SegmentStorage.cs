@@ -3,16 +3,23 @@ using UnityEngine;
 
 public class SegmentStorage : MonoBehaviour
 {
+    [SerializeField] private GameObject startPoint;
     private BuildingData buildingData;
+    private Segment segment;
     public ResourceData storedResource {  get; private set; }
     private List<ResourceProduction> resourceBuildings = new List<ResourceProduction>();
 
     public int currentAmount {  get; private set; }
     public int maxCapacity { get; private set; }
-    public int assignedCarts { get; private set; }
+    public int assignedCarts => cartAssignments.Count;
+
+    public Transform StartPoint => startPoint.transform;
+    public GridManager Grid => segment.grid;
+    public Dictionary<int, CartAssignment> cartAssignments { get; private set; } = new Dictionary<int, CartAssignment>();
 
     public void Awake()
     {
+        segment = GetComponentInParent<Segment>();
         buildingData = GetComponent<BuildingModel>().BuildingData;
         storedResource = buildingData.resource;
         maxCapacity = buildingData.maxStorage;
@@ -73,25 +80,52 @@ public class SegmentStorage : MonoBehaviour
             Debug.Log("Resource wurde hinzugefügt: " + currentAmount + "/" + maxCapacity);
         }
     }
-    public bool AssignCart() //Cart zuweisen
+    
+
+    public bool HasAssignment (int slot)
     {
-        if (assignedCarts >= 3)
+        return cartAssignments.ContainsKey(slot);
+    }
+
+    public bool TryGetAssignment (int slot, out CartAssignment assignment)
+    {
+        return cartAssignments.TryGetValue(slot, out assignment);
+    }
+
+    public bool TryAddAssignment(int slot, CartAssignment assignment)
+    {
+        if (slot < 1 || slot > 3)
         {
             return false;
         }
 
-        assignedCarts++;
+        if (cartAssignments.ContainsKey(slot))
+        {
+            return false;
+        }
+
+        if (assignment == null || assignment.Target == null || assignment.Spline == null)
+        {
+            return false;
+        }
+
+        if (segment == null || assignment.Target.ownerSegment != segment)
+        {
+            return false;
+        }
+
+        cartAssignments.Add(slot, assignment);
         return true;
     }
 
-    public bool RemoveCarts() //Cart wieder entfernen
+    public bool TryRemoveAssignment(int slot, out CartAssignment assignment)
     {
-        if (assignedCarts <= 0)
+        if (cartAssignments.TryGetValue(slot, out assignment) == false)
         {
             return false;
         }
 
-        assignedCarts--;
+        cartAssignments.Remove(slot);
         return true;
     }
 }

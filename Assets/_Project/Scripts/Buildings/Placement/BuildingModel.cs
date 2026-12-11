@@ -23,7 +23,7 @@ public class BuildingModel : MonoBehaviour
     private Material previewMaterial;
     private ResourceProduction production;
     private bool isPreview;
-    private bool isPlaced;
+    public bool isPlaced {  get; private set; }
 
     public void Awake() //Alle wichtigen Compoonents suchen und zuweisen
     {
@@ -98,6 +98,11 @@ public class BuildingModel : MonoBehaviour
         {
             production.Setup(buildingData, segmentStorage);
             production.enabled = true;
+        }
+
+        if(TryGetComponent<TransportTarget>(out TransportTarget target))
+        {
+            target.RegisterIfReady();
         }
 
         return true;

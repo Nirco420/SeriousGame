@@ -1,4 +1,6 @@
-﻿using System.Runtime.InteropServices.WindowsRuntime;
+﻿using NUnit.Framework;
+using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,11 +26,13 @@ public class SegmentStorageUI : MonoBehaviour
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;
 
-    [SerializeField] private GameObject startPoint;
 
-    public GameObject StartPoint => startPoint;
+    [SerializeField] private TMP_Dropdown targetTropdown;
 
     private SegmentStorage segmentStorage;
+    private int cartSlot;
+
+    private List<BuildingModel> buildings = new List<BuildingModel>();
 
     public void OnEnable()
     {
@@ -86,25 +90,37 @@ public class SegmentStorageUI : MonoBehaviour
 
     private void ToggleCart(int slot) 
     {
-        if (slot <= segmentStorage.assignedCarts)
+        if (segmentStorage == null || cartManager == null)
         {
-            cartManager.RemoveCart(segmentStorage);
-        }
-        else
-        {
-            cartManager.AssignCart(segmentStorage);
+            return;
         }
 
-        RefreshCartButtons();
+        if (segmentStorage.HasAssignment(slot))
+        {
+            cartManager.RemoveCart(segmentStorage, slot);
+            RefreshCartButtons();
+            return;
+        }
+
+        if (cartManager.availableCarts <= 0)
+        {
+            return;
+        }
+
+        cartSlot = slot;
+
     }
 
     private void RefreshCartButtons()
     {
-        int count = segmentStorage.assignedCarts;
+        if(segmentStorage == null)
+        {
+            return;
+        }
 
-        cartSlot1.GetComponentInChildren<Image>().sprite = count >= 1 ? slotFull : slotEmpty;
-        cartSlot2.GetComponentInChildren<Image>().sprite = count >= 2 ? slotFull : slotEmpty;
-        cartSlot3.GetComponentInChildren<Image>().sprite = count >= 3 ? slotFull: slotEmpty;
+        cartSlot1.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(1) ? slotFull : slotEmpty;
+        cartSlot2.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(2) ? slotFull : slotEmpty;
+        cartSlot3.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(3) ? slotFull: slotEmpty;
 
     }
 

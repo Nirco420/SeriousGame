@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 1172481137501791732}
   - component: {fileID: 1444966299232267439}
   - component: {fileID: 542776685563004609}
+  - component: {fileID: 5102875582534262745}
   m_Layer: 0
   m_Name: BuildingModel2Flachs
   m_TagString: Untagged
@@ -98,6 +99,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceProduction
   displayUI: {fileID: 8227390158010932785}
+--- !u!114 &5102875582534262745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634706695920167698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4264617dbe2e8d4ca8d2ec6a17f407b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransportTarget
+  displayName: 
+  acessPoint: {fileID: 0}
 --- !u!1001 &1121795361384161423
 PrefabInstance:
   m_ObjectHideFlags: 0

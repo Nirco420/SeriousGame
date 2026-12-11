@@ -12,27 +12,37 @@ public class CartManager : MonoBehaviour
         availableCarts = totalCarts;
     }
 
-    public bool AssignCart(SegmentStorage storage)
+    public bool AssignCart(SegmentStorage storage, int slot, CartAssignment assignment)
     {
-        if (availableCarts <= 0)
+        if (storage == null || availableCarts <= 0)
         {
             return false;
         }
 
-        if (storage.AssignCart() == false)
+        if (storage.TryAddAssignment(slot, assignment) == false)
         {
             return false;
         }
-
         availableCarts--;
         return true;
     }
 
-    public bool RemoveCart(SegmentStorage storage)
+    public bool RemoveCart(SegmentStorage storage, int slot)
     {
-        if (storage.RemoveCarts() == false)
+        if (storage == null)
         {
             return false;
+        }
+
+        if (storage.TryRemoveAssignment(slot, out CartAssignment assignment) == false)
+        {
+            return false;
+        }
+
+        if (assignment.Spline != null)
+        {
+            Destroy(assignment.Spline.gameObject);
+
         }
 
         availableCarts++;

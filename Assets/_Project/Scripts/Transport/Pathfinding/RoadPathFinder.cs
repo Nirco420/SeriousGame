@@ -113,10 +113,6 @@ public class RoadPathFinder : MonoBehaviour
             if(predecessorAssignments.TryGetValue(currentCell, out Vector2Int cell) == true)
             {
                 Vector2Int predecessorCell = cell;
-                if(predecessorCell == null)
-                {
-                    return rout;
-                }
                 currentCell = predecessorCell;
                 rout.Add(currentCell);
             }
@@ -151,12 +147,12 @@ public class RoadPathFinder : MonoBehaviour
             return false;
         }
 
-        if (rout[rout.Count] != targetCell)
+        if (rout[rout.Count - 1] != targetCell)
         {
             return false;
         }
 
-        for (int i = 0; i < rout.Count;)
+        for (int i = 0; i < rout.Count; i++)
         {
             currentCell = rout[i];
 
@@ -179,7 +175,6 @@ public class RoadPathFinder : MonoBehaviour
                 }
                 
             }
-            i++;
         }
         return true;
     }
