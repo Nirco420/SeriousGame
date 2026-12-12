@@ -45,6 +45,8 @@ public class SegmentStorageUI : MonoBehaviour
         cartSlot1.onClick.AddListener(() => ToggleCart(1));
         cartSlot2.onClick.AddListener(() => ToggleCart(2));
         cartSlot3.onClick.AddListener(() => ToggleCart(3));
+
+        CloseTargetSelection();
     }
 
     public void OpenUI(Vector2 pos) //Öffnet die UI und Instanziert die Werte
@@ -55,7 +57,7 @@ public class SegmentStorageUI : MonoBehaviour
         {
             return;
         }
-
+        CloseTargetSelection();
         segmentStorage = storage;
 
 
@@ -73,6 +75,7 @@ public class SegmentStorageUI : MonoBehaviour
 
     public void CloseUI() //Schliest die UI wieder
     {
+        CloseTargetSelection();
         segmentStorageUi.SetActive(false);
     }
 
@@ -97,6 +100,7 @@ public class SegmentStorageUI : MonoBehaviour
 
         if (segmentStorage.HasAssignment(slot))
         {
+            CloseTargetSelection();
             cartManager.RemoveCart(segmentStorage, slot);
             RefreshCartButtons();
             return;
@@ -107,9 +111,68 @@ public class SegmentStorageUI : MonoBehaviour
             return;
         }
 
-        cartSlot = slot;
+        OpenTargetSelection(slot);
 
     }
+
+    private void OpenTargetSelection(int slot)
+    {
+        if (segmentStorage == null || cartManager == null || targetTropdown == null)
+        {
+            return;
+        }
+
+        if (slot < 1 || slot > 3 || segmentStorage.HasAssignment(slot) == true || cartManager.availableCarts <= 0)
+        {
+            return;
+        }
+
+        Button[] slotButtons = {cartSlot1,  cartSlot2, cartSlot3 };
+        Button slotButton = slotButtons[slot - 1];
+
+        if (slotButton == null)
+        {
+            return;
+        }
+
+        CloseTargetSelection();
+        cartSlot = slot;
+
+        targetTropdown.AddOptions(new List<string> { "Ziel wählen" });
+
+        targetTropdown.SetValueWithoutNotify(0);
+        targetTropdown.RefreshShownValue();
+        targetTropdown.interactable = true;
+        targetTropdown.gameObject.SetActive(true);
+
+        Canvas.ForceUpdateCanvases();
+        RectTransform buttonRect = (RectTransform)slotButton.transform;
+
+        RectTransform dropdownRect = (RectTransform)targetTropdown.transform;
+
+        dropdownRect.pivot = new Vector2(0f, 1f);
+        dropdownRect.position = buttonRect.TransformPoint(new Vector3(buttonRect.rect.xMax + 12f, buttonRect.rect.yMax, 0f));
+
+        targetTropdown.transform.SetAsLastSibling();
+        targetTropdown.Show();
+
+    }
+    
+    private void CloseTargetSelection()
+    {
+        cartSlot = 0;
+        buildings.Clear();
+
+        if(targetTropdown == null)
+        {
+            return;
+        }
+
+        targetTropdown.Hide();
+        targetTropdown.gameObject.SetActive(false);
+        targetTropdown.ClearOptions();
+    }
+
 
     private void RefreshCartButtons()
     {
@@ -168,6 +231,7 @@ public class SegmentStorageUI : MonoBehaviour
     }
     public void OnDisable()
     {
+        CloseTargetSelection();
         inputManager.OnTap -= OpenUI;
     }
 

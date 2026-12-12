@@ -91090,7 +91090,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6961970439929744170, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7976858756364617183, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
       propertyPath: m_LocalScale.x
