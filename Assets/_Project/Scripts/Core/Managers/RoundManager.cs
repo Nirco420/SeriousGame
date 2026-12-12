@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections;
+
 
 public class RoundManager : MonoBehaviour
 {
@@ -10,6 +12,7 @@ public class RoundManager : MonoBehaviour
     public int currentRound {  get; private set; }
 
     [SerializeField] private List<TransportManager> transports = new List<TransportManager>();
+    private bool isRoundLocked;
 
 
     private void OnEnable() //Event von der Ui abonnieren
@@ -17,12 +20,15 @@ public class RoundManager : MonoBehaviour
         ui.OnNextRoundPressed += StartNextRound;
     }
 
-    public void StartNextRound(bool isRoundFinished) //Wenn event getriggerd wird, tranport starten und resourcen Produzieren
+    public void StartNextRound(bool isRoundFinished)
     {
-        if (isRoundFinished == false)
+        if (isRoundFinished == false || isRoundLocked == true)
         {
             return;
         }
+
+        isRoundLocked = true;
+        ui.SetRoundButtonActive(false);
 
         foreach (TransportManager transport in transports)
         {
@@ -33,8 +39,22 @@ public class RoundManager : MonoBehaviour
         {
             storage.ProducePerRound();
         }
+
         currentRound++;
         demendManger.CheckDemandsForRound(currentRound);
+
+        StartCoroutine(WaitForCarts());
+    }
+
+    private IEnumerator WaitForCarts()
+    {
+        while (transports.Exists(transport => transport.HasActiveTrip()))
+        {
+            yield return null;
+        }
+
+        isRoundLocked = false;
+        ui.SetRoundButtonActive(true);
     }
 
     private void OnDisable() //Event wieder deabonnieren

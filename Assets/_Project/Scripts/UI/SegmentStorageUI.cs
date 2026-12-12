@@ -31,6 +31,11 @@ public class SegmentStorageUI : MonoBehaviour
 
     [SerializeField] private TMP_Dropdown targetTropdown;
     [SerializeField] private CreatePath createPath;
+
+    [SerializeField] private TextMeshProUGUI cartSlot1Target;
+    [SerializeField] private TextMeshProUGUI cartSlot2Target;
+    [SerializeField] private TextMeshProUGUI cartSlot3Target;
+
     private SegmentStorage segmentStorage;
     private int cartSlot;
 
@@ -39,6 +44,7 @@ public class SegmentStorageUI : MonoBehaviour
     public void OnEnable()
     {
         inputManager.OnTap += OpenUI;
+        cartManager.OnAssignmentChanged += OnAssignmentChanged;
     }
 
     public void Start()
@@ -224,7 +230,45 @@ public class SegmentStorageUI : MonoBehaviour
     
     private void OnTargetSelected(int index)
     {
+        if (index <= 0 || cartSlot == 0)
+        {
+            return;
+        }
 
+        TransportTarget target = buildings[index - 1];
+
+        if (target == null || target.isActiveAndEnabled == false || target.ownerSegment != segmentStorage.Segment)
+        {
+            CloseTargetSelection();
+            return;
+        }
+
+        Vector3 startPosition = segmentStorage.StartPoint.position;
+        Vector3 targetPosition = target.AcessPoint.position;
+
+        List<Vector3> wordlPath = pathFinder.CreateWorldRoute(segmentStorage.Grid, startPosition, targetPosition);
+
+        SplineContainer spline = createPath.CreateSpline(wordlPath, segmentStorage.Grid, startPosition, targetPosition);
+
+        if (spline == null)
+        {
+            Debug.Log("Für dieses Ziel konnte keine Spline erzeugt werden");
+            targetTropdown.SetValueWithoutNotify(0);
+            return;
+        }
+
+        CartAssignment assignment = new CartAssignment(target, spline);
+
+        if (cartManager.AssignCart(segmentStorage, cartSlot, assignment) == false)
+        {
+            Destroy(spline.gameObject);
+            targetTropdown.SetValueWithoutNotify(0);
+            Debug.Log("Der Wagen konnte nicht zugewiesen werden");
+            return;
+        }
+
+        CloseTargetSelection();
+        RefreshCartButtons();
     }
 
     private void CloseTargetSelection()
@@ -245,15 +289,14 @@ public class SegmentStorageUI : MonoBehaviour
 
     private void RefreshCartButtons()
     {
-        if(segmentStorage == null)
+        if (segmentStorage == null)
         {
             return;
         }
 
-        cartSlot1.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(1) ? slotFull : slotEmpty;
-        cartSlot2.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(2) ? slotFull : slotEmpty;
-        cartSlot3.GetComponentInChildren<Image>().sprite = segmentStorage.HasAssignment(3) ? slotFull: slotEmpty;
-
+        RefreshCartSlot(1, cartSlot1, cartSlot1Target);
+        RefreshCartSlot(2, cartSlot2, cartSlot2Target);
+        RefreshCartSlot(3, cartSlot3, cartSlot3Target);
     }
 
     private void PositionPanel()
@@ -298,10 +341,34 @@ public class SegmentStorageUI : MonoBehaviour
 
         panel.position = new Vector3(fallback.x, fallback.y, 0f);
     }
+
+    private void RefreshCartSlot(int slot, Button button, TextMeshProUGUI targetText)
+    {
+        bool isAssigned = segmentStorage.TryGetAssignment(slot, out CartAssignment assignment);
+
+        button.GetComponentInChildren<Image>().sprite = isAssigned ? slotFull : slotEmpty;
+
+        targetText.text = isAssigned ? assignment.Target.DisplayName : "";
+
+        if(isAssigned == true && assignment.RemovalRequested == true)
+        {
+            targetText.text += "(endet nach Rückkerh)";
+        }
+    }
+
+    private void OnAssignmentChanged(SegmentStorage storage)
+    {
+        if(storage == segmentStorage && segmentStorageUi.activeInHierarchy == true)
+        {
+            RefreshCartButtons();
+        }
+    }
+
     public void OnDisable()
     {
         CloseTargetSelection();
         inputManager.OnTap -= OpenUI;
+        cartManager.OnAssignmentChanged -= OnAssignmentChanged;
     }
 
 

@@ -1,11 +1,16 @@
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class CartManager : MonoBehaviour
 {
     [SerializeField] private int totalCarts = 2;
+    [SerializeField] private GameObject cartPrefab; 
 
     public int TotalCarts => totalCarts;
     public int availableCarts { get; private set; }
+
+
+    public event System.Action<SegmentStorage> OnAssignmentChanged;
 
     private void Awake()
     {
@@ -23,7 +28,16 @@ public class CartManager : MonoBehaviour
         {
             return false;
         }
+
+        GameObject cart = Instantiate(cartPrefab, assignment.Spline.transform);
+        cart.transform.localPosition = Vector3.zero;
+        SplineAnimate animation = cart.GetComponentInChildren<SplineAnimate>();
+        animation.Container = assignment.Spline;
+        animation.Restart(false);
+        assignment.cartAnimate = animation;
+
         availableCarts--;
+        OnAssignmentChanged?.Invoke(storage);
         return true;
     }
 
@@ -34,10 +48,19 @@ public class CartManager : MonoBehaviour
             return false;
         }
 
-        if (storage.TryRemoveAssignment(slot, out CartAssignment assignment) == false)
+        if (storage.TryGetAssignment(slot, out CartAssignment assignment) == false)
         {
             return false;
         }
+
+        if (assignment.IsDriving)
+        {
+            assignment.RemovalRequested = true;
+            OnAssignmentChanged?.Invoke(storage);
+            return true;
+        }
+
+        storage.TryRemoveAssignment(slot, out _);
 
         if (assignment.Spline != null)
         {
@@ -46,7 +69,23 @@ public class CartManager : MonoBehaviour
         }
 
         availableCarts++;
+        OnAssignmentChanged?.Invoke(storage);
         return true;
+    }
+
+    public void CompleteTrip(SegmentStorage storage, int slot)
+    {
+        if(storage.TryGetAssignment(slot, out CartAssignment assignment) == false)
+        {
+            return;
+        }
+
+        assignment.IsDriving = false;
+
+        if (assignment.RemovalRequested)
+        {
+            RemoveCart(storage, slot);
+        }
     }
 
   

@@ -5,93 +5,66 @@ using UnityEngine.Splines;
 public class TransportManager : MonoBehaviour
 {
     [SerializeField] private SegmentStorage segmentStorage;
-    [SerializeField] private MainStorrage mainStorage;
-    [SerializeField] private Transform startStoragPos;
-    [SerializeField] private Transform mainStoragePos;
-    [SerializeField] private GameObject cart;
-    [SerializeField] private SplineAnimate splineAnimate;
-    [SerializeField] private ResourceDisplayUI resourceDisplayUI;
+    [SerializeField] private CartManager cartManager;
+    [SerializeField] private float moveSpeed;
 
-
-    [SerializeField] private int transportCapacity;
-    public int currentLoad {  get; private set; }
-    public float moveSpeed;
-
-    private bool isDriving = false;
-
-    public ResourceData resourceData {  get; private set; }
-
-    private void Update()
+    public void StartTransport()
     {
-        if(isDriving == false)
+        foreach (var entry in segmentStorage.cartAssignments)
         {
-            cart.SetActive(segmentStorage.assignedCarts > 0);
+            int slot = entry.Key;
+            CartAssignment assignment = entry.Value;
+
+            if (assignment.IsDriving == true)
+            {
+                continue;
+            }
+
+            StartCoroutine(TransportLifeCycle(slot, assignment));
         }
     }
 
-    public void StartTransport() //Startet den Transport, 
+    public bool HasActiveTrip()
     {
-        if(isDriving == true || segmentStorage.assignedCarts == 0)
+        foreach (CartAssignment assignment in segmentStorage.cartAssignments.Values)
         {
-            return;
+            if(assignment.IsDriving == true) 
+            {
+                return true;
+            }
         }
-
-        currentLoad = segmentStorage.RemoveResources(transportCapacity * segmentStorage.assignedCarts); //Aus dem Segmentlager soviele Ressourcen holen wie der wagen platz hat. Wenn zwei Wagen zugewiesen sind, die Doppelte Menge nehmen
-
-        if (currentLoad == 0)
-        {
-            return;
-        }
-
-        resourceData = segmentStorage.storedResource; //Resource Data übergeben
-        isDriving = true;
-        resourceDisplayUI.SetResource(resourceData);
-        resourceDisplayUI.SetQuantity(currentLoad);
-
-        StartCoroutine(TranportLifeCycle(startStoragPos, mainStoragePos, moveSpeed)); //Coroutine für Wagen Animation starten
+        return false;
     }
 
-    public IEnumerator MoveToMainStorage(float kmh) //Animation von StartPosition zum ende des Paths
+    private IEnumerator TransportLifeCycle(int slot, CartAssignment assignment)
     {
-        resourceDisplayUI.gameObject.SetActive(true);
-        splineAnimate.MaxSpeed = kmh;
-        splineAnimate.Restart(false);
+        assignment.IsDriving = true;
 
-        while(splineAnimate.NormalizedTime < 1)
+        SplineAnimate animation = assignment.cartAnimate;
+
+        animation.MaxSpeed = moveSpeed;
+        animation.ObjectForwardAxis = SplineComponent.AlignAxis.ZAxis;
+        animation.Restart(false);
+
+        yield return MoveCart(animation, 1f);
+
+        yield return new WaitForSeconds(1f);
+
+        animation.ObjectForwardAxis = SplineComponent.AlignAxis.NegativeZAxis;
+        yield return MoveCart(animation, 0f);
+        animation.ObjectForwardAxis = SplineComponent.AlignAxis.ZAxis;
+        animation.Restart(false);
+        cartManager.CompleteTrip(segmentStorage, slot);
+    }
+
+    private IEnumerator MoveCart(SplineAnimate animation, float targetTime)
+    {
+        while (animation.NormalizedTime != targetTime)
         {
-            splineAnimate.NormalizedTime = Mathf.MoveTowards(splineAnimate.NormalizedTime, 1f, Time.deltaTime / splineAnimate.Duration);
+            animation.NormalizedTime = Mathf.MoveTowards(animation.NormalizedTime, targetTime, Time.deltaTime / animation.Duration);
             yield return null;
         }
     }
 
-    public IEnumerator MoveBackToSegmentStorage(float kmh) //Animation von Stadt wieder zurück zum Lager
-    {
-        resourceDisplayUI.gameObject.SetActive(false);
-        splineAnimate.MaxSpeed = kmh;
 
-        while(splineAnimate.NormalizedTime > 0)
-        {
-            splineAnimate.NormalizedTime = Mathf.MoveTowards(splineAnimate.NormalizedTime, 0f, Time.deltaTime / splineAnimate.Duration);
-            yield return null;
-        }
-    }
-
-    public IEnumerator TranportLifeCycle(Transform startPos, Transform targetPos, float kmh) //Corountineablauf
-    {
-        if (isDriving == true)
-        {
-            yield return StartCoroutine(MoveToMainStorage(kmh));
-
-            cart.SetActive(false);
-            mainStorage.AddResources(currentLoad, resourceData);
-            currentLoad = 0;
-
-            yield return new WaitForSeconds(1f);
-
-            cart.SetActive(true);
-           
-            yield return StartCoroutine(MoveBackToSegmentStorage(kmh));
-            isDriving = false;
-        }
-    }
-    }
+}
