@@ -15,6 +15,7 @@ public class SegmentStorage : MonoBehaviour
 
     public Transform StartPoint => startPoint.transform;
     public GridManager Grid => segment.grid;
+    public Segment Segment => segment;
     public Dictionary<int, CartAssignment> cartAssignments { get; private set; } = new Dictionary<int, CartAssignment>();
 
     public void Awake()

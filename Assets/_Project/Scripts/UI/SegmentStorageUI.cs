@@ -4,6 +4,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Splines;
 
 public class SegmentStorageUI : MonoBehaviour
 {
@@ -25,14 +26,15 @@ public class SegmentStorageUI : MonoBehaviour
 
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;
+    [SerializeField] private RoadPathFinder pathFinder;
 
 
     [SerializeField] private TMP_Dropdown targetTropdown;
-
+    [SerializeField] private CreatePath createPath;
     private SegmentStorage segmentStorage;
     private int cartSlot;
 
-    private List<BuildingModel> buildings = new List<BuildingModel>();
+    private List<TransportTarget> buildings = new List<TransportTarget>();
 
     public void OnEnable()
     {
@@ -46,6 +48,7 @@ public class SegmentStorageUI : MonoBehaviour
         cartSlot2.onClick.AddListener(() => ToggleCart(2));
         cartSlot3.onClick.AddListener(() => ToggleCart(3));
 
+        targetTropdown.onValueChanged.AddListener(OnTargetSelected);
         CloseTargetSelection();
     }
 
@@ -115,6 +118,65 @@ public class SegmentStorageUI : MonoBehaviour
 
     }
 
+    private bool FillTargetOptions()
+    {
+        buildings.Clear();
+        targetTropdown.ClearOptions();
+
+        if (pathFinder == null || segmentStorage == null || segmentStorage.Segment == null || segmentStorage.StartPoint == null || segmentStorage.Grid == null || segmentStorage.Grid.IsReady == false)
+        {
+            targetTropdown.AddOptions(new List<string> { "Zielauswahl nicht verfügbar" });
+            return false;
+        }
+
+        Segment segment = segmentStorage.Segment;
+        GridManager grid = segmentStorage.Grid;
+        Vector3 startPosition = segmentStorage.StartPoint.position;
+
+        List<string> optionNames = new List<string> { "Ziel wählen" };
+
+        foreach (TransportTarget target in segment.transportTargets)
+        {
+            if (target == null || target.isActiveAndEnabled == false)
+            {
+                continue;
+            }
+
+            if (target.ownerSegment != segment || target.AcessPoint == null)
+            {
+                continue;
+            }
+
+            if (target.GetComponent<SegmentStorage>() == segmentStorage)
+            {
+                continue;
+            }
+
+            List<Vector3> route = pathFinder.CreateWorldRoute(grid, startPosition, target.AcessPoint.position);
+
+            if (route.Count == 0)
+            {
+                continue;
+            }
+
+            buildings.Add(target);
+
+            string targetName = target.DisplayName;
+            optionNames.Add(targetName);
+
+            
+        }
+
+        if (buildings.Count == 0)
+        {
+            targetTropdown.AddOptions(new List<string> { "Keine erreichbaren Ziele" });
+            return false;
+        }
+
+        targetTropdown.AddOptions(optionNames);
+        return true;
+    }
+
     private void OpenTargetSelection(int slot)
     {
         if (segmentStorage == null || cartManager == null || targetTropdown == null)
@@ -136,13 +198,12 @@ public class SegmentStorageUI : MonoBehaviour
         }
 
         CloseTargetSelection();
-        cartSlot = slot;
-
-        targetTropdown.AddOptions(new List<string> { "Ziel wählen" });
+        bool hasTargets = FillTargetOptions();
+        cartSlot = hasTargets ? slot : 0;
 
         targetTropdown.SetValueWithoutNotify(0);
         targetTropdown.RefreshShownValue();
-        targetTropdown.interactable = true;
+        targetTropdown.interactable = hasTargets;
         targetTropdown.gameObject.SetActive(true);
 
         Canvas.ForceUpdateCanvases();
@@ -154,10 +215,18 @@ public class SegmentStorageUI : MonoBehaviour
         dropdownRect.position = buttonRect.TransformPoint(new Vector3(buttonRect.rect.xMax + 12f, buttonRect.rect.yMax, 0f));
 
         targetTropdown.transform.SetAsLastSibling();
-        targetTropdown.Show();
+        if(hasTargets == true) 
+        { 
+            targetTropdown.Show();
+        }
 
     }
     
+    private void OnTargetSelected(int index)
+    {
+
+    }
+
     private void CloseTargetSelection()
     {
         cartSlot = 0;
