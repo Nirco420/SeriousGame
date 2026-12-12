@@ -207,6 +207,7 @@ public class BuildingPlacement : MonoBehaviour
         }
 
         mainStorrage.RemoveResource(totalCost, data.costResource);
+        BauteileFliegenEin.Abspielen(currentPreview.gameObject); // Bauanimation „Bauteile fliegen ein“
 
         // Dieselbe Instanz bleibt bestehen.
         placementHandler = null;

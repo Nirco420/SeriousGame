@@ -257,7 +257,7 @@ namespace Weissenhorn.BuildAssemble
             Shake(s.finalTrauma, s.finalFovKick);
             onImpact.Invoke(building);
 
-            job.rootPos = root.position;
+            job.rootPos = root.localPosition;   // lokal: bleibt richtig, auch wenn sich das Elternobjekt (z. B. Segment) dreht
             job.rootScale = root.localScale;
             job.rootCaptured = true;
             float t = 0f;
@@ -268,7 +268,8 @@ namespace Weissenhorn.BuildAssemble
                 float p = Mathf.Clamp01(t / s.finalDuration);
                 float hop = Mathf.Sin(Mathf.Min(p / 0.5f, 1f) * Mathf.PI) * s.finalHop;
                 float sq = p < 0.5f ? 0f : s.finalSquash * DampedWave((p - 0.5f) / 0.5f, 1f);
-                root.position = job.rootPos + Vector3.up * hop;
+                root.localPosition = job.rootPos;
+                root.position += Vector3.up * hop;
                 root.localScale = Vector3.Scale(job.rootScale, new Vector3(1f + sq * 0.5f, 1f - sq, 1f + sq * 0.5f));
                 yield return null;
             }
@@ -351,7 +352,7 @@ namespace Weissenhorn.BuildAssemble
             RestoreParts(job);
             if (job.building != null && job.rootCaptured)
             {
-                job.building.transform.position = job.rootPos;
+                job.building.transform.localPosition = job.rootPos;
                 job.building.transform.localScale = job.rootScale;
             }
             foreach (Collider c in job.disabledColliders) if (c != null) c.enabled = true;
