@@ -122,7 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5322804951509540118}
   m_Layer: 0
-  m_Name: AccessPoint
+  m_Name: StartPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -413,6 +413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22ecfe0683bac8f40aa6ebb260833838, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SegmentStorage
+  startPoint: {fileID: 4570403444281740995}
 --- !u!4 &2823693041688904418 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8238978512123292853, guid: a43d5ece0332f5b4b812a340d734b896, type: 3}

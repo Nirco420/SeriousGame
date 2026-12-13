@@ -20,21 +20,9 @@ public class CreatePath : MonoBehaviour
             return null;
        }
 
-        List<Vector3> points = new List<Vector3>();
-        points.Add(startPos);
-        points.AddRange(splinePositions);
-        points.Add(targetPos);
-
-
-        for (int i = points.Count - 1; i > 0; i--)
-        {
-            if ((points[i] - points[i - 1]).sqrMagnitude < 0.00000001f)
-            {
-                points.RemoveAt(i);
-            }
-        }
-
-        if (points.Count < 2)
+        // Die Route enthält bereits die Start- und Zielzelle.
+        // An diesen Zellen ersetzen die Anschlusspunkte den Zellmittelpunkt.
+        if (splinePositions.Count <= 2 && (targetPos - startPos).sqrMagnitude < 0.00000001f)
         {
             return null;
         }
@@ -47,13 +35,17 @@ public class CreatePath : MonoBehaviour
         Spline spline = new Spline();
         spline.Closed = false;
 
-        foreach (Vector3 pos in points)
+        AddPoint(startPos);
+        for (int i = 1; i < splinePositions.Count - 1; i++)
         {
-            Vector3 localPosition = pathObject.transform.InverseTransformPoint(pos);
+            AddPoint(splinePositions[i]);
+        }
+        AddPoint(targetPos);
 
-            BezierKnot knot = new BezierKnot(new float3(localPosition.x, localPosition.y, localPosition.z));
-
-            spline.Add(knot, TangentMode.Linear);
+        void AddPoint(Vector3 worldPosition)
+        {
+            float3 localPosition = pathObject.transform.InverseTransformPoint(worldPosition);
+            spline.Add(new BezierKnot(localPosition), TangentMode.Linear);
         }
 
         container.Spline = spline;

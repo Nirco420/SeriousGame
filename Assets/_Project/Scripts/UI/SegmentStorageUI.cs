@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using TMPro;
@@ -221,11 +222,18 @@ public class SegmentStorageUI : MonoBehaviour
         dropdownRect.position = buttonRect.TransformPoint(new Vector3(buttonRect.rect.xMax + 12f, buttonRect.rect.yMax, 0f));
 
         targetTropdown.transform.SetAsLastSibling();
-        if(hasTargets == true) 
-        { 
-            targetTropdown.Show();
+        if (hasTargets)
+        {
+            // Beim Schließen stoppt Unity die Coroutine zusammen mit dem Dropdown.
+            targetTropdown.StartCoroutine(ShowTargetDropdown());
         }
+    }
 
+    private IEnumerator ShowTargetDropdown()
+    {
+        // TMP initialisiert seine Animation erst in Start nach dem ersten Aktivieren.
+        yield return null;
+        targetTropdown.Show();
     }
     
     private void OnTargetSelected(int index)

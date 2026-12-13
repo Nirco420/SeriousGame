@@ -20,7 +20,6 @@ public class RoadConnection : MonoBehaviour
 
     private BuildingGridCell cell;
     private RoadManager roadManager;
-    private GridManager grid;
 
     private bool rightConnected;
     private bool leftConnected;
@@ -48,7 +47,40 @@ public class RoadConnection : MonoBehaviour
             }
         }
 
-        UpadateModel(neighborsCount);
+        UpdateModel(neighborsCount, grid);
+    }
+
+    public void UpdateRoadAndNeighbors(GridManager grid)
+    {
+        List<Vector2Int> markedCells = new List<Vector2Int>();
+
+        UpadeteConnections(grid, markedCells);
+
+        (int x, int z) = grid.WorldToGridPosition(transform.position);
+
+        Vector2Int[] neighbors =
+        {
+        new Vector2Int(x + 1, z),
+        new Vector2Int(x - 1, z),
+        new Vector2Int(x, z + 1),
+        new Vector2Int(x, z - 1)
+    };
+
+        foreach (Vector2Int cell in neighbors)
+        {
+            BuildingModel building = grid.GetBuilding(cell.x, cell.y);
+
+            if (building == null ||
+                building.BuildingData.type != BuildingData.BuildingType.ROAD)
+            {
+                continue;
+            }
+
+            if (building.TryGetComponent<RoadConnection>(out var connection))
+            {
+                connection.UpadeteConnections(grid, markedCells);
+            }
+        }
     }
 
     private bool HasRoad(GridManager grid, List<Vector2Int> markedCells, Vector2Int currentCellPosition)
@@ -69,7 +101,7 @@ public class RoadConnection : MonoBehaviour
         
     }
 
-    public void UpadateModel(int connectionCount)
+    private void UpdateModel(int connectionCount, GridManager grid)
     {
         float angle = 0f;
 
@@ -167,6 +199,9 @@ public class RoadConnection : MonoBehaviour
                 break;
         }
         meshFilter.sharedMesh = currentMesh;
-        roatationPivot.localRotation = Quaternion.Euler(0f, angle, 0f);
+        // Einzelstücke behalten ihre Ausrichtung am Gebäude. Anschlüsse folgen dem Grid.
+        roatationPivot.rotation = connectionCount == 0
+            ? transform.rotation
+            : grid.transform.rotation * Quaternion.Euler(0f, angle, 0f);
     }
 }

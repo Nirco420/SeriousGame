@@ -24,7 +24,7 @@ public class BuildingModel : MonoBehaviour
     private ResourceProduction production;
     private bool isPreview;
     public bool isPlaced {  get; private set; }
-
+    private BuildingModel integratedRoad;
     public void Awake() //Alle wichtigen Compoonents suchen und zuweisen
     {
         shapeUnits = GetComponentsInChildren<BuildingShapeUnit>();
@@ -43,6 +43,11 @@ public class BuildingModel : MonoBehaviour
         if (production != null)
         {
             production.enabled = false;
+            RoadConnection road = GetComponentInChildren<RoadConnection>();
+            if (road != null)
+            {
+                integratedRoad = road.GetComponent<BuildingModel>();
+            }
         }
     }
 
@@ -79,12 +84,20 @@ public class BuildingModel : MonoBehaviour
     {
         // Erst die gesamte Grundfläche prüfen und registrieren, dann Gameplay starten.
         List<Vector3> positions = GetAllBuildingPositions();
-        if (targetGrid.TrySetBuilding(this, positions) == false)
+        if (targetGrid.TrySetBuilding(this, positions, integratedRoad) == false)
         {
             return false;
         }
 
         isPlaced = true;
+
+        if (integratedRoad != null)
+        {
+            integratedRoad.isPlaced = true;
+
+            RoadConnection connection = integratedRoad.GetComponent<RoadConnection>();
+            connection.UpdateRoadAndNeighbors(targetGrid);
+        }
 
         for (int i = 0; i < renderers.Length; i++)
         {

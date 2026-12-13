@@ -47,17 +47,33 @@ public class GridManager : MonoBehaviour
         return (x,z);
     }
 
-    public bool TrySetBuilding(BuildingModel building, List<Vector3> allBuildingPositions) //Trägt das Gebäude auf die Zellen ein, wenn diese frei sind
+    public bool TrySetBuilding(BuildingModel building, List<Vector3> allBuildingPositions, BuildingModel integratedRoad = null) //Trägt das Gebäude auf die Zellen ein, wenn diese frei sind
     {
         if (building == null || CanBuild(allBuildingPositions) == false)
         {
             return false;
         }
 
+        (int x, int z) roadCell = default;
+
+        if (integratedRoad != null)
+        {
+            roadCell = WorldToGridPosition(integratedRoad.transform.position);
+        }
+
         foreach (Vector3 buildingPos in allBuildingPositions)
         {
             (int x, int z) = WorldToGridPosition(buildingPos);
-            grid[x, z].SetBuilding(building);
+
+            if(integratedRoad != null && x == roadCell.x && z == roadCell.z)
+            {
+                grid[x, z].SetBuilding(integratedRoad);
+            }
+            else
+            {
+                grid[x, z].SetBuilding(building);
+            }
+                
         }
         return true;
     }
