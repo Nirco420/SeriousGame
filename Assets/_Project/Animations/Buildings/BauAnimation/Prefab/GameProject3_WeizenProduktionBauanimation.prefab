@@ -1,0 +1,420 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4344325012405355941
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.007306785
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000023841858
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.610477
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.71890295
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.6951105
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -88.072
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      propertyPath: m_Name
+      value: GameProject3_WeizenProduktionBauanimation
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1256306319315486718}
+    - targetCorrespondingSourceObject: {fileID: 4730136721095921799, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6257987535078536400}
+    - targetCorrespondingSourceObject: {fileID: -4685514187122957287, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1565043387384696560}
+    - targetCorrespondingSourceObject: {fileID: -5580028405949514365, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2137061518630818203}
+    - targetCorrespondingSourceObject: {fileID: -485611747733897301, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5744108121191298224}
+    - targetCorrespondingSourceObject: {fileID: 4064089610140869459, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7264340767206061129}
+    - targetCorrespondingSourceObject: {fileID: 33600452759066483, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8553230853104784614}
+    - targetCorrespondingSourceObject: {fileID: -3797738848429575488, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6804864085857087684}
+    - targetCorrespondingSourceObject: {fileID: 1216093163133774194, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2810061562859855241}
+    - targetCorrespondingSourceObject: {fileID: -5651143118296628235, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 151955655785238621}
+    - targetCorrespondingSourceObject: {fileID: 3456033218781513724, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4692336791072296599}
+    - targetCorrespondingSourceObject: {fileID: 5669896250185307237, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3079348070388655604}
+    - targetCorrespondingSourceObject: {fileID: 2732027768420823172, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4564507995847009864}
+  m_SourcePrefab: {fileID: 100100000, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+--- !u!1 &194658909066076604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -4685514187122957287, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1565043387384696560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194658909066076604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 8
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &300808115577251574 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4064089610140869459, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7264340767206061129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300808115577251574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 9
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &997898965801059920 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5651143118296628235, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &151955655785238621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997898965801059920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 3
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &1064508873807640614 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5580028405949514365, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2137061518630818203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1064508873807640614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 3
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &1422134118567117401 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3456033218781513724, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4692336791072296599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1422134118567117401}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 3
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &1846537777101796641 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2732027768420823172, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4564507995847009864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846537777101796641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 2
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &3218467196944166103 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1216093163133774194, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2810061562859855241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3218467196944166103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 4
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &3497974494420089076 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1256306319315486718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3497974494420089076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f76ffa23b1e7b40b1b59a9ae6ab9b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssembleProfile
+  source: 0
+  parts: []
+  ignore: []
+  unwrapSingleChild: 1
+  settings: {fileID: 0}
+--- !u!1 &4340761937776939734 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 33600452759066483, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8553230853104784614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4340761937776939734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 1
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &4974478834294618638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -485611747733897301, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5744108121191298224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4974478834294618638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 5
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &8279199469847269824 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5669896250185307237, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3079348070388655604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8279199469847269824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 6
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &8575306928159422309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3797738848429575488, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6804864085857087684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8575306928159422309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 0
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
+--- !u!1 &9074461731311326498 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4730136721095921799, guid: ebb5409ab4ee28144a5b993420226f80, type: 3}
+  m_PrefabInstance: {fileID: 4344325012405355941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6257987535078536400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9074461731311326498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c48abbb1559e0f47a4c77fce5f4c42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::Weissenhorn.BuildAssemble.BuildAssemblePart
+  order: 7
+  extraDelay: 0
+  heightMultiplier: 1
+  direction: 0
+  customDirection: {x: 0, y: 1, z: -1}
+  tilt: 1
+  dust: 1
+  alwaysVisible: 0
