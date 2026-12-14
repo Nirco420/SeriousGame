@@ -86,6 +86,11 @@ public class BuildingUI : MonoBehaviour
         OnNextRoundPressed?.Invoke(true);
     }
 
+    public void SetRoundButtonActive(bool active)
+    {
+        nextRound.interactable = active;
+    }
+
     public void ShowCostBuilding(BuildingData buildingData, TextMeshProUGUI text, Image image) 
     { 
         BuildingData data = buildingData;

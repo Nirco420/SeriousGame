@@ -20,7 +20,6 @@ public class RoadConnection : MonoBehaviour
 
     private BuildingGridCell cell;
     private RoadManager roadManager;
-    private GridManager grid;
 
     private bool rightConnected;
     private bool leftConnected;
@@ -28,14 +27,17 @@ public class RoadConnection : MonoBehaviour
     private bool downConnected;
 
 
+    private HashSet<Vector2Int> entranceDirections = new HashSet<Vector2Int>();
+
+
     public void UpadeteConnections(GridManager grid, List<Vector2Int> markedCells)
     {
         (int x, int z) = grid.WorldToGridPosition(transform.position);
 
-         rightConnected = HasRoad(grid, markedCells, new Vector2Int (x+1, z));
-         leftConnected = HasRoad(grid, markedCells, new Vector2Int(x - 1, z));
-         upperConnected = HasRoad(grid, markedCells, new Vector2Int(x, z + 1));
-         downConnected = HasRoad(grid, markedCells, new Vector2Int(x, z - 1));
+         rightConnected = entranceDirections.Contains (Vector2Int.right) || HasRoad(grid, markedCells, new Vector2Int (x+1, z));
+         leftConnected = entranceDirections.Contains (Vector2Int.left) || HasRoad(grid, markedCells, new Vector2Int(x - 1, z));
+         upperConnected = entranceDirections.Contains (Vector2Int.up) || HasRoad(grid, markedCells, new Vector2Int(x, z + 1));
+         downConnected = entranceDirections.Contains(Vector2Int.down) || HasRoad(grid, markedCells, new Vector2Int(x, z - 1));
 
         List <bool> connections = new List<bool> { rightConnected, leftConnected, upperConnected, downConnected };
         int neighborsCount = 0;
@@ -48,7 +50,54 @@ public class RoadConnection : MonoBehaviour
             }
         }
 
-        UpadateModel(neighborsCount);
+        UpdateModel(neighborsCount, grid);
+    }
+
+    public void UpdateRoadAndNeighbors(GridManager grid, Vector2Int previewDirection = default)
+    {
+        List<Vector2Int> markedCells = new List<Vector2Int>();
+
+        (int x, int z) = grid.WorldToGridPosition(transform.position);
+
+        Vector2Int roadCell = new Vector2Int(x, z);
+
+        if (previewDirection != Vector2Int.zero)
+        {
+            markedCells.Add(roadCell + previewDirection);
+        }
+
+        UpadeteConnections(grid, markedCells);
+
+        markedCells.Clear();
+
+        if (previewDirection != Vector2Int.zero)
+        {
+            markedCells.Add(roadCell);
+        }
+
+        Vector2Int[] neighbors =
+        {
+        new Vector2Int(x + 1, z),
+        new Vector2Int(x - 1, z),
+        new Vector2Int(x, z + 1),
+        new Vector2Int(x, z - 1)
+    };
+
+        foreach (Vector2Int cell in neighbors)
+        {
+            BuildingModel building = grid.GetBuilding(cell.x, cell.y);
+
+            if (building == null ||
+                building.BuildingData.type != BuildingData.BuildingType.ROAD)
+            {
+                continue;
+            }
+
+            if (building.TryGetComponent<RoadConnection>(out var connection))
+            {
+                connection.UpadeteConnections(grid, markedCells);
+            }
+        }
     }
 
     private bool HasRoad(GridManager grid, List<Vector2Int> markedCells, Vector2Int currentCellPosition)
@@ -69,7 +118,7 @@ public class RoadConnection : MonoBehaviour
         
     }
 
-    public void UpadateModel(int connectionCount)
+    private void UpdateModel(int connectionCount, GridManager grid)
     {
         float angle = 0f;
 
@@ -167,6 +216,16 @@ public class RoadConnection : MonoBehaviour
                 break;
         }
         meshFilter.sharedMesh = currentMesh;
-        roatationPivot.localRotation = Quaternion.Euler(0f, angle, 0f);
+        // Einzelstücke behalten ihre Ausrichtung am Gebäude. Anschlüsse folgen dem Grid.
+        roatationPivot.rotation = connectionCount == 0
+            ? transform.rotation
+            : grid.transform.rotation * Quaternion.Euler(0f, angle, 0f);
+    }
+
+    public void SetEntranceDirection(Vector2Int direction)
+    {
+        entranceDirections.Add(direction);
     }
 }
+
+

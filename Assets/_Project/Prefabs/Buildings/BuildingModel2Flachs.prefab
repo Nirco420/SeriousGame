@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9324111273268517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7012118598875169580}
+  m_Layer: 0
+  m_Name: AccessPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7012118598875169580
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9324111273268517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.301, y: 0, z: -1.315}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8238978512123292853}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4013650843466426738
 GameObject:
   m_ObjectHideFlags: 0
@@ -33,6 +64,7 @@ Transform:
   - {fileID: 3719040072897314779}
   - {fileID: 8959322174313047327}
   - {fileID: 527441351187948143}
+  - {fileID: 7012118598875169580}
   m_Father: {fileID: 1172481137501791732}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5634706695920167698
@@ -46,7 +78,8 @@ GameObject:
   - component: {fileID: 1172481137501791732}
   - component: {fileID: 1444966299232267439}
   - component: {fileID: 542776685563004609}
-  - component: {fileID: 3723248679833745390}
+  - component: {fileID: 5102875582534262745}
+  - component: {fileID: 4175636507516097901}
   m_Layer: 0
   m_Name: BuildingModel2Flachs
   m_TagString: Untagged
@@ -99,7 +132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceProduction
   displayUI: {fileID: 8227390158010932785}
---- !u!114 &3723248679833745390
+--- !u!114 &5102875582534262745
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -108,9 +141,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 5634706695920167698}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 563e7dbc1e95ffe418562e0b83696096, type: 3}
+  m_Script: {fileID: 11500000, guid: b4264617dbe2e8d4ca8d2ec6a17f407b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Weissenhorn.BuildAssemble::MitBauanimation
+  m_EditorClassIdentifier: Assembly-CSharp::TransportTarget
+  displayName: Flachsfeld
+  acessPoint: {fileID: 7012118598875169580}
+--- !u!114 &4175636507516097901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634706695920167698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f93001450a1ec14f89cba23a4d99b1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingVisuals
+  buildingModel: {fileID: 4013650843466426738}
+  targetHighlight: {fileID: 0}
+  brightness: 0.5
 --- !u!1001 &1121795361384161423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -397,7 +447,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4327332305451835220, guid: 083ce6b106942b1449a05aaaf65e3c2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.806
+      value: 0.99
       objectReference: {fileID: 0}
     - target: {fileID: 4327332305451835220, guid: 083ce6b106942b1449a05aaaf65e3c2b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -479,7 +529,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4327332305451835220, guid: 083ce6b106942b1449a05aaaf65e3c2b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.127
+      value: -0.15
       objectReference: {fileID: 0}
     - target: {fileID: 4327332305451835220, guid: 083ce6b106942b1449a05aaaf65e3c2b, type: 3}
       propertyPath: m_LocalRotation.w

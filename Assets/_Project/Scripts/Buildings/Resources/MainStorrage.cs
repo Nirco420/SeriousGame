@@ -12,6 +12,9 @@ public class MainStorrage : MonoBehaviour
     [SerializeField] private int startWheed;
     [SerializeField] private int startFlachs;
     [SerializeField] private int startGold;
+    [SerializeField] private GameObject accessPoint;
+
+    public GameObject AccessPoint => accessPoint;
 
 
     public void Start()

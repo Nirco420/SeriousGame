@@ -35,6 +35,7 @@ public class RoadManager : MonoBehaviour
     public Dictionary<Vector2Int, BuildingModel> previews = new Dictionary<Vector2Int, BuildingModel>();
     private List<Vector2Int> cells = new List<Vector2Int>();
     private HashSet<RoadConnection> previewAffectRoads = new HashSet<RoadConnection>();
+   
 
     public void OnEnable()
     {
@@ -322,6 +323,8 @@ public class RoadManager : MonoBehaviour
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
         placement.LockDragging(true);
+        placement.placementHandler = null;
+        placement.placementCount = 1;
     }
 
     public bool PlaceRoads(SegmentStorage storage)

@@ -17,6 +17,7 @@ public class BuildingPlacement : MonoBehaviour
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button cancelButton;
     [SerializeField] private Button rotateButton; 
+    [SerializeField] private BuildingModel roadPrefab;
 
     public BuildingModel currentPreview {  get; private set; }
     private ResourceData buildingResource;
@@ -33,6 +34,10 @@ public class BuildingPlacement : MonoBehaviour
     public Func<SegmentStorage, bool> placementHandler;
     public int placementCount = 1;
 
+    private BuildingModel roadPreview;
+    private RoadConnection previewConnection;
+    private Vector2Int previousRoadCell;
+    private Vector2Int previousEntranceDirection;
 
     public void Start()
     {
@@ -41,7 +46,7 @@ public class BuildingPlacement : MonoBehaviour
         rotateButton.onClick.AddListener(RotatePreview);
     }
 
-    private void OnEnable() //BuildingPlacement als Empfänger hinzufügen
+    private void OnEnable() //BuildingPlacement als EmpfÃ¤nger hinzufÃ¼gen
     {
         inputManager.OnFingerMoved += OnTouchMoved;
         inputManager.OnFingerBegan += OnTouchBegan;
@@ -49,18 +54,18 @@ public class BuildingPlacement : MonoBehaviour
         buildingUI.OnBuildingSelected += GetSelectedBuilding;
     }
 
-    private void Update() //Pro Frame wird geprüft, ob eine Preview existiert, ob sie mind eine ShepUnit hat und alle Zellen darunter bebaubar sind
+    private void Update() //Pro Frame wird geprÃ¼ft, ob eine Preview existiert, ob sie mind eine ShepUnit hat und alle Zellen darunter bebaubar sind
     {
         if (currentPreview == null)
         {
             return;
         }
 
-        //UI an der Gebäudeposition platzieren
+        //UI an der GebÃ¤udeposition platzieren
         Vector3 position = mainCamera.WorldToScreenPoint(currentPreview.transform.position);
         placementPanel.transform.position = new Vector3(position.x, position.y, 0f);
 
-        bool canBuild = grid.CanBuild(currentPreview.GetAllBuildingPositions()); //Bool speichern um Buttons darüber zu steuern
+        bool canBuild = CanPlacePreview(); //Bool speichern um Buttons darÃ¼ber zu steuern
         
         BuildingData data = currentPreview.BuildingData;
 
@@ -75,6 +80,180 @@ public class BuildingPlacement : MonoBehaviour
         else
         {
             currentPreview.SetPreviewMaterial(negative);
+        }
+
+        UpdateRoadPreview(canBuild);
+    }
+
+    private bool CanPlacePreview()
+    {
+        List<Vector3> positions = currentPreview.GetAllBuildingPositions();
+
+        if (currentPreview.TryGetComponent<ResourceProduction>(out _))
+        {
+            if (currentPreview.TryGetRoadAccess(grid, out Vector2Int roadCell, out _) == false)
+            {
+                return false;
+            }
+
+            foreach (Vector3 position in positions)
+            {
+                (int x, int z) = grid.WorldToGridPosition(position);
+
+                if (x == roadCell.x && z == roadCell.y)
+                {
+                    return false;
+                }
+            }
+
+            BuildingModel existingBuilding = grid.GetBuilding(roadCell.x, roadCell.y);
+
+            if (existingBuilding != null)
+            {
+                if (existingBuilding.BuildingData.type != BuildingData.BuildingType.ROAD)
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                Vector3 roadPosition = grid.GridToWorldCenterPosition(roadCell.x, roadCell.y);
+
+                positions.Add(roadPosition);
+            }
+        }
+
+        return grid.CanBuild(positions);
+    }
+
+    private void UpdateRoadPreview(bool canBuild)
+    {
+        if (currentPreview.TryGetComponent<ResourceProduction>(out _) == false)
+        {
+            return;
+        }
+
+        if (currentPreview.TryGetRoadAccess(grid, out Vector2Int roadCell,
+            out Vector2Int entranceDirection) == false)
+        {
+            ClearRoadPreview();
+            return;
+        }
+
+        if (previewConnection != null &&
+            previousRoadCell == roadCell &&
+            previousEntranceDirection == entranceDirection)
+        {
+            if (roadPreview != null && roadPreview.gameObject.activeSelf)
+            {
+                roadPreview.SetPreviewMaterial(canBuild ? positive : negative);
+            }
+
+            return;
+        }
+
+        ResetRoadPreviewConnection();
+
+        previousRoadCell = roadCell;
+        previousEntranceDirection = entranceDirection;
+
+        BuildingModel existingBuilding =
+            grid.GetBuilding(roadCell.x, roadCell.y);
+
+        if (existingBuilding != null)
+        {
+            if (roadPreview != null)
+            {
+                roadPreview.gameObject.SetActive(false);
+            }
+
+            if (existingBuilding.BuildingData.type != BuildingData.BuildingType.ROAD)
+            {
+                return;
+            }
+
+            previewConnection = existingBuilding.GetComponent<RoadConnection>();
+        }
+        else
+        {
+            Vector3 roadPosition =
+                grid.GridToWorldCenterPosition(roadCell.x, roadCell.y);
+
+            if (roadPreview == null)
+            {
+                roadPreview = Instantiate(roadPrefab, roadPosition,
+                    grid.transform.rotation, currentPreview.transform.parent);
+
+                roadPreview.BeginPreview();
+                roadPreview.GetComponent<RoadDirection>().DeactivateArrows();
+            }
+
+            roadPreview.transform.position = roadPosition;
+            roadPreview.gameObject.SetActive(true);
+            roadPreview.SetPreviewMaterial(canBuild ? positive : negative);
+
+            previewConnection = roadPreview.GetComponent<RoadConnection>();
+        }
+
+        previewConnection.UpdateRoadAndNeighbors(grid, entranceDirection);
+    }
+
+    private bool PlaceResourceBuilding()
+    {
+        ResetRoadPreviewConnection();
+        UpdateRoadPreview(true);
+
+        if (previewConnection == null)
+        {
+            return false;
+        }
+
+        bool createRoad = roadPreview != null &&
+                          roadPreview.gameObject.activeSelf;
+
+        if (createRoad)
+        {
+            if (roadPreview.CompletePlacement(grid, segmentStorage) == false)
+            {
+                return false;
+            }
+        }
+
+        if (currentPreview.CompletePlacement(grid, segmentStorage) == false)
+        {
+            return false;
+        }
+
+        previewConnection.SetEntranceDirection(previousEntranceDirection);
+        previewConnection.UpdateRoadAndNeighbors(grid);
+
+        if (createRoad)
+        {
+            roadPreview = null;
+        }
+
+        previewConnection = null;
+
+        return true;
+    }
+
+    private void ResetRoadPreviewConnection()
+    {
+        if (previewConnection != null)
+        {
+            previewConnection.UpdateRoadAndNeighbors(grid);
+            previewConnection = null;
+        }
+    }
+
+    private void ClearRoadPreview()
+    {
+        ResetRoadPreviewConnection();
+        if (roadPreview != null)
+        {
+            roadPreview.gameObject.SetActive(false);
+            Destroy(roadPreview.gameObject);
+            roadPreview = null;
         }
     }
 
@@ -95,7 +274,7 @@ public class BuildingPlacement : MonoBehaviour
         currentPreview.Rotate(90f); 
     }
 
-    public void OnTouchBegan(Vector2 pos) //Erzeugt einen Ray von der Camera zum Objekt. Wenn einer der Objektcollider getroffen wurde, dann treffer position übergeben
+    public void OnTouchBegan(Vector2 pos) //Erzeugt einen Ray von der Camera zum Objekt. Wenn einer der Objektcollider getroffen wurde, dann treffer position Ã¼bergeben
     {
         isDragging = false;
 
@@ -109,7 +288,7 @@ public class BuildingPlacement : MonoBehaviour
             return;
         }
 
-        //Da collider hinter Button geprüft werden und die Platzierung dann nicht gescheid Funktioniert diese Prüfung. 
+        //Da collider hinter Button geprÃ¼ft werden und die Platzierung dann nicht gescheid Funktioniert diese PrÃ¼fung. 
         if (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)confirmButton.transform, pos, null) || RectTransformUtility.RectangleContainsScreenPoint((RectTransform)cancelButton.transform, pos, null) ||RectTransformUtility.RectangleContainsScreenPoint((RectTransform)rotateButton.transform, pos, null))
         {
             return;
@@ -127,7 +306,7 @@ public class BuildingPlacement : MonoBehaviour
         }
     }
 
-    public void OnTouchMoved(Vector2 pos) //Ein Ray von der camera zur Fingerposition erzeugen, wenn der MeshCollider der Baufläche getroffen wird, den Trefferpunkt in GridKoordinaten umrechen. Das Objekt dann auf diese GridKoordianten setzen
+    public void OnTouchMoved(Vector2 pos) //Ein Ray von der camera zur Fingerposition erzeugen, wenn der MeshCollider der BauflÃ¤che getroffen wird, den Trefferpunkt in GridKoordinaten umrechen. Das Objekt dann auf diese GridKoordianten setzen
     {
         if (lockDragging == false)
         {
@@ -152,7 +331,7 @@ public class BuildingPlacement : MonoBehaviour
         isDragging = false;
     }
 
-    public void GetSelectedBuilding(BuildingModel buildingPrefab)//Erzeugt das Gebäude mit den richtigen Gebäudedaten, erstmal nur als Vorschau
+    public void GetSelectedBuilding(BuildingModel buildingPrefab)//Erzeugt das GebÃ¤ude mit den richtigen GebÃ¤udedaten, erstmal nur als Vorschau
     {
         if (segmentRotation.isRotating == true)
         {
@@ -175,9 +354,14 @@ public class BuildingPlacement : MonoBehaviour
         placementPanel.SetActive(true);
     }
 
-    public void PlaceBuilding()//Hier wird das gebäude platziert, es werden nochmal alle Zellen geprüft und wenn diese frei sind, durch das Building belegt. Alle werte werden dann wieder zurückgesetzt
+    public void PlaceBuilding()//Hier wird das gebÃ¤ude platziert, es werden nochmal alle Zellen geprÃ¼ft und wenn diese frei sind, durch das Building belegt. Alle werte werden dann wieder zurÃ¼ckgesetzt
     {
         if(currentPreview == null)
+        {
+            return;
+        }
+
+        if (CanPlacePreview() == false)
         {
             return;
         }
@@ -196,6 +380,10 @@ public class BuildingPlacement : MonoBehaviour
         {
             success = placementHandler(segmentStorage);
         }
+        else if (currentPreview.TryGetComponent<ResourceProduction>(out _) == true)
+        {
+            success = PlaceResourceBuilding();
+        }
         else
         {
             success = currentPreview.CompletePlacement(grid, segmentStorage);
@@ -206,8 +394,12 @@ public class BuildingPlacement : MonoBehaviour
             return;
         }
 
+        TransportNetwork network = segmentStorage.Segment.GetComponent<TransportNetwork>();
+        network.UpdateNetwork();
+
         mainStorrage.RemoveResource(totalCost, data.costResource);
-        BauteileFliegenEin.Abspielen(currentPreview.gameObject); // Bauanimation „Bauteile fliegen ein“
+        ClearRoadPreview();
+        BauteileFliegenEin.Abspielen(currentPreview.gameObject); // Bauanimation â€žBauteile fliegen einâ€œ
 
         // Dieselbe Instanz bleibt bestehen.
         placementHandler = null;
@@ -220,9 +412,10 @@ public class BuildingPlacement : MonoBehaviour
 
     private void ClearPreview() //Entfernt die Vorschau bzw. das Modell bei einem Auswahlswechsel
     {
+        ClearRoadPreview();
         if (currentPreview != null)
         {
-            // Sofort ausblenden, da Destroy erst am Frame Ende ausgeführt wird.
+            // Sofort ausblenden, da Destroy erst am Frame Ende ausgefÃ¼hrt wird.
             currentPreview.gameObject.SetActive(false);
             Destroy(currentPreview.gameObject);
         }

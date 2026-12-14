@@ -47,7 +47,7 @@ public class GridManager : MonoBehaviour
         return (x,z);
     }
 
-    public bool TrySetBuilding(BuildingModel building, List<Vector3> allBuildingPositions) //Trägt das Gebäude auf die Zellen ein, wenn diese frei sind
+    public bool TrySetBuilding(BuildingModel building, List<Vector3> allBuildingPositions)
     {
         if (building == null || CanBuild(allBuildingPositions) == false)
         {
@@ -59,6 +59,7 @@ public class GridManager : MonoBehaviour
             (int x, int z) = WorldToGridPosition(buildingPos);
             grid[x, z].SetBuilding(building);
         }
+
         return true;
     }
 

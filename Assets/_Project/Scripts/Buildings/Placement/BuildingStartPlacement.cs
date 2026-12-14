@@ -34,7 +34,6 @@ public class BuildingStartPlacement : MonoBehaviour
     void Start()
     {
         building.CompletePlacement(grid, segmentStorage);
-
     }
 
 }
