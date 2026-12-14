@@ -39,7 +39,7 @@ Material:
     - _LightTintStrength: 0.3
     - _MaskPower: 1.5
     - _MidLevel: 0.5
-    - _OutlineWidth: 0.012
+    - _OutlineWidth: 0.029
     - _PaletteAmount: 0
     - _ReceiveShadowAmount: 1
     - _RimPower: 3
