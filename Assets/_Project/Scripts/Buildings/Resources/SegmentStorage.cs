@@ -73,15 +73,14 @@ public class SegmentStorage : MonoBehaviour
         resourceBuildings.Remove(productionBuilding);
     }
 
-    public void ProducePerRound() //Durch Producer Liste itterrieren und jeden Produzieren lassen.
+    public void ProducePerRound()
     {
         foreach (ResourceProduction producer in resourceBuildings)
         {
             producer.ProduceResource();
-            Debug.Log("Resource wurde hinzugefügt: " + currentAmount + "/" + maxCapacity);
         }
     }
-    
+
 
     public bool HasAssignment (int slot)
     {

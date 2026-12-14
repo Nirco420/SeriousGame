@@ -1,7 +1,4 @@
-﻿using NUnit.Framework;
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
+﻿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,9 +25,6 @@ public class SegmentStorageUI : MonoBehaviour
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;
     [SerializeField] private RoadPathFinder pathFinder;
-
-
-    [SerializeField] private TMP_Dropdown targetTropdown;
     [SerializeField] private CreatePath createPath;
 
     [SerializeField] private TextMeshProUGUI cartSlot1Target;
@@ -39,13 +33,18 @@ public class SegmentStorageUI : MonoBehaviour
 
     private SegmentStorage segmentStorage;
     private int cartSlot;
+    private TransportTargetSelection targetSelection;
 
-    private List<TransportTarget> buildings = new List<TransportTarget>();
+    private void Awake()
+    {
+        targetSelection = cartManager.GetComponent<TransportTargetSelection>();
+    }
 
     public void OnEnable()
     {
         inputManager.OnTap += OpenUI;
         cartManager.OnAssignmentChanged += OnAssignmentChanged;
+        targetSelection.OnTargetSelected += OnTargetSelected;
     }
 
     public void Start()
@@ -54,20 +53,22 @@ public class SegmentStorageUI : MonoBehaviour
         cartSlot1.onClick.AddListener(() => ToggleCart(1));
         cartSlot2.onClick.AddListener(() => ToggleCart(2));
         cartSlot3.onClick.AddListener(() => ToggleCart(3));
-
-        targetTropdown.onValueChanged.AddListener(OnTargetSelected);
-        CloseTargetSelection();
     }
 
     public void OpenUI(Vector2 pos) //Öffnet die UI und Instanziert die Werte
     {
+        if(targetSelection.isSelecting == true || targetSelection.selectionEndFrame == Time.frameCount)
+        {
+            return;
+        }
+
         SegmentStorage storage = GetStorageAtPosition(pos);
 
         if (storage == null)
         {
             return;
         }
-        CloseTargetSelection();
+        cartSlot = 0;
         segmentStorage = storage;
 
 
@@ -85,7 +86,7 @@ public class SegmentStorageUI : MonoBehaviour
 
     public void CloseUI() //Schliest die UI wieder
     {
-        CloseTargetSelection();
+        cartSlot = 0;
         segmentStorageUi.SetActive(false);
     }
 
@@ -110,7 +111,7 @@ public class SegmentStorageUI : MonoBehaviour
 
         if (segmentStorage.HasAssignment(slot))
         {
-            CloseTargetSelection();
+            cartSlot = 0;
             cartManager.RemoveCart(segmentStorage, slot);
             RefreshCartButtons();
             return;
@@ -121,147 +122,41 @@ public class SegmentStorageUI : MonoBehaviour
             return;
         }
 
-        OpenTargetSelection(slot);
+        cartSlot = slot;
 
+        if (targetSelection.StartTargetSelection(segmentStorage) == true)
+        {
+            segmentStorageUi.SetActive(false);
+        }
+        else
+        {
+            cartSlot = 0;
+        }
     }
 
-    private bool FillTargetOptions()
+    private void OnTargetSelected(TransportTarget target)
     {
-        buildings.Clear();
-        targetTropdown.ClearOptions();
-
-        if (pathFinder == null || segmentStorage == null || segmentStorage.Segment == null || segmentStorage.StartPoint == null || segmentStorage.Grid == null || segmentStorage.Grid.IsReady == false)
-        {
-            targetTropdown.AddOptions(new List<string> { "Zielauswahl nicht verfügbar" });
-            return false;
-        }
-
-        Segment segment = segmentStorage.Segment;
-        GridManager grid = segmentStorage.Grid;
-        Vector3 startPosition = segmentStorage.StartPoint.position;
-
-        List<string> optionNames = new List<string> { "Ziel wählen" };
-
-        foreach (TransportTarget target in segment.transportTargets)
-        {
-            if (target == null || target.isActiveAndEnabled == false)
-            {
-                continue;
-            }
-
-            if (target.ownerSegment != segment || target.AcessPoint == null)
-            {
-                continue;
-            }
-
-            if (target.GetComponent<SegmentStorage>() == segmentStorage)
-            {
-                continue;
-            }
-
-            List<Vector3> route = pathFinder.CreateWorldRoute(grid, startPosition, target.AcessPoint.position);
-
-            if (route.Count == 0)
-            {
-                continue;
-            }
-
-            buildings.Add(target);
-
-            string targetName = target.DisplayName;
-            optionNames.Add(targetName);
-
-            
-        }
-
-        if (buildings.Count == 0)
-        {
-            targetTropdown.AddOptions(new List<string> { "Keine erreichbaren Ziele" });
-            return false;
-        }
-
-        targetTropdown.AddOptions(optionNames);
-        return true;
-    }
-
-    private void OpenTargetSelection(int slot)
-    {
-        if (segmentStorage == null || cartManager == null || targetTropdown == null)
+        if (cartSlot == 0 || segmentStorage == null)
         {
             return;
         }
 
-        if (slot < 1 || slot > 3 || segmentStorage.HasAssignment(slot) == true || cartManager.availableCarts <= 0)
+        if (target == null || target.isActiveAndEnabled == false || target.AcessPoint == null || target.ownerSegment != segmentStorage.Segment)
         {
-            return;
-        }
-
-        Button[] slotButtons = {cartSlot1,  cartSlot2, cartSlot3 };
-        Button slotButton = slotButtons[slot - 1];
-
-        if (slotButton == null)
-        {
-            return;
-        }
-
-        CloseTargetSelection();
-        bool hasTargets = FillTargetOptions();
-        cartSlot = hasTargets ? slot : 0;
-
-        targetTropdown.SetValueWithoutNotify(0);
-        targetTropdown.RefreshShownValue();
-        targetTropdown.interactable = hasTargets;
-        targetTropdown.gameObject.SetActive(true);
-
-        Canvas.ForceUpdateCanvases();
-        RectTransform buttonRect = (RectTransform)slotButton.transform;
-
-        RectTransform dropdownRect = (RectTransform)targetTropdown.transform;
-
-        dropdownRect.pivot = new Vector2(0f, 1f);
-        dropdownRect.position = buttonRect.TransformPoint(new Vector3(buttonRect.rect.xMax + 12f, buttonRect.rect.yMax, 0f));
-
-        targetTropdown.transform.SetAsLastSibling();
-        if (hasTargets)
-        {
-            // Beim Schließen stoppt Unity die Coroutine zusammen mit dem Dropdown.
-            targetTropdown.StartCoroutine(ShowTargetDropdown());
-        }
-    }
-
-    private IEnumerator ShowTargetDropdown()
-    {
-        // TMP initialisiert seine Animation erst in Start nach dem ersten Aktivieren.
-        yield return null;
-        targetTropdown.Show();
-    }
-    
-    private void OnTargetSelected(int index)
-    {
-        if (index <= 0 || cartSlot == 0)
-        {
-            return;
-        }
-
-        TransportTarget target = buildings[index - 1];
-
-        if (target == null || target.isActiveAndEnabled == false || target.ownerSegment != segmentStorage.Segment)
-        {
-            CloseTargetSelection();
+            cartSlot = 0;
             return;
         }
 
         Vector3 startPosition = segmentStorage.StartPoint.position;
         Vector3 targetPosition = target.AcessPoint.position;
 
-        List<Vector3> wordlPath = pathFinder.CreateWorldRoute(segmentStorage.Grid, startPosition, targetPosition);
+        List<Vector3> worldPath = pathFinder.CreateWorldRoute(segmentStorage.Grid, startPosition, targetPosition);
 
-        SplineContainer spline = createPath.CreateSpline(wordlPath, segmentStorage.Grid, startPosition, targetPosition);
+        SplineContainer spline = createPath.CreateSpline(worldPath, segmentStorage.Grid, startPosition, targetPosition);
 
         if (spline == null)
         {
             Debug.Log("Für dieses Ziel konnte keine Spline erzeugt werden");
-            targetTropdown.SetValueWithoutNotify(0);
             return;
         }
 
@@ -270,30 +165,16 @@ public class SegmentStorageUI : MonoBehaviour
         if (cartManager.AssignCart(segmentStorage, cartSlot, assignment) == false)
         {
             Destroy(spline.gameObject);
-            targetTropdown.SetValueWithoutNotify(0);
             Debug.Log("Der Wagen konnte nicht zugewiesen werden");
             return;
         }
-
-        CloseTargetSelection();
-        RefreshCartButtons();
-    }
-
-    private void CloseTargetSelection()
-    {
+        targetSelection.EndTargetSelection();
         cartSlot = 0;
-        buildings.Clear();
+        RefreshCartButtons();
 
-        if(targetTropdown == null)
-        {
-            return;
-        }
-
-        targetTropdown.Hide();
-        targetTropdown.gameObject.SetActive(false);
-        targetTropdown.ClearOptions();
+        segmentStorageUi.SetActive(true);
+        PositionPanel();
     }
-
 
     private void RefreshCartButtons()
     {
@@ -374,9 +255,10 @@ public class SegmentStorageUI : MonoBehaviour
 
     public void OnDisable()
     {
-        CloseTargetSelection();
+        cartSlot = 0;
         inputManager.OnTap -= OpenUI;
         cartManager.OnAssignmentChanged -= OnAssignmentChanged;
+        targetSelection.OnTargetSelected -= OnTargetSelected;
     }
 
 

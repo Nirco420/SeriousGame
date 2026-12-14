@@ -4,11 +4,13 @@ using UnityEngine.Splines;
 public class CartManager : MonoBehaviour
 {
     [SerializeField] private int totalCarts = 2;
+    [SerializeField] private int maxCartCapacity;
     [SerializeField] private GameObject cartPrefab; 
 
     public int TotalCarts => totalCarts;
     public int availableCarts { get; private set; }
 
+    public int MaxCartCapacity => maxCartCapacity;  
 
     public event System.Action<SegmentStorage> OnAssignmentChanged;
 
@@ -87,6 +89,4 @@ public class CartManager : MonoBehaviour
             RemoveCart(storage, slot);
         }
     }
-
-  
 }

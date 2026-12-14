@@ -24,7 +24,6 @@ public class BuildingModel : MonoBehaviour
     private ResourceProduction production;
     private bool isPreview;
     public bool isPlaced {  get; private set; }
-    private BuildingModel integratedRoad;
     public void Awake() //Alle wichtigen Compoonents suchen und zuweisen
     {
         shapeUnits = GetComponentsInChildren<BuildingShapeUnit>();
@@ -43,11 +42,6 @@ public class BuildingModel : MonoBehaviour
         if (production != null)
         {
             production.enabled = false;
-            RoadConnection road = GetComponentInChildren<RoadConnection>();
-            if (road != null)
-            {
-                integratedRoad = road.GetComponent<BuildingModel>();
-            }
         }
     }
 
@@ -84,20 +78,12 @@ public class BuildingModel : MonoBehaviour
     {
         // Erst die gesamte Grundfläche prüfen und registrieren, dann Gameplay starten.
         List<Vector3> positions = GetAllBuildingPositions();
-        if (targetGrid.TrySetBuilding(this, positions, integratedRoad) == false)
+        if (targetGrid.TrySetBuilding(this, positions) == false)
         {
             return false;
         }
 
         isPlaced = true;
-
-        if (integratedRoad != null)
-        {
-            integratedRoad.isPlaced = true;
-
-            RoadConnection connection = integratedRoad.GetComponent<RoadConnection>();
-            connection.UpdateRoadAndNeighbors(targetGrid);
-        }
 
         for (int i = 0; i < renderers.Length; i++)
         {
@@ -134,5 +120,33 @@ public class BuildingModel : MonoBehaviour
             positions.Add(unit.transform.position);
         }
         return positions;
+    }
+
+    public bool TryGetRoadAccess(GridManager grid, out Vector2Int roadCell, out Vector2Int entranceDirection)
+    {
+        roadCell = Vector2Int.zero;
+        entranceDirection = Vector2Int.zero;
+
+        if (TryGetComponent<TransportTarget>(out var target) == false)
+        {
+            return false;
+        }
+
+        (int x, int z) = grid.WorldToGridPosition(target.AcessPoint.position);
+        roadCell = new Vector2Int(x, z);
+
+        foreach (BuildingShapeUnit unit in shapeUnits)
+        {
+            (int buildingX, int buildingZ) = grid.WorldToGridPosition(unit.transform.position);
+            Vector2Int buildingCell = new Vector2Int(buildingX, buildingZ);
+            Vector2Int difference = buildingCell - roadCell;
+
+            if (Mathf.Abs(difference.x) + Mathf.Abs(difference.y) == 1)
+            {
+                entranceDirection = difference;
+                return true;
+            }
+        }
+        return false;
     }
 }

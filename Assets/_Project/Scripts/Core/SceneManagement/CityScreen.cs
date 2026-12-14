@@ -19,6 +19,8 @@ public class CityScreen : MonoBehaviour
 
     [SerializeField] private Transform endPositionLeft;
     [SerializeField] private Transform endPositionRight;
+
+    [SerializeField] private TransportTargetSelection targetSelection;
      
 
     
@@ -29,6 +31,11 @@ public class CityScreen : MonoBehaviour
 
     private void IsCityClicked(Vector2 input) //Prüft ob Finger Collider von der Stadt getroffen hat, wenn ja Kamerafahrt und Scenenwechesel einleiten
     {
+        if(targetSelection.isSelecting == true || targetSelection.selectionEndFrame == Time.frameCount)
+        {
+            return;
+        }
+
         Ray ray = mainCamera.ScreenPointToRay(input);
 
         if (cityCollider.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity))

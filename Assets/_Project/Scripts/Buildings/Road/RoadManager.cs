@@ -323,6 +323,8 @@ public class RoadManager : MonoBehaviour
         cells.Clear();
         currentBuildingState = BuildingState.IDLE;
         placement.LockDragging(true);
+        placement.placementHandler = null;
+        placement.placementCount = 1;
     }
 
     public bool PlaceRoads(SegmentStorage storage)

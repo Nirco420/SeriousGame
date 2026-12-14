@@ -27,14 +27,17 @@ public class RoadConnection : MonoBehaviour
     private bool downConnected;
 
 
+    private HashSet<Vector2Int> entranceDirections = new HashSet<Vector2Int>();
+
+
     public void UpadeteConnections(GridManager grid, List<Vector2Int> markedCells)
     {
         (int x, int z) = grid.WorldToGridPosition(transform.position);
 
-         rightConnected = HasRoad(grid, markedCells, new Vector2Int (x+1, z));
-         leftConnected = HasRoad(grid, markedCells, new Vector2Int(x - 1, z));
-         upperConnected = HasRoad(grid, markedCells, new Vector2Int(x, z + 1));
-         downConnected = HasRoad(grid, markedCells, new Vector2Int(x, z - 1));
+         rightConnected = entranceDirections.Contains (Vector2Int.right) || HasRoad(grid, markedCells, new Vector2Int (x+1, z));
+         leftConnected = entranceDirections.Contains (Vector2Int.left) || HasRoad(grid, markedCells, new Vector2Int(x - 1, z));
+         upperConnected = entranceDirections.Contains (Vector2Int.up) || HasRoad(grid, markedCells, new Vector2Int(x, z + 1));
+         downConnected = entranceDirections.Contains(Vector2Int.down) || HasRoad(grid, markedCells, new Vector2Int(x, z - 1));
 
         List <bool> connections = new List<bool> { rightConnected, leftConnected, upperConnected, downConnected };
         int neighborsCount = 0;
@@ -50,13 +53,27 @@ public class RoadConnection : MonoBehaviour
         UpdateModel(neighborsCount, grid);
     }
 
-    public void UpdateRoadAndNeighbors(GridManager grid)
+    public void UpdateRoadAndNeighbors(GridManager grid, Vector2Int previewDirection = default)
     {
         List<Vector2Int> markedCells = new List<Vector2Int>();
 
+        (int x, int z) = grid.WorldToGridPosition(transform.position);
+
+        Vector2Int roadCell = new Vector2Int(x, z);
+
+        if (previewDirection != Vector2Int.zero)
+        {
+            markedCells.Add(roadCell + previewDirection);
+        }
+
         UpadeteConnections(grid, markedCells);
 
-        (int x, int z) = grid.WorldToGridPosition(transform.position);
+        markedCells.Clear();
+
+        if (previewDirection != Vector2Int.zero)
+        {
+            markedCells.Add(roadCell);
+        }
 
         Vector2Int[] neighbors =
         {
@@ -204,4 +221,11 @@ public class RoadConnection : MonoBehaviour
             ? transform.rotation
             : grid.transform.rotation * Quaternion.Euler(0f, angle, 0f);
     }
+
+    public void SetEntranceDirection(Vector2Int direction)
+    {
+        entranceDirections.Add(direction);
+    }
 }
+
+
