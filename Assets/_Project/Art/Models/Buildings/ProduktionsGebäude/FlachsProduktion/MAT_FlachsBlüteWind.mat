@@ -12,7 +12,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _WINDMASK_VERTEXCOLOR
+  - _WINDMASK_HEIGHT
   - _WIND_ON
   m_InvalidKeywords: []
   m_LightmapFlags: 4
@@ -40,7 +40,7 @@ Material:
     - _LightTintStrength: 0.3
     - _MaskPower: 1.5
     - _MidLevel: 0.5
-    - _OutlineWidth: 0.03
+    - _OutlineWidth: 0.006
     - _PaletteAmount: 0
     - _ReceiveShadowAmount: 1
     - _RimPower: 3
@@ -50,13 +50,13 @@ Material:
     - _Threshold1: 0.4
     - _Threshold2: 0.8
     - _UseLightColor: 1
-    - _WindBottom: 0
+    - _WindBottom: -0.13
     - _WindFreq: 0.6
-    - _WindMask: 1
+    - _WindMask: 0
     - _WindOn: 1
     - _WindSpeed: 1.5
     - _WindStrength: 0.15
-    - _WindTop: 1.95
+    - _WindTop: 0.66
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _FixedLightDir: {r: 0.4, g: 0.8, b: 0.45, a: 0}
