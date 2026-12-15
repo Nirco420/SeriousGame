@@ -23926,7 +23926,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0510012323b3a74bbad09cac3ab461a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainStorrage
-  startWood: 100
+  startWood: 30
   startWheed: 10
   startFlachs: 10
   startGold: 10
@@ -26215,6 +26215,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 605457696}
   m_Mesh: {fileID: 7751003148159188010, guid: 46adebe984dd30e4890395aa0098ea69, type: 3}
+--- !u!4 &608241215 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
+  m_PrefabInstance: {fileID: 865410612}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &608299755
 GameObject:
   m_ObjectHideFlags: 0
@@ -38270,15 +38275,15 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1669348543}
     m_Modifications:
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.84342
+      value: -822.68097
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -320.03754
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -38290,15 +38295,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 2470865289167562182, guid: 5e42c6b4a408d0444b944c334e00b7d0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -72265,6 +72270,7 @@ Transform:
   - {fileID: 1577189543}
   - {fileID: 391309270}
   - {fileID: 590993015}
+  - {fileID: 608241215}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1671504774
@@ -90595,4 +90601,3 @@ SceneRoots:
   - {fileID: 1195740814}
   - {fileID: 1669348543}
   - {fileID: 956566359}
-  - {fileID: 865410612}
