@@ -10,7 +10,7 @@ public class DemendManger : MonoBehaviour
     public event Action<DemandData, int> OnDemandDisplayRequested;
     public event Action OnDemandCompleted;
 
-    [SerializeField]private List<DemandData> demands = new List<DemandData>();
+    [SerializeField] private List<DemandData> demands = new List<DemandData>();
     [SerializeField] private MainStorrage mainStorrage;
     [SerializeField] private BarometerManager barometerManager;
     private DemandData currentDemend;

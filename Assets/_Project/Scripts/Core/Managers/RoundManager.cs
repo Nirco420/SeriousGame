@@ -24,11 +24,13 @@ public class RoundManager : MonoBehaviour
     {
         if (isRoundFinished == false || isRoundLocked == true)
         {
-            return;
+           return;
         }
 
         isRoundLocked = true;
         ui.SetRoundButtonActive(false);
+
+        
 
         foreach (TransportManager transport in transports)
         {

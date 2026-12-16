@@ -6096,7 +6096,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemendUI
   demendManger: {fileID: 1299571105}
-  demandPanel: {fileID: 1898543215}
+  demandPanel: {fileID: 1651938309}
   headlineText: {fileID: 1690260438}
   descriptionText: {fileID: 1022344850}
   resourceName: {fileID: 1705843898}
