@@ -15,6 +15,8 @@ public class GridManager : MonoBehaviour
 
     private void Awake() //Grid erzeugen und je nach größe der Widht und Height neue Felder erzeugen und ins 2D-Array aufnehmen
     {
+        Application.targetFrameRate = 60;
+
         if (width <= 0 || height <= 0 || cellSize <= 0f || meshCollider == null)
         {
             return;
