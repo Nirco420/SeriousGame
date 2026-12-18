@@ -6,16 +6,12 @@ public class AnimateCharacter : MonoBehaviour
 {
     [SerializeField] private RectTransform characterPanelEuphemia;
     [SerializeField] private RectTransform characterPanelGeneral;
-    //[SerializeField] private GameObject speechBubble;
+    [SerializeField] private GameObject speechBubbleLeft;
+    [SerializeField] private GameObject speechBubbleRight;
     [SerializeField] private float moveDuration;
 
     private string right = "right";
     private string left = "left";
-
-    public void Start()
-    {
-        StartCoroutine(TestCharacterAnimation());
-    }
 
     public void StartFadeIn(RectTransform character, string direction)
     {
@@ -104,25 +100,5 @@ public class AnimateCharacter : MonoBehaviour
         characterPanelEuphemia.gameObject.SetActive(false);
         characterPanelGeneral.gameObject.SetActive(false);
         yield return null;
-    }
-
-    public IEnumerator TestCharacterAnimation()
-    {
-        characterPanelEuphemia.gameObject.SetActive(true);
-        StartFadeIn(characterPanelEuphemia, "left");
-
-        yield return new WaitForSeconds(2f);
-
-        StartFadeOut(characterPanelEuphemia, "left");
-
-        yield return new WaitForSeconds(5f);
-
-        characterPanelGeneral.gameObject.SetActive(true);
-        StartFadeIn(characterPanelGeneral, "right");
-
-        yield return new WaitForSeconds(2f);
-
-        StartFadeOut(characterPanelGeneral, "right");
-        
     }
 }
