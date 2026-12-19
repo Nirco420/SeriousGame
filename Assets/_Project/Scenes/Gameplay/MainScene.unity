@@ -6081,7 +6081,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!114 &149421777
 MonoBehaviour:
@@ -10303,9 +10303,9 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279545702}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1751521906}
   - {fileID: 534317126}
@@ -10313,7 +10313,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -24, y: -340}
+  m_AnchoredPosition: {x: -24, y: -550}
   m_SizeDelta: {x: 158.71, y: 148.13}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &279545704
@@ -39289,7 +39289,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1913079398}
   m_HandleRect: {fileID: 1913079397}
   m_Direction: 0
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -58567,10 +58567,10 @@ RectTransform:
   - {fileID: 1958391947}
   m_Father: {fileID: 1751521906}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -445.5}
-  m_SizeDelta: {x: 0, y: 889}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -50, y: 100}
+  m_SizeDelta: {x: 750, y: 1000}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1336769695
 MonoBehaviour:
@@ -90228,7 +90228,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1924101480}
   m_HandleRect: {fileID: 1924101479}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -90835,6 +90835,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2433138533534209609, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
       propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863323006691745200, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863323006691745200, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+      propertyPath: m_OverrideSorting
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3602535408918877647, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
