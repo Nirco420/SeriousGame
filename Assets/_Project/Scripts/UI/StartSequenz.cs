@@ -11,6 +11,8 @@ public class StartSequenz : MonoBehaviour
     [SerializeField] private RectTransform character;
     [SerializeField] private float moveDuration = 1.0f;
 
+    public AnimateCharacter animateCharacter;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,6 +60,8 @@ public class StartSequenz : MonoBehaviour
         speechBubble.SetActive(true);
     }
 
+
+    
     
  
 }
