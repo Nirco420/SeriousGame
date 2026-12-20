@@ -18,6 +18,7 @@ public class BuildingPlacement : MonoBehaviour
     [SerializeField] private Button cancelButton;
     [SerializeField] private Button rotateButton; 
     [SerializeField] private BuildingModel roadPrefab;
+    [SerializeField] private TutorialBuildingRestriction restriction;
 
     public BuildingModel currentPreview {  get; private set; }
     private ResourceData buildingResource;
@@ -89,9 +90,19 @@ public class BuildingPlacement : MonoBehaviour
     {
         List<Vector3> positions = currentPreview.GetAllBuildingPositions();
 
+        if (restriction != null && !restriction.CanBuild(grid, positions))
+        {
+            return false;
+        }
+
         if (currentPreview.TryGetComponent<ResourceProduction>(out _))
         {
             if (currentPreview.TryGetRoadAccess(grid, out Vector2Int roadCell, out _) == false)
+            {
+                return false;
+            }
+
+            if (restriction != null && !restriction.IsRoadCellAllowed(roadCell))
             {
                 return false;
             }
@@ -233,6 +244,12 @@ public class BuildingPlacement : MonoBehaviour
         }
 
         previewConnection = null;
+
+        // Tutorial-Baubeschränkung aufheben
+        if (restriction != null)
+        {
+            restriction.RemoveRestriction();
+        }
 
         return true;
     }

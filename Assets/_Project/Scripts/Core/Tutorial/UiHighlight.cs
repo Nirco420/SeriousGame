@@ -18,12 +18,6 @@ public class UiHighlight : MonoBehaviour
 
     private RectTransform[] uiElements;
 
-
-    public void Start()
-    {
-        HighlightUI("EndRoundButton", "up");
-    }
-
     public void HighlightUI(string highlightTarget, string direction)
     {
         uiElements = parentCanvas.GetComponentsInChildren<RectTransform>(true);
