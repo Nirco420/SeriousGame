@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.EnhancedTouch;
-
+using UnityEngine.UI;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
@@ -42,7 +44,7 @@ public class InputManager : MonoBehaviour
                 case TouchPhase.Ended:
                     OnFingerEnded?.Invoke(TrackFingerEndPosition(touch));
 
-                    if (touch.isTap == true)
+                    if (touch.isTap == true && IsPointerOverUI(touch.screenPosition) == false)
                     {
                         OnTap?.Invoke(touch.screenPosition);
                     }
@@ -75,6 +77,26 @@ public class InputManager : MonoBehaviour
     public Vector2 TrackFingerEndPosition(Touch touch)
     {
         return touch.screenPosition;
+    }
+
+    private bool IsPointerOverUI(Vector2 position)
+    {
+        PointerEventData pointerData = new PointerEventData(EventSystem.current);
+        pointerData.position = position;
+
+        List<RaycastResult> results = new List<RaycastResult>();
+
+        EventSystem.current.RaycastAll(pointerData, results);
+
+        foreach (RaycastResult result in results)
+        {
+            if (result.module is GraphicRaycaster)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 
