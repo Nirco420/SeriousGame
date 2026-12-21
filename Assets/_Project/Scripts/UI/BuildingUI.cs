@@ -9,6 +9,7 @@ public class BuildingUI : MonoBehaviour
 {
     public event Action<BuildingModel> OnBuildingSelected;
     public event Action<bool> OnNextRoundPressed;
+    public event Action OnBuildingMenueOpened;
 
     [SerializeField] private Button buildingButton;
     [SerializeField] private GameObject buildingPanel;
@@ -58,6 +59,8 @@ public class BuildingUI : MonoBehaviour
 
         RefreshUiButtons();
         buildingPanel.SetActive(true);
+
+        OnBuildingMenueOpened?.Invoke();
     }
 
     public void BuildingFinished() //Methode das Panel wir aus zu schalten

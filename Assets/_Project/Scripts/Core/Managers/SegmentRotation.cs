@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ public class SegmentRotation : MonoBehaviour
 
 
     public Segment currentSegment => segments[currentSegmentIndex];
+    public event Action <Segment> OnSegmentRotated;
 
 
     public bool isRotating;
@@ -68,6 +70,8 @@ public class SegmentRotation : MonoBehaviour
         }
         Debug.Log("Aktives Segment: " + currentSegment.name);
         isRotating = false;
+
+        OnSegmentRotated?.Invoke(currentSegment);
     
     }
 

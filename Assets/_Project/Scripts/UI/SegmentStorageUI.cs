@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Splines;
+using System;
 
 public class SegmentStorageUI : MonoBehaviour
 {
@@ -34,6 +35,8 @@ public class SegmentStorageUI : MonoBehaviour
     private SegmentStorage segmentStorage;
     private int cartSlot;
     private TransportTargetSelection targetSelection;
+
+    public event Action<SegmentStorage> OnStorageOpened;
 
     private void Awake()
     {
@@ -82,6 +85,8 @@ public class SegmentStorageUI : MonoBehaviour
         RefreshCartButtons();
         segmentStorageUi.SetActive(true);
         PositionPanel();
+
+        OnStorageOpened?.Invoke(segmentStorage);
     }
 
     public void CloseUI() //Schliest die UI wieder

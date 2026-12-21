@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
+using System;
 
 
 public class RoundManager : MonoBehaviour
@@ -13,6 +14,8 @@ public class RoundManager : MonoBehaviour
 
     [SerializeField] private List<TransportManager> transports = new List<TransportManager>();
     private bool isRoundLocked;
+
+    public event Action<int> OnRoundEnded;
 
 
     private void OnEnable() //Event von der Ui abonnieren
@@ -44,6 +47,8 @@ public class RoundManager : MonoBehaviour
 
         currentRound++;
         demendManger.CheckDemandsForRound(currentRound);
+
+        OnRoundEnded?.Invoke(currentRound);
 
         StartCoroutine(WaitForCarts());
     }
