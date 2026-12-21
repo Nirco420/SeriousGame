@@ -17,6 +17,9 @@ public class BarometerManager : MonoBehaviour
 
     private bool isGameOver;
     private int currentValue;
+
+    public bool IsMoving { get; private set; }
+    public RectTransform Indicator => circle;
  
     public void Awake()
     {
@@ -32,6 +35,7 @@ public class BarometerManager : MonoBehaviour
 
     public IEnumerator MoveCircle() //Kreis per Lerp bewegen 
     {
+        IsMoving = true;
         float time = 0;
         Vector2 startPos = circle.anchoredPosition;
         Vector2 targetPos = middlePosition + new Vector2(currentValue * cellSize, 0f);
@@ -64,6 +68,7 @@ public class BarometerManager : MonoBehaviour
         circle.anchoredPosition = targetPos;
         SetTransparency(targetAlpha);
         drums.volume = targetVolume;
+        IsMoving = false;
 
     }
 

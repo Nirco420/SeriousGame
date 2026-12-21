@@ -43,7 +43,6 @@ public class CartManager : MonoBehaviour
         availableCarts--;
         OnAssignmentChanged?.Invoke(storage);
 
-        OnAssignmentChanged?.Invoke(storage);
         OnCartAssigned?.Invoke(storage, assignment);
 
         return true;

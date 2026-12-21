@@ -21391,7 +21391,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &481645798
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21943,8 +21943,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.0459, y: -38.871735}
-  m_SizeDelta: {x: 798.6926, y: 306.4813}
+  m_AnchoredPosition: {x: 0, y: -30}
+  m_SizeDelta: {x: 1050, y: 390}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &492617136
 MonoBehaviour:
@@ -22071,9 +22071,9 @@ MonoBehaviour:
   m_fontSize: 60
   m_fontSizeBase: 60
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 35
-  m_fontSizeMax: 72
+  m_fontSizeMax: 60
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -22107,7 +22107,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.89450085, y: 1.2646484, z: -10.962372, w: 8.488525}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -25165,8 +25165,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 214, y: -422.21606}
-  m_SizeDelta: {x: 160, y: 117.5681}
+  m_AnchoredPosition: {x: 224, y: -209}
+  m_SizeDelta: {x: 250, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &564937955
 MonoBehaviour:
@@ -31858,10 +31858,10 @@ RectTransform:
   - {fileID: 492617135}
   m_Father: {fileID: 2080594613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 69, y: -358}
-  m_SizeDelta: {x: -50, y: -1647.987}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1300, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &729338014
 MonoBehaviour:
@@ -40877,9 +40877,9 @@ RectTransform:
   m_Father: {fileID: 50145061}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 10, y: 10}
-  m_AnchoredPosition: {x: -5415.5, y: -7753.5}
-  m_SizeDelta: {x: -10831, y: -15507}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &891716730
 MonoBehaviour:
@@ -40893,10 +40893,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5946c7ebc330044080291273b922139, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnimateCharacter
-  characterPanelEuphemia: {fileID: 37563185}
-  characterPanelGeneral: {fileID: 1402497568}
-  speechBubbleLeft: {fileID: 0}
-  speechBubbleRight: {fileID: 0}
   moveDuration: 1
 --- !u!114 &891716731
 MonoBehaviour:
@@ -40991,31 +40987,36 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a12a2f6f6154dc4fb663a0f80b4570e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TutorTutorialProcessial
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialProcess
   dialogueTexts:
   - "Da seid Ihr ja endlich, Magistrat! Ich bin Euphemia Fugger, Gr\xE4fin von Wei\xDFenhorn."
+  - Hier oben seht Ihr, wie viel Weizen, Holz und Flachs wir auf Vorrat haben.
   - Die Franzosen wollen eine Menge Waren und die unheimliche Summe von 3.300 Gulden!
   - "Nicht auszudenken, was sie der Stadt antun w\xFCrden, sollten wir scheitern..."
   - "Wir sind weit marschiert. Meine Soldaten hungern. Vier S\xE4cke Weizen, und
     zwar bald!"
+  - "Drei Runden habt Ihr Zeit. Dann erwarte ich die vier S\xE4cke Weizen."
   - Wir brauchen Weizen. Tippt auf den Hammer und baut ein Feld.
-  - "Setzt das Feld auf den leuchtenden Platz und best\xE4tigt mit dem Haken."
+  - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt mit dem Haken."
   - Ohne Weg kommt kein Wagen zum Feld.
-  - "Baut einen Weg zum Sammelplatz. Jedes St\xFCck kostet 1 Holz."
+  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1 Holz."
   - "Gut! Feld und Weg kosten Holz. Holz brauchen wir f\xFCr fast alles."
-  - "Uns fehlt Holz. Erst muss der Holzf\xE4ller liefern."
-  - "Das Feld erntet jede Runde 1 Sack. Was drau\xDFen liegt, muss erst in die Stadt."
-  - Tippt auf das Plus am Hof und schickt einen Wagen.
-  - "Jetzt k\xF6nnt Ihr die Runde beenden. Seht zu, wie der Wagen f\xE4hrt."
-  - "Ein Feld allein schafft die vier S\xE4cke nicht rechtzeitig. Baut ein zweites."
-  - "Der Weizen kam in der Stadt an! In eurer \xDCbersicht seht ihr die neuen angekommenen
-    Ressourcen."
-  - Wir haben genug Weizen. Ruft den Offizier und gebt ihm alles.
+  - Wischt nach rechts zum Wald. Dort bekommen wir Holz.
+  - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten Platz und best\xE4tigt mit dem Haken."
+  - "Auch der Holzf\xE4ller braucht einen Weg. Verbindet seinen Anschluss mit dem Hof."
+  - "Tippt auf den Hof und dann auf das Plus. W\xE4hlt den Holzf\xE4ller als Ziel des Wagens."
+  - Wischt nach links zum Weizen. Tippt dort auf den Hof, auf das Plus und dann auf das Feld.
+  - "Beendet die Runde. Zuerst wird geerntet, dann holen die Wagen die Waren ab."
+  - "Gut gemacht! Die Wagen haben Weizen und Holz zu den beiden H\xF6fen gebracht."
+  - "Ein Weizenfeld erntet pro Runde einen Sack. Mit einem zweiten Feld k\xF6nnen wir mehr ernten."
+  - "Tippt auf den Hammer, w\xE4hlt ein Weizenfeld und baut es auf der neuen Markierung."
+  - "Beendet die n\xE4chste Runde und wartet, bis beide Wagen zur\xFCck sind."
+  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf \xBBAlles geben\xAB."
   - "Die Franzosen sind zufrieden. Doch der Weizen fehlt jetzt unseren B\xFCrgern."
   - "In eurer \xDCbersicht seht ihr anhand des Pendels, wie das Gem\xFCt ist. Versucht
     die Balance zu halten!"
   - "Die N\xE4chte werden kalt. Bringt f\xFCnf Ladungen Holz f\xFCr unsere Feuer!"
-  - Holz kommt aus dem Wald. Wischt, um zum Wald zu drehen.
+  - "F\xFCnf Ladungen Holz! Das fehlt uns beim Bauen. \xD6ffnet die Forderung und tippt auf \xBBAlles geben\xAB."
   - "Unser zweiter Wagen wartet noch. Schickt ihn zum Holzf\xE4ller."
   - "Unsere Verb\xE4nde sind aufgebraucht. Bringt vier B\xFCndel Flachs!"
   - Flachs haben wir noch keinen. Baut schnell ein Flachsfeld.
@@ -41035,17 +41036,65 @@ MonoBehaviour:
   wheedArea: {fileID: 2071173241}
   woodArea: {fileID: 169303366}
   flachsArea: {fileID: 1449068048}
-  uiHighlight: {fileID: 0}
-  worldHighlight: {fileID: 0}
-  animateCharacter: {fileID: 0}
-  speechBubbleEuph: {fileID: 0}
-  speechBubbleEuphText: {fileID: 0}
-  speechBubbleGen: {fileID: 0}
-  speechBubbleGenText: {fileID: 0}
-  euphemia: {fileID: 0}
-  General: {fileID: 0}
-  parentCanvas: {fileID: 0}
-  weiterButton: {fileID: 0}
+  uiHighlight: {fileID: 891716734}
+  worldHighlight: {fileID: 891716736}
+  animateCharacter: {fileID: 891716730}
+  speechBubbleEuph: {fileID: 2014201504}
+  speechBubbleEuphText: {fileID: 1850498338}
+  speechBubbleGen: {fileID: 2080594612}
+  speechBubbleGenText: {fileID: 492617137}
+  euphemia: {fileID: 37563185}
+  General: {fileID: 1402497568}
+  parentCanvas: {fileID: 1195740817}
+  weiterButton: {fileID: 564937955}
+  weiterButtonGeneral: {fileID: 1932188977}
+  inputBlocker: {fileID: 637454924}
+  inputManager: {fileID: 295763475}
+  demendManger: {fileID: 1299571105}
+  demendUI: {fileID: 149421777}
+  roundManager: {fileID: 54676805}
+  firstDemand: {fileID: 11400000, guid: 4ddb69cf1f769d4418c7fc13b95ebbb4, type: 2}
+  secondDemand: {fileID: 11400000, guid: 958ae2370ce61664fa2d1c54a86eefa6, type: 2}
+  previewSeconds: 3
+  buildingUI: {fileID: 1338792684}
+  placement: {fileID: 869379425}
+  rotation: {fileID: 511730905}
+  hammerButton: {fileID: 1083211779}
+  resourceButton: {fileID: 579309663}
+  roadButton: {fileID: 1969718599}
+  placementPanel: {fileID: 1013731415}
+  confirmButton: {fileID: 1013731412}
+  storageUI: {fileID: 891716738}
+  firstCart: {fileID: 891716739}
+  mainCamera: {fileID: 1904973879}
+  endRoundButton: {fileID: 1273637121}
+  wheedAreaB: {fileID: 1896101002}
+  targetSelection: {fileID: 419721524}
+  demandButton: {fileID: 279545704}
+  barometer: {fileID: 1577189544}
+  barometerTrack: {fileID: 783928469}
+--- !u!114 &891716738 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4223150003796534323, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+  m_PrefabInstance: {fileID: 6814912272752825715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 443a384279da6ed4497369d1de6bbac0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SegmentStorageUI
+--- !u!114 &891716739 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 448101841682278226, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+  m_PrefabInstance: {fileID: 6814912272752825715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &891716736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50568,10 +50617,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1338792683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -716.5042}
-  m_SizeDelta: {x: -1035.2206, y: -1563.0084}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 165}
+  m_SizeDelta: {x: 195, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1083211779
 MonoBehaviour:
@@ -57030,8 +57079,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 3.0196, y: -10.5686}
-  m_SizeDelta: {x: -6.0392, y: -78.5093}
+  m_AnchoredPosition: {x: 3, y: -22}
+  m_SizeDelta: {x: -20, y: -150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1261667302
 MonoBehaviour:
@@ -57080,8 +57129,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -57710,10 +57759,10 @@ RectTransform:
   - {fileID: 1850498337}
   m_Father: {fileID: 2014201505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 69, y: -358}
-  m_SizeDelta: {x: -50, y: -1647.987}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1300, y: 700}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1277301098
 MonoBehaviour:
@@ -67766,8 +67815,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 3.0196, y: -10.5686}
-  m_SizeDelta: {x: -6.0392, y: -78.5093}
+  m_AnchoredPosition: {x: 3, y: -22}
+  m_SizeDelta: {x: -20, y: -150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1508193216
 MonoBehaviour:
@@ -67816,8 +67865,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -79510,8 +79559,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.0459, y: -38.871735}
-  m_SizeDelta: {x: 798.6926, y: 306.4813}
+  m_AnchoredPosition: {x: 0, y: -30}
+  m_SizeDelta: {x: 1050, y: 390}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1850498338
 MonoBehaviour:
@@ -79563,9 +79612,9 @@ MonoBehaviour:
   m_fontSize: 60
   m_fontSizeBase: 60
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 35
-  m_fontSizeMax: 72
+  m_fontSizeMax: 60
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
@@ -79599,7 +79648,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.89450085, y: 1.2646484, z: -10.962372, w: 8.488525}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -82633,8 +82682,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 214, y: -422.21606}
-  m_SizeDelta: {x: 160, y: 117.5681}
+  m_AnchoredPosition: {x: 224, y: -209}
+  m_SizeDelta: {x: 250, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1932188977
 MonoBehaviour:
@@ -87439,8 +87488,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -39.461914, y: 314.99023}
-  m_SizeDelta: {x: -224.92383, y: 312.3086}
+  m_AnchoredPosition: {x: 0, y: 185}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2014201506
 MonoBehaviour:
@@ -88739,6 +88788,183 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1896101000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896101001}
+  - component: {fileID: 1896101002}
+  m_Layer: 0
+  m_Name: WheedAreaB
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896101001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 3.65, y: -0, z: -18.38}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1896101004}
+  - {fileID: 1896101006}
+  - {fileID: 1896101008}
+  - {fileID: 1896101010}
+  m_Father: {fileID: 1876072106}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &1896101002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e663412ebe641394b9ca28a4bd0d4e08, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialBuildingArea
+  grid: {fileID: 1580077682}
+  buildingCell1: {fileID: 1896101004}
+  buildingCell2: {fileID: 1896101006}
+  buildingCell3: {fileID: 1896101008}
+  roadCell: {fileID: 1896101010}
+--- !u!1 &1896101003
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896101004}
+  m_Layer: 0
+  m_Name: BuildingGridCell1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896101004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101003}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1722362, y: 1.474515e-17, z: 0.11070728}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1896101001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1896101005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896101006}
+  m_Layer: 0
+  m_Name: BuildingGridCell2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896101006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101005}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.1722357, y: 8.971773e-18, z: 0.11070633}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1896101001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1896101007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896101008}
+  m_Layer: 0
+  m_Name: BuildingGridCell3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896101008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101007}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.1722364, y: -1.0652286e-17, z: 0.11070633}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1896101001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1896101009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896101010}
+  m_Layer: 0
+  m_Name: RoadCell
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896101010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896101009}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.172236, y: 9.486769e-19, z: 0.11070633}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1896101001}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2071173239
 GameObject:
   m_ObjectHideFlags: 0
@@ -88918,8 +89144,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 83, y: 190}
-  m_SizeDelta: {x: -224.92383, y: 312.3086}
+  m_AnchoredPosition: {x: 0, y: 185}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2080594614
 MonoBehaviour:
@@ -92723,6 +92949,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6180473606568905800, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2071173240}
+    - targetCorrespondingSourceObject: {fileID: 6180473606568905800, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1896101001}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6813562865241806578, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
       insertIndex: -1

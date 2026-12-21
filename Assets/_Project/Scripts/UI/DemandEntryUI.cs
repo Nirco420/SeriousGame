@@ -15,6 +15,7 @@ public class DemandEntryUI : MonoBehaviour
     [SerializeField] private Button aufschub;
 
     private DemendManger demandManager;
+    public Button GiveAllButton => giveAll;
 
 
     public void Setup(DemandData currentDemand, int remainingRounds, DemendManger manager) //Initialisiert die Aktuelle Forderung in der Forderungsübersicht

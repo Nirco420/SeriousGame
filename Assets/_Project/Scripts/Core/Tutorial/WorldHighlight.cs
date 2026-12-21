@@ -1,5 +1,5 @@
 using DG.Tweening;
-using Unity.Android.Gradle;
+using UnityEngine.UI;
 using UnityEngine;
 
 public class WorldHighlight : MonoBehaviour
@@ -16,7 +16,10 @@ public class WorldHighlight : MonoBehaviour
     {
         Vector3 pos = mainCamera.WorldToScreenPoint(targetObject.position);
 
+        RemoveHighlight();
         highlightingArrow = Instantiate(highlightingArrowPrefab, parentCanvas);
+        foreach (Graphic graphic in highlightingArrow.GetComponentsInChildren<Graphic>())
+            graphic.raycastTarget = false;
 
         highlightingArrow.anchorMin = new Vector2(0.5f, 0.5f);
         highlightingArrow.anchorMax = new Vector2(0.5f, 0.5f);
@@ -31,7 +34,9 @@ public class WorldHighlight : MonoBehaviour
 
     public void RemoveHighlight()
     {
+        if (!highlightingArrow) return;
         highlightingArrow.DOKill();
         Destroy(highlightingArrow.gameObject);
+        highlightingArrow = null;
     }
 }

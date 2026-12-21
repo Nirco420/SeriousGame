@@ -18,6 +18,9 @@ public class InputManager : MonoBehaviour
     public event Action<int> OnSwipe;
     public event Action<Vector2> OnTap;
 
+    public bool GameplayInputBlocked { get; set; }
+    public int TutorialSwipeDirection { get; set; }
+
     [SerializeField] private float swipeRange = 120f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,8 +32,18 @@ public class InputManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameplayInputBlocked && TutorialSwipeDirection == 0) return;
+
         foreach (var touch in Touch.activeTouches)
         {
+            if (TutorialSwipeDirection != 0)
+            {
+                Vector2 delta = touch.screenPosition - touch.startScreenPosition;
+                if (touch.phase == TouchPhase.Ended && delta.x * TutorialSwipeDirection >= swipeRange && Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+                    OnSwipe?.Invoke(TutorialSwipeDirection);
+                continue;
+            }
+
             switch (touch.phase)
             {
                 case TouchPhase.Began:

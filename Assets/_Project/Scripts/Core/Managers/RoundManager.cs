@@ -33,22 +33,18 @@ public class RoundManager : MonoBehaviour
         isRoundLocked = true;
         ui.SetRoundButtonActive(false);
 
-        
+        foreach (SegmentStorage storage in storages)
+        {
+            storage.ProducePerRound();
+        }
 
         foreach (TransportManager transport in transports)
         {
             transport.StartTransport();
         }
 
-        foreach (SegmentStorage storage in storages)
-        {
-            storage.ProducePerRound();
-        }
-
         currentRound++;
         demendManger.CheckDemandsForRound(currentRound);
-
-        OnRoundEnded?.Invoke(currentRound);
 
         StartCoroutine(WaitForCarts());
     }
@@ -62,6 +58,8 @@ public class RoundManager : MonoBehaviour
 
         isRoundLocked = false;
         ui.SetRoundButtonActive(true);
+
+        OnRoundEnded?.Invoke(currentRound);
     }
 
     private void OnDisable() //Event wieder deabonnieren

@@ -25,6 +25,7 @@ public class DemendUI : MonoBehaviour
     private DemandData demandData;
     private ResourceData resourceData;
     private DemandEntryUI demandEntry;
+    public DemandEntryUI ActiveEntry => demandEntry;
     private bool currentState = false;
 
     public event Action OnDemandClosed;
@@ -91,6 +92,12 @@ public class DemendUI : MonoBehaviour
             OnDemandOverviewOpend?.Invoke();
         }
 
+    }
+
+    public void CloseDemandOverview()
+    {
+        currentState = false;
+        demandOverview.SetActive(false);
     }
 
     private void RemoveDemandEntry()
