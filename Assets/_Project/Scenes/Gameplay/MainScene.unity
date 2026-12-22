@@ -870,6 +870,7 @@ GameObject:
   - component: {fileID: 20162294}
   - component: {fileID: 20162296}
   - component: {fileID: 20162295}
+  - component: {fileID: 20162297}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -934,6 +935,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20162293}
   m_CullTransparentMesh: 1
+--- !u!114 &20162297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20162293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &22112699
 GameObject:
   m_ObjectHideFlags: 0
@@ -6524,7 +6540,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1729745af529a3e4d93afafa029bc987, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 4cc1f02706238474ab1e645dee976d3b, type: 2}
     - target: {fileID: 919132149155446097, guid: 1729745af529a3e4d93afafa029bc987, type: 3}
@@ -10586,6 +10602,7 @@ GameObject:
   - component: {fileID: 279545706}
   - component: {fileID: 279545705}
   - component: {fileID: 279545704}
+  - component: {fileID: 279545707}
   m_Layer: 0
   m_Name: DemendToggleButton
   m_TagString: Untagged
@@ -10696,6 +10713,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279545702}
   m_CullTransparentMesh: 1
+--- !u!114 &279545707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279545702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &279614643
 GameObject:
   m_ObjectHideFlags: 0
@@ -19591,7 +19623,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: 6e84d49a9079f51499161cb146119347, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: f33806e0e848aca4fa990b89be1eccaf, type: 2}
     - target: {fileID: 919132149155446097, guid: 6e84d49a9079f51499161cb146119347, type: 3}
@@ -25980,7 +26012,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e6b2fbc85709b544c9de33bf9287c936, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c07889358e9062e4ea3929a8282887ef, type: 2}
     - target: {fileID: 919132149155446097, guid: e6b2fbc85709b544c9de33bf9287c936, type: 3}
@@ -34961,7 +34993,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: -6400281290468069383, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
@@ -40990,62 +41022,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialProcess
   dialogueTexts:
   - "Da seid Ihr ja endlich, Magistrat! Ich bin Euphemia Fugger, Gr\xE4fin von Wei\xDFenhorn."
-  - Hier oben seht Ihr, wie viel Weizen, Holz und Flachs wir auf Vorrat haben.
-  - Die Franzosen wollen eine Menge Waren und die unheimliche Summe von 3.300 Gulden!
+  - "Hier oben seht Ihr, wie viel Weizen, Holz und Flachs wir auf Vorrat haben."
+  - "Die Franzosen wollen eine Menge Waren und die unheimliche Summe von 3.300 Gulden!"
   - "Nicht auszudenken, was sie der Stadt antun w\xFCrden, sollten wir scheitern..."
-  - "Wir sind weit marschiert. Meine Soldaten hungern. Vier S\xE4cke Weizen, und
-    zwar bald!"
+  - "Wir sind weit marschiert. Meine Soldaten hungern. Vier S\xE4cke Weizen, und zwar bald!"
   - "Drei Runden habt Ihr Zeit. Dann erwarte ich die vier S\xE4cke Weizen."
-  - Wir brauchen Weizen. Tippt auf den Hammer und baut ein Feld.
-  - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt
-    mit dem Haken."
-  - Ohne Weg kommt kein Wagen zum Feld.
-  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1
-    Holz."
+  - "Wir brauchen Weizen. Tippt auf den Hammer und baut ein Feld."
+  - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt mit dem Haken."
+  - "Ohne Weg kommt kein Wagen zum Feld."
+  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1 Holz."
   - "Gut! Feld und Weg kosten Holz. Holz brauchen wir f\xFCr fast alles."
-  - Wischt nach rechts zum Wald. Dort bekommen wir Holz.
-  - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten
-    Platz und best\xE4tigt mit dem Haken."
-  - "Auch der Holzf\xE4ller braucht einen Weg. Verbindet seinen Anschluss mit dem
-    Hof."
-  - "Tippt auf den Hof und dann auf das Plus. W\xE4hlt den Holzf\xE4ller als Ziel
-    des Wagens."
-  - Wischt nach links zum Weizen. Tippt dort auf den Hof, auf das Plus und dann auf
-    das Feld.
-  - Beendet die Runde. Zuerst wird geerntet, dann holen die Wagen die Waren ab.
+  - "Wischt nach rechts zum Wald. Dort bekommen wir Holz."
+  - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten Platz und best\xE4tigt mit dem Haken."
+  - "Auch der Holzf\xE4ller braucht einen Weg. Verbindet seinen Anschluss mit dem Hof."
+  - "Tippt auf den Hof und dann auf das Plus. W\xE4hlt den Holzf\xE4ller als Ziel des Wagens."
+  - "Wischt nach links zum Weizen. Tippt dort auf den Hof, auf das Plus und dann auf das Feld."
+  - "Beendet die Runde. Zuerst wird geerntet, dann holen die Wagen die Waren ab."
   - "Gut gemacht! Die Wagen haben Weizen und Holz zu den beiden H\xF6fen gebracht."
-  - Unser Weizenfeld liefert jede Runde einen Sack Weizen.
-  - 
-  - "Damit der Weizen vom Hof in die Stadt kommt, brauchen wir einen Weg. Verbindet
-    die beiden markierten Anschl\xFCsse."
-  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf
-    \xBBAlles geben\xAB."
+  - "Unser Weizenfeld liefert jede Runde einen Sack Weizen."
+  - ""
+  - "Damit der Weizen vom Hof in die Stadt kommt, brauchen wir einen Weg. Verbindet die beiden markierten Anschl\xFCsse."
+  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf \xBBAlles geben\xAB."
   - "Die Franzosen sind zufrieden. Doch der Weizen fehlt jetzt unseren B\xFCrgern."
-  - "In eurer \xDCbersicht seht ihr anhand des Pendels, wie das Gem\xFCt ist. Versucht
-    die Balance zu halten!"
+  - "In eurer \xDCbersicht seht ihr anhand des Pendels, wie das Gem\xFCt ist. Versucht die Balance zu halten!"
   - "Die N\xE4chte werden kalt. Bringt f\xFCnf Ladungen Holz f\xFCr unsere Feuer!"
   - "\xD6ffnet die Forderung des Offiziers und tippt diesmal auf \xBBH\xE4lfte geben\xAB."
   - "Unsere Verb\xE4nde sind aufgebraucht. Bringt vier B\xFCndel Flachs!"
-  - Wischt nach rechts zu den Flachsfeldern. Dort bauen wir Flachs an.
-  - "Tippt auf den Hammer und w\xE4hlt das Flachsfeld. Richtet es auf der Markierung
-    aus und best\xE4tigt mit dem Haken."
-  - Verbindet zuerst das Flachsfeld mit dem Hof. Baut dann vom Hof aus einen Weg
-    zur Stadt.
-  - "Bis zur ersten Ernte brauchen wir noch Zeit. \xD6ffnet die Forderung und bittet
-    den Offizier um Aufschub."
-  - "Eine Runde mehr! Jetzt liegt Wei\xDFenhorn in Euren H\xE4nden, Magistrat. Viel
-    Gl\xFCck!"
-  - "Tippt auf den Weizenhof, dann auf das zweite Plus. W\xE4hlt die Stadt als Ziel.
-    Wischt danach nach rechts zum Wald."
-  - Auch das Holz muss in die Stadt. Verbindet den Waldhof mit dem Stadtanschluss.
-  - "Tippt am Waldhof erneut auf den Wagen des Holzf\xE4llers, um ihn abzuw\xE4hlen.
-    Tippt dann auf das Plus und w\xE4hlt die Stadt."
-  - "Beendet die Runde. Jetzt bringen die Wagen Weizen und Holz von den beiden H\xF6fen
-    in die Stadt."
-  - "Geben wir dem Offizier alles, fehlt uns das Holz zum Bauen. Deshalb k\xF6nnen
-    wir ihm diesmal nur die H\xE4lfte geben."
-  - "Hier seht Ihr Eure Wagen. Links steht, wie viele Ihr noch zuweisen k\xF6nnt,
-    rechts, wie viele Ihr insgesamt habt."
+  - "Wischt nach rechts zu den Flachsfeldern. Dort bauen wir Flachs an."
+  - "Tippt auf den Hammer und w\xE4hlt das Flachsfeld. Richtet es auf der Markierung aus und best\xE4tigt mit dem Haken."
+  - "Verbindet zuerst das Flachsfeld mit dem Hof. Baut dann vom Hof aus einen Weg zur Stadt."
+  - "Bis zur ersten Ernte brauchen wir noch Zeit. \xD6ffnet die Forderung und bittet den Offizier um Aufschub."
+  - "Eine Runde mehr! Jetzt liegt Wei\xDFenhorn in Euren H\xE4nden, Magistrat. Viel Gl\xFCck!"
+  - "Tippt auf den Weizenhof, dann auf das zweite Plus. W\xE4hlt die Stadt als Ziel. Wischt danach nach rechts zum Wald."
+  - "Auch das Holz muss in die Stadt. Verbindet den Waldhof mit dem Stadtanschluss."
+  - "Tippt am Waldhof erneut auf den Wagen des Holzf\xE4llers, um ihn abzuw\xE4hlen. Tippt dann auf das Plus und w\xE4hlt die Stadt."
+  - "Beendet die Runde. Jetzt bringen die Wagen Weizen und Holz von den beiden H\xF6fen in die Stadt."
+  - "Geben wir dem Offizier alles, fehlt uns das Holz zum Bauen. Deshalb k\xF6nnen wir ihm diesmal nur die H\xE4lfte geben."
+  - "Hier seht Ihr Eure Wagen. Links steht, wie viele Ihr noch zuweisen k\xF6nnt, rechts, wie viele Ihr insgesamt habt."
   restriction: {fileID: 891716737}
   wheedArea: {fileID: 2071173241}
   woodArea: {fileID: 169303366}
@@ -42127,6 +42140,7 @@ GameObject:
   - component: {fileID: 921216809}
   - component: {fileID: 921216811}
   - component: {fileID: 921216810}
+  - component: {fileID: 921216812}
   m_Layer: 0
   m_Name: WheedMenge
   m_TagString: Untagged
@@ -42191,6 +42205,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921216808}
   m_CullTransparentMesh: 1
+--- !u!114 &921216812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921216808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &921913614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43630,6 +43659,7 @@ GameObject:
   - component: {fileID: 958088874}
   - component: {fileID: 958088876}
   - component: {fileID: 958088875}
+  - component: {fileID: 958088877}
   m_Layer: 5
   m_Name: France
   m_TagString: Untagged
@@ -43694,6 +43724,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 958088873}
   m_CullTransparentMesh: 1
+--- !u!114 &958088877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958088873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: 15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &958735573
 GameObject:
   m_ObjectHideFlags: 0
@@ -45895,7 +45940,7 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2429630976318109243, guid: f9a51778c0f93b7438a8c36eb02da2f9, type: 3}
-      propertyPath: 'm_Materials.Array.data[3]'
+      propertyPath: m_Materials.Array.data[3]
       value: 
       objectReference: {fileID: 2100000, guid: 8b1701b64fdf2de45981ce65af9e9e92, type: 2}
     - target: {fileID: 3237980566590946124, guid: f9a51778c0f93b7438a8c36eb02da2f9, type: 3}
@@ -49677,6 +49722,7 @@ GameObject:
   - component: {fileID: 1058647135}
   - component: {fileID: 1058647137}
   - component: {fileID: 1058647136}
+  - component: {fileID: 1058647138}
   m_Layer: 5
   m_Name: "Wei\xDFenhorn"
   m_TagString: Untagged
@@ -49741,6 +49787,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058647134}
   m_CullTransparentMesh: 1
+--- !u!114 &1058647138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058647134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1062509578
 GameObject:
   m_ObjectHideFlags: 0
@@ -50619,6 +50680,7 @@ GameObject:
   - component: {fileID: 1083211781}
   - component: {fileID: 1083211780}
   - component: {fileID: 1083211779}
+  - component: {fileID: 1083211782}
   m_Layer: 5
   m_Name: Building Buttton
   m_TagString: Untagged
@@ -50640,10 +50702,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1338792683}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 165}
-  m_SizeDelta: {x: 195, y: 200}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -716.50415}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1083211779
 MonoBehaviour:
@@ -50739,6 +50801,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1083211777}
   m_CullTransparentMesh: 1
+--- !u!114 &1083211782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083211777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.38039216}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1085904495
 GameObject:
   m_ObjectHideFlags: 0
@@ -51024,6 +51101,7 @@ GameObject:
   - component: {fileID: 1088846655}
   - component: {fileID: 1088846657}
   - component: {fileID: 1088846656}
+  - component: {fileID: 1088846658}
   m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
@@ -51088,6 +51166,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1088846654}
   m_CullTransparentMesh: 1
+--- !u!114 &1088846658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088846654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1091636802
 GameObject:
   m_ObjectHideFlags: 0
@@ -52337,6 +52430,7 @@ GameObject:
   - component: {fileID: 1133410250}
   - component: {fileID: 1133410252}
   - component: {fileID: 1133410251}
+  - component: {fileID: 1133410253}
   m_Layer: 0
   m_Name: Round
   m_TagString: Untagged
@@ -52402,6 +52496,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133410249}
   m_CullTransparentMesh: 1
+--- !u!114 &1133410253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133410249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1137391432
 GameObject:
   m_ObjectHideFlags: 0
@@ -53410,6 +53519,7 @@ GameObject:
   - component: {fileID: 1166587105}
   - component: {fileID: 1166587107}
   - component: {fileID: 1166587106}
+  - component: {fileID: 1166587108}
   m_Layer: 0
   m_Name: WoodMenge
   m_TagString: Untagged
@@ -53474,6 +53584,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166587104}
   m_CullTransparentMesh: 1
+--- !u!114 &1166587108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166587104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1173962251 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
@@ -57536,6 +57661,7 @@ GameObject:
   - component: {fileID: 1273637123}
   - component: {fileID: 1273637122}
   - component: {fileID: 1273637121}
+  - component: {fileID: 1273637124}
   m_Layer: 5
   m_Name: EndRoundButton
   m_TagString: Untagged
@@ -57645,6 +57771,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1273637119}
   m_CullTransparentMesh: 1
+--- !u!114 &1273637124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273637119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1273730798
 GameObject:
   m_ObjectHideFlags: 0
@@ -62107,6 +62248,7 @@ GameObject:
   - component: {fileID: 1390358311}
   - component: {fileID: 1390358313}
   - component: {fileID: 1390358312}
+  - component: {fileID: 1390358314}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -62171,6 +62313,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1390358310}
   m_CullTransparentMesh: 1
+--- !u!114 &1390358314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390358310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1391739869
 GameObject:
   m_ObjectHideFlags: 0
@@ -64835,7 +64992,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: -6400281290468069383, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
@@ -65847,8 +66004,8 @@ Mesh:
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  'm_MeshMetrics[0]': 1
-  'm_MeshMetrics[1]': 1
+  m_MeshMetrics[0]: 1
+  m_MeshMetrics[1]: 1
   m_MeshOptimizationFlags: 1
   m_StreamData:
     serializedVersion: 2
@@ -67628,6 +67785,7 @@ GameObject:
   - component: {fileID: 1501729047}
   - component: {fileID: 1501729049}
   - component: {fileID: 1501729048}
+  - component: {fileID: 1501729050}
   m_Layer: 0
   m_Name: AvailableCarts
   m_TagString: Untagged
@@ -67694,6 +67852,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501729046}
   m_CullTransparentMesh: 1
+--- !u!114 &1501729050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501729046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1504688359 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
@@ -70559,7 +70732,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 759dd6c58993c2743bf8bb28676a2506, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: eda25b116381e4747b80a8065b583fd4, type: 2}
     - target: {fileID: 919132149155446097, guid: 759dd6c58993c2743bf8bb28676a2506, type: 3}
@@ -73538,6 +73711,7 @@ GameObject:
   - component: {fileID: 1651938310}
   - component: {fileID: 1651938312}
   - component: {fileID: 1651938311}
+  - component: {fileID: 1651938313}
   m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
@@ -73608,6 +73782,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1651938309}
   m_CullTransparentMesh: 1
+--- !u!114 &1651938313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651938309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 40, y: -40}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1651992385 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
@@ -74665,6 +74854,7 @@ GameObject:
   - component: {fileID: 1689017444}
   - component: {fileID: 1689017446}
   - component: {fileID: 1689017445}
+  - component: {fileID: 1689017447}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -74729,6 +74919,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689017443}
   m_CullTransparentMesh: 1
+--- !u!114 &1689017447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689017443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1690260436
 GameObject:
   m_ObjectHideFlags: 0
@@ -75859,6 +76064,7 @@ GameObject:
   - component: {fileID: 1714533215}
   - component: {fileID: 1714533217}
   - component: {fileID: 1714533216}
+  - component: {fileID: 1714533218}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -75923,6 +76129,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1714533214}
   m_CullTransparentMesh: 1
+--- !u!114 &1714533218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714533214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1717325582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
@@ -76700,6 +76921,7 @@ GameObject:
   - component: {fileID: 1755387442}
   - component: {fileID: 1755387444}
   - component: {fileID: 1755387443}
+  - component: {fileID: 1755387445}
   m_Layer: 0
   m_Name: OverviewPanel
   m_TagString: Untagged
@@ -76769,6 +76991,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1755387441}
   m_CullTransparentMesh: 1
+--- !u!114 &1755387445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755387441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 0, y: -50}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &1760917177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77858,6 +78095,7 @@ GameObject:
   - component: {fileID: 1785941711}
   - component: {fileID: 1785941713}
   - component: {fileID: 1785941712}
+  - component: {fileID: 1785941714}
   m_Layer: 0
   m_Name: FlachsMenge
   m_TagString: Untagged
@@ -77922,6 +78160,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785941710}
   m_CullTransparentMesh: 1
+--- !u!114 &1785941714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785941710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1786745193 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
@@ -78679,7 +78932,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e0a082b9832a0364b8d94f4693f96736, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 75db1469f9c0e2e4da772ffcf9d254f9, type: 2}
     - target: {fileID: 919132149155446097, guid: e0a082b9832a0364b8d94f4693f96736, type: 3}
@@ -83160,6 +83413,7 @@ GameObject:
   - component: {fileID: 1944040628}
   - component: {fileID: 1944040630}
   - component: {fileID: 1944040629}
+  - component: {fileID: 1944040631}
   m_Layer: 5
   m_Name: Baromerter
   m_TagString: Untagged
@@ -83224,6 +83478,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1944040627}
   m_CullTransparentMesh: 1
+--- !u!114 &1944040631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944040627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1947045804
 GameObject:
   m_ObjectHideFlags: 0
@@ -86366,7 +86635,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Color: {r: 0.9056604, g: 0.66514695, b: 0.2691349, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -86429,13 +86698,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987350084}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.10454852, y: -0.40400338, z: 0.7858094, w: 0.4564587}
+  m_LocalRotation: {x: 0.7482836, y: -0.49378997, z: 0.32436803, w: 0.3017095}
   m_LocalPosition: {x: -2.4, y: 6.37, z: 4.15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 46.919, y: -17.422, z: 112.089}
+  m_LocalEulerAnglesHint: {x: 50.522, y: 162.85, z: 238.702}
 --- !u!1 &1988249175
 GameObject:
   m_ObjectHideFlags: 0
@@ -92627,7 +92896,7 @@ PrefabInstance:
       value: 101.665
       objectReference: {fileID: 0}
     - target: {fileID: 1926744358608403264, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: ae431ac3c9f616a47bd2d96ed059b84d, type: 2}
     - target: {fileID: 2182378324314848635, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
@@ -92651,7 +92920,7 @@ PrefabInstance:
       value: 0.484
       objectReference: {fileID: 0}
     - target: {fileID: 4920132771755303118, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: 4920132771755303118, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
