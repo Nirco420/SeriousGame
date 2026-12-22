@@ -16,6 +16,8 @@ public class DemandEntryUI : MonoBehaviour
 
     private DemendManger demandManager;
     public Button GiveAllButton => giveAll;
+    public Button GiveHalfButton => giveHalf;
+    public Button DeferralButton => aufschub;
 
 
     public void Setup(DemandData currentDemand, int remainingRounds, DemendManger manager) //Initialisiert die Aktuelle Forderung in der Forderungsübersicht

@@ -6,6 +6,7 @@ using DG.Tweening;
 public class UiHighlight : MonoBehaviour
 {
     [SerializeField] private GameObject darkPanel;
+    private int previousDarkPanelIndex = -1;
     [SerializeField] private RectTransform parentCanvas;
     [SerializeField] private RectTransform highlightingArrowPrefab;
     [SerializeField] float duration;
@@ -43,6 +44,14 @@ public class UiHighlight : MonoBehaviour
         BringToFront(target, allowClick);
         darkPanel.SetActive(true);
         ShowArrow(arrowTarget ? arrowTarget : target, side, arrowDistance);
+    }
+
+    // Das CharactersPanel mit Figur, Sprechblase und Weiter-Button liegt neben der Abdunklung.
+    public void ShowDialogueAboveHighlight()
+    {
+        if (previousDarkPanelIndex != -1) return;
+        previousDarkPanelIndex = darkPanel.transform.GetSiblingIndex();
+        darkPanel.transform.SetAsFirstSibling();
     }
 
     // Die Platzierungsbuttons bleiben vor dem Eingabeblocker bedienbar.
@@ -121,5 +130,10 @@ public class UiHighlight : MonoBehaviour
         }
         highlights.Clear();
         darkPanel.SetActive(false);
+        if (previousDarkPanelIndex != -1)
+        {
+            darkPanel.transform.SetSiblingIndex(previousDarkPanelIndex);
+            previousDarkPanelIndex = -1;
+        }
     }
 }

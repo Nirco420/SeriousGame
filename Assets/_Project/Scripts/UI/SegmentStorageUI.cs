@@ -22,6 +22,7 @@ public class SegmentStorageUI : MonoBehaviour
     [SerializeField] private Button cartSlot1;
     [SerializeField] private Button cartSlot2;
     [SerializeField] private Button cartSlot3;
+    public Button SecondCart => cartSlot2;
 
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;

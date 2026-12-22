@@ -9,6 +9,7 @@ public class TransportTargetSelection : MonoBehaviour
     [SerializeField] private InputManager inputManager;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Collider cityCollider;
+    public Vector3 CityTapPosition => cityCollider.bounds.center;
 
     public event Action<TransportTarget> OnTargetSelected;
 

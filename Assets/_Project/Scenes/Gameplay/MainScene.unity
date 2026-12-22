@@ -893,7 +893,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -8.8, y: -11.7}
+  m_AnchoredPosition: {x: -8.800049, y: -11.699982}
   m_SizeDelta: {x: -75.33099, y: -85.1436}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &20162295
@@ -19408,7 +19408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22c8d1025d6adfa4999cf5c54260ba46, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CartManager
-  totalCarts: 2
+  totalCarts: 3
   maxCartCapacity: 5
   cartPrefab: {fileID: 8427950819701887361, guid: a3869592994b92f4a86df1834c8826e8, type: 3}
 --- !u!114 &419721522
@@ -24664,7 +24664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0510012323b3a74bbad09cac3ab461a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainStorrage
-  startWood: 30
+  startWood: 35
   startWheed: 10
   startFlachs: 10
   startGold: 10
@@ -26569,7 +26569,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &590993015
 Transform:
   m_ObjectHideFlags: 0
@@ -29008,11 +29008,11 @@ RectTransform:
   - {fileID: 609053967}
   m_Father: {fileID: 1755387442}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 78.2, y: -80}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: -522.7997, y: -80.00006}
   m_SizeDelta: {x: 156, y: 162.35}
-  m_Pivot: {x: 0.5, y: 0.50000006}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &659237581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31435,7 +31435,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 695, y: 251.4}
+  m_AnchoredPosition: {x: 61, y: -41}
   m_SizeDelta: {x: 257.0305, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &722768471
@@ -40997,41 +40997,55 @@ MonoBehaviour:
     zwar bald!"
   - "Drei Runden habt Ihr Zeit. Dann erwarte ich die vier S\xE4cke Weizen."
   - Wir brauchen Weizen. Tippt auf den Hammer und baut ein Feld.
-  - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt mit dem Haken."
+  - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt
+    mit dem Haken."
   - Ohne Weg kommt kein Wagen zum Feld.
-  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1 Holz."
+  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1
+    Holz."
   - "Gut! Feld und Weg kosten Holz. Holz brauchen wir f\xFCr fast alles."
   - Wischt nach rechts zum Wald. Dort bekommen wir Holz.
-  - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten Platz und best\xE4tigt mit dem Haken."
-  - "Auch der Holzf\xE4ller braucht einen Weg. Verbindet seinen Anschluss mit dem Hof."
-  - "Tippt auf den Hof und dann auf das Plus. W\xE4hlt den Holzf\xE4ller als Ziel des Wagens."
-  - Wischt nach links zum Weizen. Tippt dort auf den Hof, auf das Plus und dann auf das Feld.
-  - "Beendet die Runde. Zuerst wird geerntet, dann holen die Wagen die Waren ab."
+  - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten
+    Platz und best\xE4tigt mit dem Haken."
+  - "Auch der Holzf\xE4ller braucht einen Weg. Verbindet seinen Anschluss mit dem
+    Hof."
+  - "Tippt auf den Hof und dann auf das Plus. W\xE4hlt den Holzf\xE4ller als Ziel
+    des Wagens."
+  - Wischt nach links zum Weizen. Tippt dort auf den Hof, auf das Plus und dann auf
+    das Feld.
+  - Beendet die Runde. Zuerst wird geerntet, dann holen die Wagen die Waren ab.
   - "Gut gemacht! Die Wagen haben Weizen und Holz zu den beiden H\xF6fen gebracht."
-  - "Ein Weizenfeld erntet pro Runde einen Sack. Mit einem zweiten Feld k\xF6nnen wir mehr ernten."
-  - "Tippt auf den Hammer, w\xE4hlt ein Weizenfeld und baut es auf der neuen Markierung."
-  - "Beendet die n\xE4chste Runde und wartet, bis beide Wagen zur\xFCck sind."
-  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf \xBBAlles geben\xAB."
+  - Unser Weizenfeld liefert jede Runde einen Sack Weizen.
+  - 
+  - "Damit der Weizen vom Hof in die Stadt kommt, brauchen wir einen Weg. Verbindet
+    die beiden markierten Anschl\xFCsse."
+  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf
+    \xBBAlles geben\xAB."
   - "Die Franzosen sind zufrieden. Doch der Weizen fehlt jetzt unseren B\xFCrgern."
   - "In eurer \xDCbersicht seht ihr anhand des Pendels, wie das Gem\xFCt ist. Versucht
     die Balance zu halten!"
   - "Die N\xE4chte werden kalt. Bringt f\xFCnf Ladungen Holz f\xFCr unsere Feuer!"
-  - "F\xFCnf Ladungen Holz! Das fehlt uns beim Bauen. \xD6ffnet die Forderung und tippt auf \xBBAlles geben\xAB."
-  - "Unser zweiter Wagen wartet noch. Schickt ihn zum Holzf\xE4ller."
+  - "\xD6ffnet die Forderung des Offiziers und tippt diesmal auf \xBBH\xE4lfte geben\xAB."
   - "Unsere Verb\xE4nde sind aufgebraucht. Bringt vier B\xFCndel Flachs!"
-  - Flachs haben wir noch keinen. Baut schnell ein Flachsfeld.
-  - "Es reicht nicht ganz. Ihr k\xF6nnt die H\xE4lfte geben oder um Zeit bitten."
-  - "Beides \xE4rgert die Franzosen. Seht, wie das Pendel ausschl\xE4gt."
-  - "Aus Flachs und eingef\xFChrter Baumwolle weben unsere Weber Barchent."
-  - "Mit Barchent ist Wei\xDFenhorn reich geworden."
-  - "F\xFCnf S\xE4cke Weizen. Wir wollen Brot backen!"
-  - "Unsere Zelte sind zerrissen. Bringt Flachs f\xFCr neue Seile!"
-  - "Und Holz f\xFCr neue Zeltstangen!"
-  - Ein Feld allein schafft das kaum. Plant voraus.
-  - Zwei Forderungen zugleich. Verteilt die Wagen klug.
-  - "Die Franzosen sind f\xFCrs Erste versorgt. Wei\xDFenhorn ist sicher."
-  - Doch sie werden mehr verlangen. Am Ende wollen sie 3.300 Gulden.
-  - Der Wagner hat drei neue Wagen fertig.
+  - Wischt nach rechts zu den Flachsfeldern. Dort bauen wir Flachs an.
+  - "Tippt auf den Hammer und w\xE4hlt das Flachsfeld. Richtet es auf der Markierung
+    aus und best\xE4tigt mit dem Haken."
+  - Verbindet zuerst das Flachsfeld mit dem Hof. Baut dann vom Hof aus einen Weg
+    zur Stadt.
+  - "Bis zur ersten Ernte brauchen wir noch Zeit. \xD6ffnet die Forderung und bittet
+    den Offizier um Aufschub."
+  - "Eine Runde mehr! Jetzt liegt Wei\xDFenhorn in Euren H\xE4nden, Magistrat. Viel
+    Gl\xFCck!"
+  - "Tippt auf den Weizenhof, dann auf das zweite Plus. W\xE4hlt die Stadt als Ziel.
+    Wischt danach nach rechts zum Wald."
+  - Auch das Holz muss in die Stadt. Verbindet den Waldhof mit dem Stadtanschluss.
+  - "Tippt am Waldhof erneut auf den Wagen des Holzf\xE4llers, um ihn abzuw\xE4hlen.
+    Tippt dann auf das Plus und w\xE4hlt die Stadt."
+  - "Beendet die Runde. Jetzt bringen die Wagen Weizen und Holz von den beiden H\xF6fen
+    in die Stadt."
+  - "Geben wir dem Offizier alles, fehlt uns das Holz zum Bauen. Deshalb k\xF6nnen
+    wir ihm diesmal nur die H\xE4lfte geben."
+  - "Hier seht Ihr Eure Wagen. Links steht, wie viele Ihr noch zuweisen k\xF6nnt,
+    rechts, wie viele Ihr insgesamt habt."
   restriction: {fileID: 891716737}
   wheedArea: {fileID: 2071173241}
   woodArea: {fileID: 169303366}
@@ -41055,6 +41069,7 @@ MonoBehaviour:
   roundManager: {fileID: 54676805}
   firstDemand: {fileID: 11400000, guid: 4ddb69cf1f769d4418c7fc13b95ebbb4, type: 2}
   secondDemand: {fileID: 11400000, guid: 958ae2370ce61664fa2d1c54a86eefa6, type: 2}
+  flaxDemand: {fileID: 11400000, guid: abe3c113b65340b4ca91729de579855b, type: 2}
   previewSeconds: 3
   buildingUI: {fileID: 1338792684}
   placement: {fileID: 869379425}
@@ -41063,38 +41078,16 @@ MonoBehaviour:
   resourceButton: {fileID: 579309663}
   roadButton: {fileID: 1969718599}
   placementPanel: {fileID: 1013731415}
-  confirmButton: {fileID: 1013731412}
-  storageUI: {fileID: 891716738}
-  firstCart: {fileID: 891716739}
-  mainCamera: {fileID: 1904973879}
   endRoundButton: {fileID: 1273637121}
-  wheedAreaB: {fileID: 1896101002}
+  availableCartsDisplay: {fileID: 1501729047}
+  storageUI: {fileID: 891716738}
+  mainCamera: {fileID: 1904973879}
+  firstCart: {fileID: 891716739}
   targetSelection: {fileID: 419721524}
   demandButton: {fileID: 279545704}
   barometer: {fileID: 1577189544}
   barometerTrack: {fileID: 783928469}
---- !u!114 &891716738 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4223150003796534323, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
-  m_PrefabInstance: {fileID: 6814912272752825715}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 443a384279da6ed4497369d1de6bbac0, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SegmentStorageUI
---- !u!114 &891716739 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 448101841682278226, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
-  m_PrefabInstance: {fileID: 6814912272752825715}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  showTutorialStep: 1
 --- !u!114 &891716736
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41127,6 +41120,28 @@ MonoBehaviour:
   highlightCellPrefab: {fileID: 7732158732046610766, guid: 4ce839708b3050344b87104977c96561, type: 3}
   buildingMaterial: {fileID: 2100000, guid: 6fc23b2874cc70f48ac8f3878bf0740b, type: 2}
   roadMaterial: {fileID: 2100000, guid: 2fa1eaeb08ee403418eccf753b9724df, type: 2}
+--- !u!114 &891716738 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4223150003796534323, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+  m_PrefabInstance: {fileID: 6814912272752825715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 443a384279da6ed4497369d1de6bbac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SegmentStorageUI
+--- !u!114 &891716739 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 448101841682278226, guid: 006e6483bb6620b4fb60fa4621b10e09, type: 3}
+  m_PrefabInstance: {fileID: 6814912272752825715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &893798378
 GameObject:
   m_ObjectHideFlags: 0
@@ -42135,7 +42150,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 322, y: 97}
+  m_AnchoredPosition: {x: 21, y: -46}
   m_SizeDelta: {x: 46.171875, y: -73.7462}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &921216810
@@ -46960,6 +46975,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 275
       objectReference: {fileID: 0}
+    - target: {fileID: 174081154732140458, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 236
+      objectReference: {fileID: 0}
     - target: {fileID: 473810892525048049, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_Type
       value: 0
@@ -47078,7 +47097,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1960312221227500301, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2713349189705676534, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_Type
@@ -47155,6 +47174,10 @@ PrefabInstance:
     - target: {fileID: 7573935511857897749, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -279
+      objectReference: {fileID: 0}
+    - target: {fileID: 7573935511857897749, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 243
       objectReference: {fileID: 0}
     - target: {fileID: 8407002042077927896, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_Type
@@ -53410,7 +53433,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 650, y: 246}
+  m_AnchoredPosition: {x: 15, y: -45}
   m_SizeDelta: {x: 46.171875, y: -73.7462}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1166587106
@@ -60225,7 +60248,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -424, y: -200}
+  m_AnchoredPosition: {x: -129.8, y: -65}
   m_SizeDelta: {x: 156, y: 162.35}
   m_Pivot: {x: 0.5, y: 0.50000006}
 --- !u!114 &1347663049
@@ -63990,7 +64013,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -958, y: -350}
+  m_AnchoredPosition: {x: -348, y: -58}
   m_SizeDelta: {x: 156, y: 162.35}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1420582658
@@ -68638,7 +68661,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 373.1, y: 98}
+  m_AnchoredPosition: {x: 53, y: -43}
   m_SizeDelta: {x: 257.0305, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1537599996
@@ -74665,7 +74688,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 547.2, y: 252}
+  m_AnchoredPosition: {x: -92, y: -48}
   m_SizeDelta: {x: -36.182, y: -52.9423}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1689017445
@@ -75859,7 +75882,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 245.6, y: 125.7}
+  m_AnchoredPosition: {x: -69, y: -26}
   m_SizeDelta: {x: -46.1454, y: -66.3769}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1714533216
@@ -88788,183 +88811,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: -20}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1896101000
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896101001}
-  - component: {fileID: 1896101002}
-  m_Layer: 0
-  m_Name: WheedAreaB
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1896101001
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101000}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 3.65, y: -0, z: -18.38}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1896101004}
-  - {fileID: 1896101006}
-  - {fileID: 1896101008}
-  - {fileID: 1896101010}
-  m_Father: {fileID: 1876072106}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &1896101002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101000}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e663412ebe641394b9ca28a4bd0d4e08, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::TutorialBuildingArea
-  grid: {fileID: 1580077682}
-  buildingCell1: {fileID: 1896101004}
-  buildingCell2: {fileID: 1896101006}
-  buildingCell3: {fileID: 1896101008}
-  roadCell: {fileID: 1896101010}
---- !u!1 &1896101003
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896101004}
-  m_Layer: 0
-  m_Name: BuildingGridCell1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1896101004
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101003}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1722362, y: 1.474515e-17, z: 0.11070728}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1896101001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1896101005
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896101006}
-  m_Layer: 0
-  m_Name: BuildingGridCell2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1896101006
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101005}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.1722357, y: 8.971773e-18, z: 0.11070633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1896101001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1896101007
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896101008}
-  m_Layer: 0
-  m_Name: BuildingGridCell3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1896101008
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101007}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.1722364, y: -1.0652286e-17, z: 0.11070633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1896101001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1896101009
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896101010}
-  m_Layer: 0
-  m_Name: RoadCell
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1896101010
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896101009}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.172236, y: 9.486769e-19, z: 0.11070633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1896101001}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2071173239
 GameObject:
   m_ObjectHideFlags: 0
@@ -92949,9 +92795,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6180473606568905800, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2071173240}
-    - targetCorrespondingSourceObject: {fileID: 6180473606568905800, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1896101001}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6813562865241806578, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
       insertIndex: -1
