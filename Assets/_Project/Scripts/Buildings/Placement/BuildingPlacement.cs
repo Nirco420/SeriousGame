@@ -31,6 +31,7 @@ public class BuildingPlacement : MonoBehaviour
     private bool lockDragging = true;
 
     public event Action OnBreakUpBuilding;
+    public event Action<BuildingModel> OnBuildingPlaced;
 
     public Func<SegmentStorage, bool> placementHandler;
     public int placementCount = 1;
@@ -418,6 +419,8 @@ public class BuildingPlacement : MonoBehaviour
         ClearRoadPreview();
         BauteileFliegenEin.Abspielen(currentPreview.gameObject); // Bauanimation „Bauteile fliegen ein“
 
+        BuildingModel placedBulding = currentPreview;
+
         // Dieselbe Instanz bleibt bestehen.
         placementHandler = null;
         placementCount = 1;
@@ -425,6 +428,8 @@ public class BuildingPlacement : MonoBehaviour
         isDragging = false;
         buildingUI.BuildingFinished();
         placementPanel.SetActive(false);
+
+        OnBuildingPlaced?.Invoke(placedBulding);
     }
 
     private void ClearPreview() //Entfernt die Vorschau bzw. das Modell bei einem Auswahlswechsel

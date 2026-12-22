@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Splines;
+using System;
 
 public class SegmentStorageUI : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class SegmentStorageUI : MonoBehaviour
     [SerializeField] private Button cartSlot1;
     [SerializeField] private Button cartSlot2;
     [SerializeField] private Button cartSlot3;
+    public Button SecondCart => cartSlot2;
 
     [SerializeField] private Sprite slotEmpty;
     [SerializeField] private Sprite slotFull;
@@ -34,6 +36,8 @@ public class SegmentStorageUI : MonoBehaviour
     private SegmentStorage segmentStorage;
     private int cartSlot;
     private TransportTargetSelection targetSelection;
+
+    public event Action<SegmentStorage> OnStorageOpened;
 
     private void Awake()
     {
@@ -82,6 +86,8 @@ public class SegmentStorageUI : MonoBehaviour
         RefreshCartButtons();
         segmentStorageUi.SetActive(true);
         PositionPanel();
+
+        OnStorageOpened?.Invoke(segmentStorage);
     }
 
     public void CloseUI() //Schliest die UI wieder

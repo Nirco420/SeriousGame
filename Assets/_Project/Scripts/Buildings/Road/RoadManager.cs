@@ -200,10 +200,19 @@ public class RoadManager : MonoBehaviour
 
     public void OnArrowRelease(Vector2 pos)
     {
-        if (currentBuildingState == BuildingState.DRAGING)
+        if (currentBuildingState != BuildingState.DRAGING)
         {
-            currentBuildingState = BuildingState.CONFIRMING;
+            return;
         }
+
+        if (cells.Count == 0)
+        {
+            placement.LockDragging(true);
+            currentBuildingState = BuildingState.PLACING;
+            return;
+        }
+
+        currentBuildingState = BuildingState.CONFIRMING;
         
     }
 

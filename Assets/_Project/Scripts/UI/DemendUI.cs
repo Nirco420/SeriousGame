@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +25,11 @@ public class DemendUI : MonoBehaviour
     private DemandData demandData;
     private ResourceData resourceData;
     private DemandEntryUI demandEntry;
+    public DemandEntryUI ActiveEntry => demandEntry;
     private bool currentState = false;
+
+    public event Action OnDemandClosed;
+    public event Action OnDemandOverviewOpend;
     
 
 
@@ -72,6 +77,8 @@ public class DemendUI : MonoBehaviour
 
         }
 
+        OnDemandClosed?.Invoke();
+
     }
 
     public void OpenDemandOverview()
@@ -80,6 +87,17 @@ public class DemendUI : MonoBehaviour
 
         demandOverview.SetActive(currentState);
 
+        if(currentState == true)
+        {
+            OnDemandOverviewOpend?.Invoke();
+        }
+
+    }
+
+    public void CloseDemandOverview()
+    {
+        currentState = false;
+        demandOverview.SetActive(false);
     }
 
     private void RemoveDemandEntry()

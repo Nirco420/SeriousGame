@@ -9,6 +9,7 @@ public class TransportTargetSelection : MonoBehaviour
     [SerializeField] private InputManager inputManager;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Collider cityCollider;
+    public Vector3 CityTapPosition => cityCollider.bounds.center;
 
     public event Action<TransportTarget> OnTargetSelected;
 
@@ -52,7 +53,9 @@ public class TransportTargetSelection : MonoBehaviour
         }
     }
 
-    private void HandleTargetTap(Vector2 position)
+    private void HandleTargetTap(Vector2 position) => HandleTargetTap(position, null);
+
+    public void HandleTargetTap(Vector2 position, TransportTarget requiredTarget)
     {
         if (isSelecting == false || selectionStartFrame == Time.frameCount)
         {
@@ -74,7 +77,7 @@ public class TransportTargetSelection : MonoBehaviour
                 target = hitInfo.collider.GetComponentInParent<TransportTarget>();
             }
 
-            if (target == null)
+            if (target == null || (requiredTarget && target != requiredTarget))
             {
                 return;
             }

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -12,7 +13,8 @@ public class CartManager : MonoBehaviour
 
     public int MaxCartCapacity => maxCartCapacity;  
 
-    public event System.Action<SegmentStorage> OnAssignmentChanged;
+    public event Action <SegmentStorage> OnAssignmentChanged;
+    public event Action<SegmentStorage, CartAssignment> OnCartAssigned;
 
     private void Awake()
     {
@@ -40,6 +42,9 @@ public class CartManager : MonoBehaviour
 
         availableCarts--;
         OnAssignmentChanged?.Invoke(storage);
+
+        OnCartAssigned?.Invoke(storage, assignment);
+
         return true;
     }
 
