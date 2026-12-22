@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEditor.Rendering;
 
 public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 {
@@ -132,7 +133,6 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     private IEnumerator RunTutorial()
     {
         introActive = true;
-        if (showTutorialStep) CreateStepLabel();
         inputBlocker.raycastTarget = true;
         inputManager.GameplayInputBlocked = true;
         weiterButton.onClick.AddListener(ContinueDialogue);
@@ -170,19 +170,23 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             // Reihe 1 – Ankunft und erste Forderung
             // Schritt 1 – Euphemia kommt von links und stellt sich vor. Nach „Weiter“ bleibt sie für Blase 2 im Bild.
             case TutorialSteps.FirstStep:
+                
                 yield return animateCharacter.StartFadeIn(euphemia, "left");
                 yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
+                yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+                uiHighlight.HighlightUI("Flachs", "down", 5f);
+                uiHighlight.HighlightUI("Wheed", "down", 5f);
+                uiHighlight.HighlightUI("Wood", "down", 5f);
                 break;
 
             // Schritt 2 – Euphemia erklärt die Vorräte. Nach „Weiter“ verschwindet sie und drei Pfeile zeigen kurz auf Flachs, Weizen und Holz.
             case TutorialSteps.SecondStep:
                 yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
                 speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
+                //yield return animateCharacter.StartFadeOut(euphemia, "left");
 
-                uiHighlight.HighlightUI("Flachs", "down", 5f);
-                uiHighlight.HighlightUI("Wheed", "down", 5f);
-                uiHighlight.HighlightUI("Wood", "down", 5f);
+                
                 yield return new WaitForSecondsRealtime(previewSeconds);
                 uiHighlight.RemoveHighlight();
                 break;
@@ -637,36 +641,6 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     private void ContinueDialogue()
     {
         onDialogueWasPressed = true;
-    }
-
-    // Temporäre Anzeige unter der Rundenzahl. Sie existiert nur während des Tutorials.
-    private void CreateStepLabel()
-    {
-        Transform round = parentCanvas ? parentCanvas.transform.Find("SafeArea/OverviewUI/OverviewPanel/Round") : null;
-        if (!round) return;
-
-        var panel = new GameObject("TutorialStep", typeof(RectTransform), typeof(Canvas), typeof(Image));
-        var rect = (RectTransform)panel.transform;
-        rect.SetParent(round, false);
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
-        rect.pivot = new Vector2(0.5f, 1f);
-        rect.anchoredPosition = new Vector2(0f, -4f);
-        rect.sizeDelta = new Vector2(180f, 54f);
-
-        var canvas = panel.GetComponent<Canvas>();
-        canvas.overrideSorting = true;
-        canvas.sortingOrder = 110;
-        var background = panel.GetComponent<Image>();
-        background.color = new Color(0.12f, 0.08f, 0.05f, 0.9f);
-        background.raycastTarget = false;
-
-        stepLabel = Instantiate(round.GetComponentInChildren<TextMeshProUGUI>(), rect);
-        stepLabel.rectTransform.anchoredPosition = Vector2.zero;
-        stepLabel.rectTransform.sizeDelta = rect.sizeDelta;
-        stepLabel.margin = Vector4.zero;
-        stepLabel.alignment = TextAlignmentOptions.Center;
-        stepLabel.fontSize = 32f;
-        stepLabel.raycastTarget = false;
     }
 
     private void EndIntro()
