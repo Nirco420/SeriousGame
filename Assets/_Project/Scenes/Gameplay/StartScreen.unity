@@ -903,6 +903,7 @@ MonoBehaviour:
   startButton: {fileID: 523569781}
   endButton: {fileID: 1766773248}
   optionButton: {fileID: 1041825143}
+  startScreenButton: {fileID: 1766773248}
 --- !u!1 &1766773246
 GameObject:
   m_ObjectHideFlags: 0

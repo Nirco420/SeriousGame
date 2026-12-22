@@ -168,30 +168,27 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
         switch (steps)
         {
             // Reihe 1 – Ankunft und erste Forderung
-            // Schritt 1 – Euphemia kommt von links und stellt sich vor. Nach „Weiter“ bleibt sie für Blase 2 im Bild.
+            // Schritt 1 – Euphemia bleibt nach der Vorstellung für Blase 2 im Bild.
             case TutorialSteps.FirstStep:
-                
                 yield return animateCharacter.StartFadeIn(euphemia, "left");
                 yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
+                break;
+
+            // Schritt 2 – Erst die Vorräte erklären, nach „Weiter“ die drei Anzeigen markieren.
+            case TutorialSteps.SecondStep:
+                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
+                speechBubbleEuph.SetActive(false);
                 yield return animateCharacter.StartFadeOut(euphemia, "left");
 
                 uiHighlight.HighlightUI("Flachs", "down", 5f);
                 uiHighlight.HighlightUI("Wheed", "down", 5f);
                 uiHighlight.HighlightUI("Wood", "down", 5f);
-                break;
 
-            // Schritt 2 – Euphemia erklärt die Vorräte. Nach „Weiter“ verschwindet sie und drei Pfeile zeigen kurz auf Flachs, Weizen und Holz.
-            case TutorialSteps.SecondStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                //yield return animateCharacter.StartFadeOut(euphemia, "left");
-
-                
-                yield return new WaitForSecondsRealtime(previewSeconds);
+                yield return new WaitForSecondsRealtime(1.7f);
                 uiHighlight.RemoveHighlight();
                 break;
 
-            // Schritt 3 – Euphemia kehrt zurück und erklärt die Forderung der Franzosen nach Waren und 3.300 Gulden. „Weiter“ führt zu Blase 4.
+            // Schritt 3 – Euphemia erklärt die Forderung der Franzosen nach Waren und 3.300 Gulden. „Weiter“ führt zu Blase 4.
             case TutorialSteps.ThirdStep:
                 yield return animateCharacter.StartFadeIn(euphemia, "left");
                 yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
@@ -640,6 +637,10 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
     private void ContinueDialogue()
     {
+        if (steps <= TutorialSteps.FourthStep &&
+            speechBubbleEuphText.TryGetComponent<TMPEffects.Components.TMPWriter>(out var writer) && writer.IsWriting)
+            return;
+
         onDialogueWasPressed = true;
     }
 
