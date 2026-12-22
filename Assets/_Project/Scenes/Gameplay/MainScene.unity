@@ -870,6 +870,7 @@ GameObject:
   - component: {fileID: 20162294}
   - component: {fileID: 20162296}
   - component: {fileID: 20162295}
+  - component: {fileID: 20162297}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -934,6 +935,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20162293}
   m_CullTransparentMesh: 1
+--- !u!114 &20162297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20162293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &22112699
 GameObject:
   m_ObjectHideFlags: 0
@@ -10586,6 +10602,7 @@ GameObject:
   - component: {fileID: 279545706}
   - component: {fileID: 279545705}
   - component: {fileID: 279545704}
+  - component: {fileID: 279545707}
   m_Layer: 0
   m_Name: DemendToggleButton
   m_TagString: Untagged
@@ -10696,6 +10713,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279545702}
   m_CullTransparentMesh: 1
+--- !u!114 &279545707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279545702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &279614643
 GameObject:
   m_ObjectHideFlags: 0
@@ -42111,6 +42143,7 @@ GameObject:
   - component: {fileID: 921216809}
   - component: {fileID: 921216811}
   - component: {fileID: 921216810}
+  - component: {fileID: 921216812}
   m_Layer: 0
   m_Name: WheedMenge
   m_TagString: Untagged
@@ -42175,6 +42208,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921216808}
   m_CullTransparentMesh: 1
+--- !u!114 &921216812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921216808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &921913614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43614,6 +43662,7 @@ GameObject:
   - component: {fileID: 958088874}
   - component: {fileID: 958088876}
   - component: {fileID: 958088875}
+  - component: {fileID: 958088877}
   m_Layer: 5
   m_Name: France
   m_TagString: Untagged
@@ -43678,6 +43727,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 958088873}
   m_CullTransparentMesh: 1
+--- !u!114 &958088877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958088873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: 15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &958735573
 GameObject:
   m_ObjectHideFlags: 0
@@ -49661,6 +49725,7 @@ GameObject:
   - component: {fileID: 1058647135}
   - component: {fileID: 1058647137}
   - component: {fileID: 1058647136}
+  - component: {fileID: 1058647138}
   m_Layer: 5
   m_Name: "Wei\xDFenhorn"
   m_TagString: Untagged
@@ -49725,6 +49790,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1058647134}
   m_CullTransparentMesh: 1
+--- !u!114 &1058647138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058647134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1062509578
 GameObject:
   m_ObjectHideFlags: 0
@@ -50603,6 +50683,7 @@ GameObject:
   - component: {fileID: 1083211781}
   - component: {fileID: 1083211780}
   - component: {fileID: 1083211779}
+  - component: {fileID: 1083211782}
   m_Layer: 5
   m_Name: Building Buttton
   m_TagString: Untagged
@@ -50723,6 +50804,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1083211777}
   m_CullTransparentMesh: 1
+--- !u!114 &1083211782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083211777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.38039216}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1085904495
 GameObject:
   m_ObjectHideFlags: 0
@@ -51008,6 +51104,7 @@ GameObject:
   - component: {fileID: 1088846655}
   - component: {fileID: 1088846657}
   - component: {fileID: 1088846656}
+  - component: {fileID: 1088846658}
   m_Layer: 0
   m_Name: Image
   m_TagString: Untagged
@@ -51072,6 +51169,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1088846654}
   m_CullTransparentMesh: 1
+--- !u!114 &1088846658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088846654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1091636802
 GameObject:
   m_ObjectHideFlags: 0
@@ -52321,6 +52433,7 @@ GameObject:
   - component: {fileID: 1133410250}
   - component: {fileID: 1133410252}
   - component: {fileID: 1133410251}
+  - component: {fileID: 1133410253}
   m_Layer: 0
   m_Name: Round
   m_TagString: Untagged
@@ -52386,6 +52499,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133410249}
   m_CullTransparentMesh: 1
+--- !u!114 &1133410253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133410249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1137391432
 GameObject:
   m_ObjectHideFlags: 0
@@ -53394,6 +53522,7 @@ GameObject:
   - component: {fileID: 1166587105}
   - component: {fileID: 1166587107}
   - component: {fileID: 1166587106}
+  - component: {fileID: 1166587108}
   m_Layer: 0
   m_Name: WoodMenge
   m_TagString: Untagged
@@ -53458,6 +53587,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166587104}
   m_CullTransparentMesh: 1
+--- !u!114 &1166587108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166587104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1173962251 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
@@ -57520,6 +57664,7 @@ GameObject:
   - component: {fileID: 1273637123}
   - component: {fileID: 1273637122}
   - component: {fileID: 1273637121}
+  - component: {fileID: 1273637124}
   m_Layer: 5
   m_Name: EndRoundButton
   m_TagString: Untagged
@@ -57629,6 +57774,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1273637119}
   m_CullTransparentMesh: 1
+--- !u!114 &1273637124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273637119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 10, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1273730798
 GameObject:
   m_ObjectHideFlags: 0
@@ -62091,6 +62251,7 @@ GameObject:
   - component: {fileID: 1390358311}
   - component: {fileID: 1390358313}
   - component: {fileID: 1390358312}
+  - component: {fileID: 1390358314}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -62155,6 +62316,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1390358310}
   m_CullTransparentMesh: 1
+--- !u!114 &1390358314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1390358310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1391739869
 GameObject:
   m_ObjectHideFlags: 0
@@ -67612,6 +67788,7 @@ GameObject:
   - component: {fileID: 1501729047}
   - component: {fileID: 1501729049}
   - component: {fileID: 1501729048}
+  - component: {fileID: 1501729050}
   m_Layer: 0
   m_Name: AvailableCarts
   m_TagString: Untagged
@@ -67678,6 +67855,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1501729046}
   m_CullTransparentMesh: 1
+--- !u!114 &1501729050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501729046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1504688359 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: d44223cd92042374a85b187eb7dcddfb, type: 3}
@@ -74649,6 +74841,7 @@ GameObject:
   - component: {fileID: 1689017444}
   - component: {fileID: 1689017446}
   - component: {fileID: 1689017445}
+  - component: {fileID: 1689017447}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -74713,6 +74906,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689017443}
   m_CullTransparentMesh: 1
+--- !u!114 &1689017447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689017443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1690260436
 GameObject:
   m_ObjectHideFlags: 0
@@ -75843,6 +76051,7 @@ GameObject:
   - component: {fileID: 1714533215}
   - component: {fileID: 1714533217}
   - component: {fileID: 1714533216}
+  - component: {fileID: 1714533218}
   m_Layer: 0
   m_Name: ResourceIcon
   m_TagString: Untagged
@@ -75907,6 +76116,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1714533214}
   m_CullTransparentMesh: 1
+--- !u!114 &1714533218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714533214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1717325582 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
@@ -76684,6 +76908,7 @@ GameObject:
   - component: {fileID: 1755387442}
   - component: {fileID: 1755387444}
   - component: {fileID: 1755387443}
+  - component: {fileID: 1755387445}
   m_Layer: 0
   m_Name: OverviewPanel
   m_TagString: Untagged
@@ -76753,6 +76978,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1755387441}
   m_CullTransparentMesh: 1
+--- !u!114 &1755387445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755387441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 0, y: -50}
+  m_UseGraphicAlpha: 1
 --- !u!1001 &1760917177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77842,6 +78082,7 @@ GameObject:
   - component: {fileID: 1785941711}
   - component: {fileID: 1785941713}
   - component: {fileID: 1785941712}
+  - component: {fileID: 1785941714}
   m_Layer: 0
   m_Name: FlachsMenge
   m_TagString: Untagged
@@ -77906,6 +78147,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785941710}
   m_CullTransparentMesh: 1
+--- !u!114 &1785941714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785941710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 15, y: -15}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1786745193 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: ddd3b14c2acaa5144b44e67ab495494a, type: 3}
@@ -83144,6 +83400,7 @@ GameObject:
   - component: {fileID: 1944040628}
   - component: {fileID: 1944040630}
   - component: {fileID: 1944040629}
+  - component: {fileID: 1944040631}
   m_Layer: 5
   m_Name: Baromerter
   m_TagString: Untagged
@@ -83208,6 +83465,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1944040627}
   m_CullTransparentMesh: 1
+--- !u!114 &1944040631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944040627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 20, y: -20}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1947045804
 GameObject:
   m_ObjectHideFlags: 0
