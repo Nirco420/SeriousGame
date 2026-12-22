@@ -72655,6 +72655,7 @@ GameObject:
   - component: {fileID: 1651938310}
   - component: {fileID: 1651938312}
   - component: {fileID: 1651938311}
+  - component: {fileID: 1651938313}
   m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
@@ -72725,6 +72726,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1651938309}
   m_CullTransparentMesh: 1
+--- !u!114 &1651938313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651938309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 40, y: -40}
+  m_UseGraphicAlpha: 1
 --- !u!4 &1651992385 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1172481137501791732, guid: 56cf3cd9b8f19284496105ddfa159c30, type: 3}
