@@ -61,7 +61,7 @@ public class RoundManager : MonoBehaviour
 
         StartCoroutine(WaitForCarts());
 
-        if (currentRound == 18)
+        if (currentRound == 10)
         {
             animateCharacter.StartFadeIn(general, "right");
             speechBubble.gameObject.SetActive(true);
