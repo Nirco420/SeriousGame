@@ -2575,6 +2575,11 @@ MonoBehaviour:
   - {fileID: 211065851}
   - {fileID: 851415630}
   demendManger: {fileID: 1299571105}
+  animateCharacter: {fileID: 891716730}
+  general: {fileID: 1402497568}
+  speechBubble: {fileID: 2080594613}
+  speechBubbleText: {fileID: 492617137}
+  weiterButton: {fileID: 1932188977}
   transports:
   - {fileID: 1876072108}
   - {fileID: 1734641485}
@@ -24696,7 +24701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0510012323b3a74bbad09cac3ab461a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainStorrage
-  startWood: 35
+  startWood: 40
   startWheed: 10
   startFlachs: 10
   startGold: 10
@@ -47225,7 +47230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1960312221227500301, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2713349189705676534, guid: a9f07d7defff3a449849fa5d74898677, type: 3}
       propertyPath: m_Type
@@ -57342,7 +57347,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
