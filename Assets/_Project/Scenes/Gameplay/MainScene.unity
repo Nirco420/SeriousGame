@@ -6545,7 +6545,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 1729745af529a3e4d93afafa029bc987, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 4cc1f02706238474ab1e645dee976d3b, type: 2}
     - target: {fileID: 919132149155446097, guid: 1729745af529a3e4d93afafa029bc987, type: 3}
@@ -19765,7 +19765,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: 6e84d49a9079f51499161cb146119347, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f33806e0e848aca4fa990b89be1eccaf, type: 2}
     - target: {fileID: 919132149155446097, guid: 6e84d49a9079f51499161cb146119347, type: 3}
@@ -26307,7 +26307,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e6b2fbc85709b544c9de33bf9287c936, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c07889358e9062e4ea3929a8282887ef, type: 2}
     - target: {fileID: 919132149155446097, guid: e6b2fbc85709b544c9de33bf9287c936, type: 3}
@@ -35321,7 +35321,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: -6400281290468069383, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
@@ -41235,7 +41235,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &891716729
 RectTransform:
   m_ObjectHideFlags: 0
@@ -41369,14 +41369,15 @@ MonoBehaviour:
   - Hier oben seht Ihr, wie viel Weizen, Holz und Flachs wir auf Vorrat haben.
   - Die Franzosen wollen eine Menge Waren und die unheimliche Summe von 3.300 Gulden!
   - "Nicht auszudenken, was sie der Stadt antun w\xFCrden, sollten wir scheitern..."
-  - "Wir sind weit marschiert. Meine Soldaten hungern. Vier S\xE4cke Weizen, und zwar
-    bald!"
+  - "Wir sind weit marschiert. Meine Soldaten hungern. Vier S\xE4cke Weizen, und
+    zwar bald!"
   - "Drei Runden habt Ihr Zeit. Dann erwarte ich die vier S\xE4cke Weizen."
   - Wir brauchen Weizen. Tippt auf den Hammer und baut ein Feld.
   - "Zieht das Feld auf die Markierung, dreht es zum gelben Anschluss und best\xE4tigt
     mit dem Haken."
   - Ohne Weg kommt kein Wagen zum Feld.
-  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1 Holz."
+  - "Verbindet den gelben Anschluss mit dem Sammelplatz. Jedes St\xFCck kostet 1
+    Holz."
   - "Gut! Feld und Weg kosten Holz. Holz brauchen wir f\xFCr fast alles."
   - Wischt nach rechts zum Wald. Dort bekommen wir Holz.
   - "Tippt auf den Hammer und w\xE4hlt den Holzf\xE4ller. Zieht ihn auf den markierten
@@ -41393,8 +41394,8 @@ MonoBehaviour:
   - 
   - "Damit der Weizen vom Hof in die Stadt kommt, brauchen wir einen Weg. Verbindet
     die beiden markierten Anschl\xFCsse."
-  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf \xBBAlles
-    geben\xAB."
+  - "Wir haben genug Weizen. \xD6ffnet die Forderung des Offiziers und tippt auf
+    \xBBAlles geben\xAB."
   - "Die Franzosen sind zufrieden. Doch der Weizen fehlt jetzt unseren B\xFCrgern."
   - "In eurer \xDCbersicht seht ihr anhand des Pendels, wie das Gem\xFCt ist. Versucht
     die Balance zu halten!"
@@ -41404,8 +41405,8 @@ MonoBehaviour:
   - Wischt nach rechts zu den Flachsfeldern. Dort bauen wir Flachs an.
   - "Tippt auf den Hammer und w\xE4hlt das Flachsfeld. Richtet es auf der Markierung
     aus und best\xE4tigt mit dem Haken."
-  - Verbindet zuerst das Flachsfeld mit dem Hof. Baut dann vom Hof aus einen Weg zur
-    Stadt.
+  - Verbindet zuerst das Flachsfeld mit dem Hof. Baut dann vom Hof aus einen Weg
+    zur Stadt.
   - "Bis zur ersten Ernte brauchen wir noch Zeit. \xD6ffnet die Forderung und bittet
     den Offizier um Aufschub."
   - "Eine Runde mehr! Jetzt liegt Wei\xDFenhorn in Euren H\xE4nden, Magistrat. Viel
@@ -46302,7 +46303,7 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2429630976318109243, guid: f9a51778c0f93b7438a8c36eb02da2f9, type: 3}
-      propertyPath: m_Materials.Array.data[3]
+      propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: 8b1701b64fdf2de45981ce65af9e9e92, type: 2}
     - target: {fileID: 3237980566590946124, guid: f9a51778c0f93b7438a8c36eb02da2f9, type: 3}
@@ -65371,7 +65372,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7635826562936255635, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: -6400281290468069383, guid: a8525d8a2988b104ea7d06aea0661d17, type: 3}
@@ -66383,8 +66384,8 @@ Mesh:
   m_CookingOptions: 30
   m_BakedConvexCollisionMesh: 
   m_BakedTriangleCollisionMesh: 
-  m_MeshMetrics[0]: 1
-  m_MeshMetrics[1]: 1
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
   m_MeshOptimizationFlags: 1
   m_StreamData:
     serializedVersion: 2
@@ -71111,7 +71112,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 759dd6c58993c2743bf8bb28676a2506, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: eda25b116381e4747b80a8065b583fd4, type: 2}
     - target: {fileID: 919132149155446097, guid: 759dd6c58993c2743bf8bb28676a2506, type: 3}
@@ -79343,7 +79344,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: e0a082b9832a0364b8d94f4693f96736, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 75db1469f9c0e2e4da772ffcf9d254f9, type: 2}
     - target: {fileID: 919132149155446097, guid: e0a082b9832a0364b8d94f4693f96736, type: 3}
@@ -93355,7 +93356,7 @@ PrefabInstance:
       value: 101.665
       objectReference: {fileID: 0}
     - target: {fileID: 1926744358608403264, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: ae431ac3c9f616a47bd2d96ed059b84d, type: 2}
     - target: {fileID: 2182378324314848635, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
@@ -93379,7 +93380,7 @@ PrefabInstance:
       value: 0.484
       objectReference: {fileID: 0}
     - target: {fileID: 4920132771755303118, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
-      propertyPath: m_Materials.Array.data[0]
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 226faa1cb00eb684abba6c268047f119, type: 2}
     - target: {fileID: 4920132771755303118, guid: e22cc58ab324fa144b3cec4e41ac5dea, type: 3}
