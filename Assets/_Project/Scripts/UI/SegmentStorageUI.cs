@@ -66,6 +66,18 @@ public class SegmentStorageUI : MonoBehaviour
             return;
         }
 
+        // Wenn das Panel geöffnet ist und außerhalb geklickt wird
+        // Von Ben am 23.12 hinzugefügt
+        if (segmentStorageUi.activeInHierarchy)
+        {
+            if (IsClickInsidePanel(pos))
+            {
+                return;
+            }
+
+            CloseUI();
+        }
+
         SegmentStorage storage = GetStorageAtPosition(pos);
 
         if (storage == null)
@@ -267,5 +279,39 @@ public class SegmentStorageUI : MonoBehaviour
         targetSelection.OnTargetSelected -= OnTargetSelected;
     }
 
+    //wurde von Ben am 23.12 hinzugefügt
+    private bool IsClickInsidePanel(Vector2 screenPosition)
+    {
+        if (segmentStorageUi == null ||
+            !segmentStorageUi.activeInHierarchy)
+        {
+            return false;
+        }
 
+        RectTransform panelRect =
+            segmentStorageUi.GetComponent<RectTransform>();
+
+        if (panelRect == null)
+        {
+            return false;
+        }
+
+        Canvas canvas =
+            segmentStorageUi.GetComponentInParent<Canvas>();
+
+        Camera uiCamera = null;
+
+        if (canvas != null &&
+            canvas.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            uiCamera = canvas.rootCanvas.worldCamera;
+        }
+
+        return RectTransformUtility.RectangleContainsScreenPoint(
+            panelRect,
+            screenPosition,
+            uiCamera
+        );
+    }
 }
+
