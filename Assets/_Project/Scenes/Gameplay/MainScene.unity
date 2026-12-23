@@ -24697,8 +24697,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainStorrage
   startWood: 35
-  startWheed: 10
-  startFlachs: 10
+  startWheed: 7
+  startFlachs: 0
   startGold: 10
   accessPoint: {fileID: 0}
 --- !u!1 &554972664
@@ -27290,7 +27290,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
   m_sharedMaterial: {fileID: 2715065819150959574, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
@@ -27299,7 +27299,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -27317,7 +27317,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
+  m_fontSize: 43.4
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -31522,7 +31522,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
   m_sharedMaterial: {fileID: 2715065819150959574, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
@@ -31531,7 +31531,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -31549,7 +31549,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 43.4
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -57652,7 +57652,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0/0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
   m_sharedMaterial: {fileID: 2715065819150959574, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
@@ -57661,7 +57661,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -58486,7 +58486,7 @@ MonoBehaviour:
   panel: {fileID: 4697033}
   speechBubble: {fileID: 2014201504}
   character: {fileID: 279180754}
-  moveDuration: 0.7
+  moveDuration: 0.5
   animateCharacter: {fileID: 891716730}
 --- !u!1001 &1297965241
 PrefabInstance:
@@ -68956,7 +68956,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
   m_sharedMaterial: {fileID: 2715065819150959574, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
@@ -68965,7 +68965,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -68983,7 +68983,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 44.8
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -70062,7 +70062,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
   m_sharedMaterial: {fileID: 2715065819150959574, guid: a239878c944328c40ae435e266a6d5c5, type: 2}
@@ -70071,7 +70071,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4293262079
   m_fontColor: {r: 1, g: 0.98039216, b: 0.8980392, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -70089,7 +70089,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 66.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
