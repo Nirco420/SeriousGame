@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
 using System;
+using TMPro;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 
 public class RoundManager : MonoBehaviour
@@ -10,12 +13,22 @@ public class RoundManager : MonoBehaviour
     [SerializeField] private BuildingUI ui;
     [SerializeField] private List<SegmentStorage> storages = new List<SegmentStorage>();
     [SerializeField] private DemendManger demendManger;
+    [SerializeField] private AnimateCharacter animateCharacter;
+    [SerializeField] private RectTransform general;
+    [SerializeField] private RectTransform speechBubble;
+    [SerializeField] private TMP_Text speechBubbleText;
+    [SerializeField] private Button weiterButton;
     public int currentRound {  get; private set; }
 
     [SerializeField] private List<TransportManager> transports = new List<TransportManager>();
     private bool isRoundLocked;
 
     public event Action<int> OnRoundEnded;
+
+    private void Start()
+    {
+        weiterButton.onClick.AddListener(EndAktOne);
+    }
 
 
     private void OnEnable() //Event von der Ui abonnieren
@@ -47,6 +60,13 @@ public class RoundManager : MonoBehaviour
         demendManger.CheckDemandsForRound(currentRound);
 
         StartCoroutine(WaitForCarts());
+
+        if (currentRound == 18)
+        {
+            animateCharacter.StartFadeIn(general, "right");
+            speechBubble.gameObject.SetActive(true);
+            speechBubbleText.text = "Wir müssen weiterziehen, Ihr hab gut geliefert. dieses mal bleibt ihr verschont";
+        }
     }
 
     private IEnumerator WaitForCarts()
@@ -60,6 +80,11 @@ public class RoundManager : MonoBehaviour
         ui.SetRoundButtonActive(true);
 
         OnRoundEnded?.Invoke(currentRound);
+    }
+
+    private void EndAktOne()
+    {
+        SceneManager.LoadScene("StartScreen");
     }
 
     private void OnDisable() //Event wieder deabonnieren
