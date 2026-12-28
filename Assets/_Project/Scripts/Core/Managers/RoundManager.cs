@@ -18,6 +18,7 @@ public class RoundManager : MonoBehaviour
     [SerializeField] private RectTransform speechBubble;
     [SerializeField] private TMP_Text speechBubbleText;
     [SerializeField] private Button weiterButton;
+    [SerializeField] private Button weiterButtonOut;
     public int currentRound {  get; private set; }
 
     [SerializeField] private List<TransportManager> transports = new List<TransportManager>();
@@ -65,6 +66,8 @@ public class RoundManager : MonoBehaviour
         {
             animateCharacter.StartFadeIn(general, "right");
             speechBubble.gameObject.SetActive(true);
+            weiterButton.gameObject.SetActive(true);
+            weiterButtonOut.gameObject.SetActive(false);
             speechBubbleText.text = "Wir müssen weiterziehen, Ihr hab gut geliefert. dieses mal bleibt ihr verschont";
         }
     }
