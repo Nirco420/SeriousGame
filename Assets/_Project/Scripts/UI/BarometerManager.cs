@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -20,6 +21,7 @@ public class BarometerManager : MonoBehaviour
 
     public bool IsMoving { get; private set; }
     public RectTransform Indicator => circle;
+    public event Action OnBarometerFinished;
  
     public void Awake()
     {
@@ -69,6 +71,7 @@ public class BarometerManager : MonoBehaviour
         SetTransparency(targetAlpha);
         drums.volume = targetVolume;
         IsMoving = false;
+        OnBarometerFinished?.Invoke();
 
     }
 

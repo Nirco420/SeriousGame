@@ -12,6 +12,7 @@ public class TransportTargetSelection : MonoBehaviour
     public Vector3 CityTapPosition => cityCollider.bounds.center;
 
     public event Action<TransportTarget> OnTargetSelected;
+    public event Action<SegmentStorage> OnTargetSelectionStarted;
 
     public int selectionEndFrame { get; private set; } = -1;
     public int selectionStartFrame {  get; private set; } = -1;
@@ -37,6 +38,7 @@ public class TransportTargetSelection : MonoBehaviour
         selectionStartFrame = Time.frameCount;
         isSelecting = true;
         SetTargetHighlights(true);
+        OnTargetSelectionStarted?.Invoke(storage);
 
         return true;
     }

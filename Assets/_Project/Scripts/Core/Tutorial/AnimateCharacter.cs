@@ -15,25 +15,47 @@ public class AnimateCharacter : MonoBehaviour
         return StartCoroutine(Slide(character, direction, false));
     }
 
-    private IEnumerator Slide(RectTransform character, string direction, bool entering)
+    private IEnumerator Slide(RectTransform character, string direction, bool fadeIn)
     {
-        character.gameObject.SetActive(true);
+        if (fadeIn)
+        {
+            character.gameObject.SetActive(true);
+        }
+
         Canvas.ForceUpdateCanvases();
 
-        Vector2 home = character.anchoredPosition;
         RectTransform parent = (RectTransform)character.parent;
-        Vector2 side = direction == "left" ? Vector2.left : Vector2.right;
-        Vector2 outside = home + side * (parent.rect.width + character.rect.width) * 0.5f;
-        Vector2 start = entering ? outside : home;
-        Vector2 end = entering ? home : outside;
+        float distance = parent.rect.width + character.rect.width;
+        Vector2 originalPos = character.anchoredPosition;
+        Vector2 outsidePos = originalPos;
 
-        for (float elapsed = 0f; elapsed < moveDuration; elapsed += Time.unscaledDeltaTime)
+        if (direction == "left")
         {
-            character.anchoredPosition = Vector2.Lerp(start, end, elapsed / moveDuration);
+            outsidePos.x -= distance;
+        }
+        else if (direction == "right")
+        {
+            outsidePos.x += distance;
+        }
+
+        Vector2 startPos = fadeIn ? outsidePos : originalPos;
+        Vector2 targetPos = fadeIn ? originalPos : outsidePos;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < moveDuration)
+        {
+            character.anchoredPosition = Vector2.Lerp(startPos, targetPos, elapsedTime / moveDuration);
+            elapsedTime += Time.deltaTime;
             yield return null;
         }
 
-        if (!entering) character.gameObject.SetActive(false);
-        character.anchoredPosition = home;
+        character.anchoredPosition = targetPos;
+
+        if (!fadeIn)
+        {
+            character.gameObject.SetActive(false);
+            // Beim nächsten Einblenden soll die Figur wieder an derselben Stelle stehen.
+            character.anchoredPosition = originalPos;
+        }
     }
 }

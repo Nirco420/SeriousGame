@@ -1,20 +1,31 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using TMPEffects.Components;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] List<string> dialogueTexts = new List<string>();
-    // Zusatzblasen am Ende der Liste, damit die bisherigen Indizes erhalten bleiben.
-    private const int WheatToCity = 32;
-    private const int ForestRoad = 33;
-    private const int ReassignCart = 34;
-    private const int CityDelivery = 35;
-    private const int HalfWoodExplanation = 36;
-    private const int AvailableCartsExplanation = 37;
+    [SerializeField] private List<string> euphemiaTexts = new List<string>();
+    [SerializeField] private List<string> generalTexts = new List<string>();
+
+    [Header("Tutorial UI")]
+    [SerializeField] private GameObject swipeLeft;
+    [SerializeField] private GameObject swipeRight;
+    [SerializeField] private Button hammerButton;
+    [SerializeField] private Button resourceButton;
+    [SerializeField] private Button roadButton;
+    [SerializeField] private Button endRoundButton;
+    [SerializeField] private RectTransform availableCartsDisplay;
+    [SerializeField] private Button firstCart;
+    [SerializeField] private Button demandButton;
+    [SerializeField] private RectTransform barometerTrack;
+    [SerializeField] private float previewSeconds = 3f;
+
+    [Header("Bauflächen")]
 
     [SerializeField] private TutorialBuildingRestriction restriction;
 
@@ -23,8 +34,19 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     [SerializeField] private TutorialBuildingArea flachsArea;
 
     [SerializeField] private UiHighlight uiHighlight;
+    // uiHighlight.HighlightUI("Wood", "down"); // Hebt die Holzanzeige hervor und setzt den Pfeil darunter.
+    // Weitere Aufrufe markieren weitere Elemente. Richtungen sind "left", "right", "up" und "down".
+    // uiHighlight.RemoveHighlight(); // Entfernt alle UI-Pfeile und die Abdunklung.
+
     [SerializeField] private WorldHighlight worldHighlight;
+    // wheatFarmPosition ist der Transform eines leeren GameObjects am Hof.
+    // worldHighlight.HighlightingWorldObject(wheatFarmPosition.position); // Setzt einen Pfeil an die aktuelle Weltposition.
+    // worldHighlight.RemoveHighlight(); // Entfernt alle Weltpfeile.
+
     [SerializeField] private AnimateCharacter animateCharacter;
+    // yield return animateCharacter.StartFadeIn(euphemia, "left"); // Euphemia kommt von links ins Bild.
+    // yield return animateCharacter.StartFadeOut(euphemia, "left"); // Euphemia geht nach links aus dem Bild.
+    // animateCharacter.StartFadeIn(General, "right"); // Ohne yield return geht der Ablauf sofort weiter.
 
     [SerializeField] private GameObject speechBubbleEuph;
     [SerializeField] private TMP_Text speechBubbleEuphText;
@@ -38,641 +60,1250 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
     [SerializeField] private Canvas parentCanvas;
     [SerializeField] private Button weiterButton;
-
     [SerializeField] private Button weiterButtonGeneral;
-    [SerializeField] private Image inputBlocker;
-    [SerializeField] private InputManager inputManager;
 
-    [SerializeField] private DemendManger demendManger;
-    [SerializeField] private DemendUI demendUI;
-    [SerializeField] private RoundManager roundManager;
+    [Header("Eingabesperre")]
+    [SerializeField] private InputManager inputManager;
+    [SerializeField] private Image inputBlocker;
+    [SerializeField] private GameObject placementPanel;
+    [SerializeField] private Camera mainCamera;
+
+    private SegmentStorage allowedStorage;
+    private TransportTarget allowedTarget;
+
+    [Header("Tutorial-Forderungen")]
     [SerializeField] private DemandData firstDemand;
     [SerializeField] private DemandData secondDemand;
     [SerializeField] private DemandData flaxDemand;
 
-    [SerializeField, Min(0)] private float previewSeconds = 3f;
+    [Header("WorldHighlights - Weizensegment")]
+    [SerializeField] private Transform wheatFieldPosition;
+    [SerializeField] private Transform wheatFarmPosition;
+    [SerializeField] private Transform wheatFieldConnection;
+    [SerializeField] private Transform wheatFarmConnection;
+    [SerializeField] private Transform wheatCityConnection;
 
-    private bool onDialogueWasPressed;
-    private bool introActive;
-    [Header("Bauen")]
+    [Header("WorldHighlights - Holzsegment")]
+    [SerializeField] private Transform woodcutterPosition;
+    [SerializeField] private Transform woodFarmPosition;
+    [SerializeField] private Transform woodcutterConnection;
+    [SerializeField] private Transform woodFarmConnection;
+    [SerializeField] private Transform woodCityConnection;
+
+    [Header("WorldHighlights - Flachssegment")]
+    [SerializeField] private Transform flaxFieldConnection;
+    [SerializeField] private Transform flaxFarmConnection;
+    [SerializeField] private Transform flaxCityConnection;
+
+    [Header("WorldHighlights - Stadt")]
+    [SerializeField] private Transform wheatCityPosition;
+    [SerializeField] private Transform woodCityPosition;
+
+    [Header("Events")]
     [SerializeField] private BuildingUI buildingUI;
     [SerializeField] private BuildingPlacement placement;
     [SerializeField] private SegmentRotation rotation;
-    [SerializeField] private Button hammerButton;
-    [SerializeField] private Button resourceButton;
-    [SerializeField] private Button roadButton;
-    [SerializeField] private GameObject placementPanel;
-
-    [SerializeField] private Button endRoundButton;
-    [SerializeField] private RectTransform availableCartsDisplay;
     [SerializeField] private SegmentStorageUI storageUI;
-    [SerializeField] private Camera mainCamera;
-    [SerializeField] private Button firstCart;
     [SerializeField] private TransportTargetSelection targetSelection;
-    [SerializeField] private Button demandButton;
+    [SerializeField] private CartManager cartManager;
+    [SerializeField] private RoundManager roundManager;
+    [SerializeField] private DemendUI demendUI;
+    [SerializeField] private DemendManger demendManger;
     [SerializeField] private BarometerManager barometer;
-    [SerializeField] private RectTransform barometerTrack;
-    private SegmentStorage expectedStorage;
-    private TransportTarget expectedTarget;
-    private TransportTarget woodcutter;
-    private int completedRound;
+
+    private bool buildingMenuOpened;
+    private BuildingModel selectedBuilding;
     private BuildingModel placedBuilding;
-    private TransportTarget wheatField;
-    private bool menuOpened;
+    private bool buildingCancelled;
+    private Segment rotatedSegment;
+    private SegmentStorage openedStorage;
+    private SegmentStorage selectionStorage;
+    private CartAssignment cartAssignment;
+    private SegmentStorage assignedStorage;
+    private SegmentStorage changedStorage;
+    private bool nextRoundPressed;
+    private int completedRound;
+    private bool demandClosed;
+    private bool demandOverviewOpened;
+    private bool demandCompleted;
+    private bool demandDeferred;
+    private bool barometerFinished;
 
-    private TutorialSteps steps;
+    private bool onDialogueWasPressed;
 
-    [SerializeField] private bool showTutorialStep = true;
-    private TextMeshProUGUI stepLabel;
-
-    private enum DemandChoice { All, Half, Deferral }
-
-    private enum TutorialSteps 
+    private void OnEnable()
     {
-        FirstStep,
-        SecondStep,
-        ThirdStep,
-        FourthStep,
-        FifthStep,
-        SixthStep,
-        SeventhStep,
-        EighthStep,
-        NinthStep,
-        TenthStep,
-        EleventhStep,
-        TwelfthStep,
-        ThirteenthStep,
-        FourteenthStep,
-        FifteenthStep,
-        SixteenthStep,
-        SeventeenthStep,
-        EighteenthStep,
-        NineteenthStep,
-        TwentiethStep,
-        TwentyFirstStep,
-        TwentySecondStep,
-        TwentyThirdStep,
-        TwentyFourthStep,
-        TwentyFifthStep,
-        TwentySixthStep,
-        TwentySeventhStep,
-        TwentyEighthStep,
-        TwentyNinthStep,
-        ThirtiethStep,
-        ThirtyFirstStep,
-        ThirtySecondStep,
-        Finished
+        weiterButton.onClick.AddListener(ContinueDialogue);
+        weiterButtonGeneral.onClick.AddListener(ContinueDialogue);
+
+        buildingUI.OnBuildingMenueOpened += BuildingMenuOpened;
+        buildingUI.OnBuildingSelected += BuildingSelected;
+        placement.OnBuildingPlaced += BuildingPlaced;
+        placement.OnBreakUpBuilding += BuildingCancelled;
+        rotation.OnSegmentRotated += SegmentRotated;
+        storageUI.OnStorageOpened += StorageOpened;
+        targetSelection.OnTargetSelectionStarted += TargetSelectionStarted;
+        cartManager.OnCartAssigned += CartAssigned;
+        cartManager.OnAssignmentChanged += AssignmentChanged;
+        buildingUI.OnNextRoundPressed += NextRoundPressed;
+        roundManager.OnRoundEnded += RoundEnded;
+        demendUI.OnDemandClosed += DemandClosed;
+        demendUI.OnDemandOverviewOpend += DemandOverviewOpened;
+        demendManger.OnDemandCompleted += DemandCompleted;
+        demendManger.OnDemandDeferred += DemandDeferred;
+        barometer.OnBarometerFinished += BarometerFinished;
     }
 
-    private void Start()
+    // Die auskommentierten Zeilen sind Beispiele für RunTutorial().
+    // Vor der Spieleraktion den Wert zurücksetzen, dann mit WaitUntil auf die Meldung warten.
+    // OnBuildingMenueOpened – Das Baumenü ist geöffnet.
+    // buildingMenuOpened = false;
+    // yield return new WaitUntil(() => buildingMenuOpened);
+    private void BuildingMenuOpened()
+    {
+        buildingMenuOpened = true;
+    }
+
+    // OnBuildingSelected – Der Spieler hat ein Gebäude oder das Wegwerkzeug ausgewählt.
+    // selectedBuilding = null;
+    // yield return new WaitUntil(() => selectedBuilding != null);
+    private void BuildingSelected(BuildingModel building)
+    {
+        selectedBuilding = building;
+    }
+
+    // OnBuildingPlaced – Das Gebäude oder Wegstück wurde platziert. Für eine fertige Straße zusätzlich die Verbindung prüfen.
+    // placedBuilding = null;
+    // yield return new WaitUntil(() => placedBuilding != null);
+    private void BuildingPlaced(BuildingModel building)
+    {
+        placedBuilding = building;
+    }
+
+    // OnBreakUpBuilding – Der Spieler hat den Bau abgebrochen.
+    // buildingCancelled = false;
+    // yield return new WaitUntil(() => buildingCancelled);
+    private void BuildingCancelled()
+    {
+        buildingCancelled = true;
+    }
+
+    // OnSegmentRotated – Die Drehung ist fertig. Das Beispiel wartet gezielt auf das Waldsegment.
+    // rotatedSegment = null;
+    // yield return new WaitUntil(() => rotatedSegment != null && rotatedSegment.grid == woodArea.Grid);
+    private void SegmentRotated(Segment segment)
+    {
+        rotatedSegment = segment;
+        // Schon im Event sperren, damit kein zweiter Wisch vor der Coroutine durchkommt.
+        inputManager.TutorialSwipeDirection = 0;
+    }
+
+    // OnStorageOpened – Das Hoffenster wurde geöffnet. openedStorage enthält den angeklickten Hof.
+    // openedStorage = null;
+    // yield return new WaitUntil(() => openedStorage != null);
+    private void StorageOpened(SegmentStorage storage)
+    {
+        openedStorage = storage;
+    }
+
+    // OnTargetSelectionStarted – Nach dem Tipp auf Plus kann der Spieler ein Ziel wählen.
+    // selectionStorage enthält den Hof, für den die Auswahl gestartet wurde.
+    // selectionStorage = null;
+    // yield return new WaitUntil(() => selectionStorage != null);
+    private void TargetSelectionStarted(SegmentStorage storage)
+    {
+        selectionStorage = storage;
+    }
+
+    // OnCartAssigned – Ein Wagen wurde zugewiesen. assignedStorage ist der Hof und cartAssignment.Target das Ziel.
+    // cartAssignment = null;
+    // yield return new WaitUntil(() => cartAssignment != null);
+    private void CartAssigned(SegmentStorage storage, CartAssignment assignment)
+    {
+        assignedStorage = storage;
+        cartAssignment = assignment;
+    }
+
+    // OnAssignmentChanged – Am Hof wurde ein Wagen zugewiesen, abgewählt oder zur Entfernung vorgemerkt.
+    // changedStorage = null;
+    // yield return new WaitUntil(() => changedStorage != null);
+    private void AssignmentChanged(SegmentStorage storage)
+    {
+        changedStorage = storage;
+    }
+
+    // OnNextRoundPressed – Der Spieler hat auf „Runde beenden“ getippt. Die Wagen können noch unterwegs sein.
+    // nextRoundPressed = false;
+    // yield return new WaitUntil(() => nextRoundPressed);
+    private void NextRoundPressed(bool pressed)
+    {
+        nextRoundPressed = pressed;
+    }
+
+    // OnRoundEnded – Alle Wagen sind zurück. Das Beispiel wartet auf die nächste abgeschlossene Runde.
+    // int nextRound = roundManager.currentRound + 1;
+    // yield return new WaitUntil(() => completedRound >= nextRound);
+    private void RoundEnded(int round)
+    {
+        completedRound = round;
+    }
+
+    // OnDemandClosed – Das Forderungspopup wurde geschlossen. Die Forderung kann noch offen sein.
+    // demandClosed = false;
+    // yield return new WaitUntil(() => demandClosed);
+    private void DemandClosed()
+    {
+        demandClosed = true;
+    }
+
+    // OnDemandOverviewOpend – Die Forderungsübersicht wurde geöffnet.
+    // demandOverviewOpened = false;
+    // yield return new WaitUntil(() => demandOverviewOpened);
+    private void DemandOverviewOpened()
+    {
+        demandOverviewOpened = true;
+    }
+
+    // OnDemandCompleted – Die Forderung wurde erfüllt oder ist abgelaufen. Bei Aufschub wird dieses Event nicht ausgelöst.
+    // demandCompleted = false;
+    // yield return new WaitUntil(() => demandCompleted);
+    private void DemandCompleted()
+    {
+        demandCompleted = true;
+    }
+
+    // OnDemandDeferred – Der Spieler hat um Aufschub gebeten. Die Frist wurde verlängert.
+    // demandDeferred = false;
+    // yield return new WaitUntil(() => demandDeferred);
+    private void DemandDeferred()
+    {
+        demandDeferred = true;
+    }
+
+    // OnBarometerFinished – Das Pendel hat seine Endposition erreicht.
+    // Vor der Aktion zurücksetzen, die das Pendel bewegt.
+    // barometerFinished = false;
+    // yield return new WaitUntil(() => barometerFinished);
+    private void BarometerFinished()
+    {
+        barometerFinished = true;
+    }
+
+    // Am Anfang von RunTutorial() und nach jeder erlaubten Aktion wieder sperren.
+    // BlockInput();
+    // uiHighlight.HighlightUI("Building Buttton", "up"); // Der Hammer bleibt anklickbar.
+    // uiHighlight.HighlightUI("Wood", "down", false);   // Holz nur anzeigen.
+    private void BlockInput()
+    {
+        inputBlocker.raycastTarget = true;
+        inputManager.GameplayInputBlocked = true;
+        inputManager.AllowBuilding = false;
+        inputManager.TutorialSwipeDirection = 0;
+        allowedStorage = null;
+        allowedTarget = null;
+        uiHighlight.RemoveHighlight();
+    }
+
+    // Am Ende von RunTutorial() die normale Steuerung wieder freigeben.
+    // UnblockInput();
+    private void UnblockInput()
+    {
+        BlockInput();
+        inputBlocker.raycastTarget = false;
+        inputManager.GameplayInputBlocked = false;
+    }
+
+    // Nach der Auswahl eines Gebäudes oder des Wegwerkzeugs ziehen, drehen und bestätigen.
+    // placedBuilding = null;
+    // buildingCancelled = false;
+    // AllowBuilding();
+    // yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+    // BlockInput();
+    private void AllowBuilding()
+    {
+        BlockInput();
+        inputManager.AllowBuilding = true;
+        uiHighlight.AllowPanel(placementPanel);
+    }
+
+    // Nur in eine Richtung wischen. 1 = rechts, -1 = links.
+    // rotatedSegment = null;
+    // AllowSwipe(1);
+    // yield return new WaitUntil(() => rotatedSegment != null);
+    // BlockInput();
+    private void AllowSwipe(int direction)
+    {
+        BlockInput();
+        inputManager.TutorialSwipeDirection = direction;
+    }
+
+    // Nur den Hof des aktuellen Segments öffnen.
+    // openedStorage = null;
+    // AllowWorldObject(rotation.currentSegment.segmentStorage);
+    // yield return new WaitUntil(() => openedStorage != null);
+    // BlockInput();
+    private void AllowWorldObject(SegmentStorage storage)
+    {
+        BlockInput();
+        allowedStorage = storage;
+    }
+
+    // Nach dem Plus nur das gewünschte Wagenziel erlauben, z.B. die Stadt.
+    // cartAssignment = null;
+    // AllowWorldObject(rotation.currentSegment.GetComponent<TransportNetwork>().CityTarget);
+    // yield return new WaitUntil(() => cartAssignment != null);
+    // BlockInput();
+    private void AllowWorldObject(TransportTarget target)
+    {
+        BlockInput();
+        allowedTarget = target;
+    }
+
+    // Nur Tipps auf die transparente Sperrfläche an das erlaubte Ziel weitergeben.
+    public void OnPointerClick(PointerEventData pointer)
+    {
+        if (pointer.pointerCurrentRaycast.gameObject != inputBlocker.gameObject)
+        {
+            return;
+        }
+
+        if (allowedTarget != null)
+        {
+            targetSelection.HandleTargetTap(pointer.position, allowedTarget);
+        }
+        else if (allowedStorage != null)
+        {
+            Ray ray = mainCamera.ScreenPointToRay(pointer.position);
+            if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.GetComponentInParent<SegmentStorage>() == allowedStorage)
+            {
+                storageUI.OpenUI(pointer.position);
+            }
+        }
+    }
+
+    public void Start()
     {
         StartCoroutine(RunTutorial());
     }
 
     private IEnumerator RunTutorial()
     {
-        introActive = true;
-        inputBlocker.raycastTarget = true;
-        inputManager.GameplayInputBlocked = true;
-        weiterButton.onClick.AddListener(ContinueDialogue);
-        weiterButtonGeneral.onClick.AddListener(ContinueDialogue);
+        TransportTarget wheatField;
+        TransportTarget woodcutter;
+        TransportTarget wheatCity;
+        TransportTarget woodCity;
+        TransportTarget flaxField;
 
-        buildingUI.OnBuildingMenueOpened += MenuOpened;
-        placement.OnBuildingPlaced += BuildingPlaced;
-        roundManager.OnRoundEnded += RoundEnded;
-        storageUI.OnStorageOpened += StorageOpened;
-
-        // Jeder Schritt läuft bis zum Ende seiner Coroutine. Nach dem Abschied gibt EndIntro die Steuerung frei.
-        while (steps != TutorialSteps.Finished)
+        // Step 1 – Euphemia begrüßt den Spieler.
         {
-            if (stepLabel) stepLabel.text = $"Step {(int)steps + 1}";
-            yield return RunStep();
-            steps++;
+            demendManger.StartTutorial();
+            BlockInput();
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[0];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
         }
 
-        EndIntro();
-    }
-
-    private IEnumerator ShowDialogue(GameObject bubble, TMP_Text label, int? textIndex = null)
-    {
-        onDialogueWasPressed = false;
-        // Die Schrittnummer entspricht der Blasennummer. Die Liste beginnt bei Index 0.
-        label.text = dialogueTexts[textIndex ?? (int)steps];
-        bubble.SetActive(true);
-        yield return new WaitUntil(() => onDialogueWasPressed);
-    }
-
-    private IEnumerator RunStep()
-    {
-        switch (steps)
+        // Step 2 – Erst nach der Erklärung die drei Vorräte markieren.
         {
-            // Reihe 1 – Ankunft und erste Forderung
-            // Schritt 1 – Euphemia bleibt nach der Vorstellung für Blase 2 im Bild.
-            case TutorialSteps.FirstStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 2 – Erst die Vorräte erklären, nach „Weiter“ die drei Anzeigen markieren.
-            case TutorialSteps.SecondStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-
-                uiHighlight.HighlightUI("Flachs", "down", 5f);
-                uiHighlight.HighlightUI("Wheed", "down", 5f);
-                uiHighlight.HighlightUI("Wood", "down", 5f);
-
-                yield return new WaitForSecondsRealtime(1.7f);
-                uiHighlight.RemoveHighlight();
-                break;
-
-            // Schritt 3 – Euphemia erklärt die Forderung der Franzosen nach Waren und 3.300 Gulden. „Weiter“ führt zu Blase 4.
-            case TutorialSteps.ThirdStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 4 – Euphemia warnt vor den Folgen für die Stadt. Nach „Weiter“ verlässt sie das Bild.
-            case TutorialSteps.FourthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                break;
-
-            // Schritt 5 – Der Offizier fordert vier Säcke Weizen. Nach „Weiter“ erscheint die erste Forderung kurz als Popup und bleibt danach aktiv.
-            case TutorialSteps.FifthStep:
-                yield return animateCharacter.StartFadeIn(General, "right");
-                yield return ShowDialogue(speechBubbleGen, speechBubbleGenText);
-                speechBubbleGen.SetActive(false);
-                yield return animateCharacter.StartFadeOut(General, "right");
-
-                yield return ShowDemand(firstDemand);
-                break;
-
-            // Schritt 6 – Der Offizier nennt die Frist von drei Runden. Nach „Weiter“ verschwindet er und der Bauabschnitt beginnt.
-            case TutorialSteps.SixthStep:
-                yield return animateCharacter.StartFadeIn(General, "right");
-                yield return ShowDialogue(speechBubbleGen, speechBubbleGenText);
-                speechBubbleGen.SetActive(false);
-                yield return animateCharacter.StartFadeOut(General, "right");
-                break;
-
-            // Reihe 2 – Weizenfeld, Weg und Holzfäller
-            // Schritt 7 – Nach Euphemias Erklärung auf „Weiter“, dann auf den Hammer und das Weizenfeld tippen. Die Auswahl startet die Bauvorschau.
-            case TutorialSteps.SeventhStep:
-                yield return Explain();
-                yield return ChooseBuilding(resourceButton, true);
-                break;
-
-            // Schritt 8 – Nach „Weiter“ das Feld auf Platz A ziehen, zum gelben Anschluss drehen und mit dem Haken bestätigen.
-            // Das gebaute Feld wird als Ziel für den Weg und den Wagen gespeichert.
-            case TutorialSteps.EighthStep:
-                yield return Explain();
-                yield return Build(wheedArea);
-                wheatField = placedBuilding.GetComponent<TransportTarget>();
-                break;
-
-            // Schritt 9 – Euphemia erklärt, warum das Feld einen Weg braucht. „Weiter“ führt zur Bauanleitung.
-            case TutorialSteps.NinthStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 10 – Nach „Weiter“ das Wegewerkzeug wählen und die beiden markierten Anschlüsse von Feld und Hof verbinden.
-            // Weitere Wegstücke bauen, bis das Transportnetz das Feld erreicht.
-            case TutorialSteps.TenthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-
-                yield return ConnectRoad(wheatField);
-                break;
-
-            // Schritt 11 – Euphemia erklärt den Holzverbrauch für Felder und Wege. „Weiter“ führt zum Wischhinweis.
-            case TutorialSteps.EleventhStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 12 – Statt „Weiter“ erscheint ein Pfeil nach rechts. Erst wenn die Drehung zum Wald beendet ist, geht es weiter.
-            case TutorialSteps.TwelfthStep:
-                weiterButton.gameObject.SetActive(false);
-                speechBubbleEuphText.text = dialogueTexts[(int)steps];
-                uiHighlight.ShowSwipe(1);
-                inputManager.TutorialSwipeDirection = 1;
-                yield return new WaitUntil(() => rotation.currentSegment.grid == woodArea.Grid && !rotation.isRotating);
-                inputManager.TutorialSwipeDirection = 0;
-                uiHighlight.RemoveHighlight();
-                weiterButton.gameObject.SetActive(true);
-                break;
-
-            // Schritt 13 – Nach „Weiter“ über den Hammer den Holzfäller wählen, auf der Waldfläche ausrichten und bestätigen.
-            // Der Holzfäller wird als Ziel für den Weg und den Wagen gespeichert.
-            case TutorialSteps.ThirteenthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                yield return ChooseBuilding(resourceButton, true);
-                yield return Build(woodArea);
-                woodcutter = placedBuilding.GetComponent<TransportTarget>();
-                break;
-
-            // Reihe 3 – Wagen zuweisen und die ersten beiden Runden beenden
-            // Schritt 14 – Nach „Weiter“ die beiden markierten Anschlüsse von Holzfäller und Hof verbinden. Sobald der Weg durchgängig ist, geht es weiter.
-            case TutorialSteps.FourteenthStep:
-                yield return Explain();
-                yield return ConnectRoad(woodcutter);
-                break;
-
-            // Schritt 15 – Nach „Weiter“ den Waldhof öffnen, das erste Plus antippen und den Holzfäller als Ziel wählen.
-            // Das Hoffenster schließt sich, sobald der Wagen dem Holzfäller zugewiesen ist.
-            case TutorialSteps.FifteenthStep:
-                yield return Explain();
-                yield return AssignCart(woodcutter);
-                break;
-
-            // Schritt 16 – Nach links zum Weizen wischen. Nach der Drehung verschwindet Euphemia.
-            // Den Weizenhof öffnen, das erste Plus antippen und den Wagen dem ersten Feld zuweisen.
-            case TutorialSteps.SixteenthStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                speechBubbleEuphText.text = dialogueTexts[(int)steps];
-                weiterButton.gameObject.SetActive(false);
-                speechBubbleEuph.SetActive(true);
-                uiHighlight.ShowSwipe(-1);
-                inputManager.TutorialSwipeDirection = -1;
-                yield return new WaitUntil(() => rotation.currentSegment.grid == wheedArea.Grid && !rotation.isRotating);
-                inputManager.TutorialSwipeDirection = 0;
-                uiHighlight.RemoveHighlight();
-                speechBubbleEuph.SetActive(false);
-                weiterButton.gameObject.SetActive(true);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                yield return AssignCart(wheatField);
-
-                // Vor Schritt 17 die gesamte Wagenanzeige erklären. Euphemia bleibt für die nächste Blase stehen.
-                uiHighlight.HighlightUI(availableCartsDisplay, Vector2.down, allowClick: false);
-                uiHighlight.ShowDialogueAboveHighlight();
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText, AvailableCartsExplanation);
-                uiHighlight.RemoveHighlight();
-                break;
-
-            // Schritt 17 – Nach „Weiter“ auf „Runde beenden“ tippen. Erst wird geerntet, dann fahren die Wagen.
-            // Wenn alle Wagen zurück sind, folgt eine kurze Pause.
-            case TutorialSteps.SeventeenthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                yield return PlayRound();
-                yield return new WaitForSecondsRealtime(1.7f);
-                break;
-
-            // Schritt 18 – Euphemia bestätigt die Lieferung von Weizen und Holz an die beiden Höfe. „Weiter“ führt zu Blase 19.
-            case TutorialSteps.EighteenthStep:
-                yield return animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 19 – Euphemia erklärt den Ertrag des Feldes. „Weiter“ führt direkt zu Blase 21.
-            case TutorialSteps.NineteenthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                break;
-
-            // Schritt 20 entfällt. Der freie Eintrag in dialogueTexts erhält die Nummern der folgenden Blasen.
-            case TutorialSteps.TwentiethStep:
-                break;
-
-            // Schritt 21 – Weizenhof mit der Stadt verbinden und das zweite Plus für die Stadt nutzen.
-            // Zum Wald wischen, den Weg bauen und den Holzfäller-Wagen zur Stadt umleiten.
-            // Erst dann die zweite Runde beenden und auf die Rückkehr aller Wagen warten.
-            case TutorialSteps.TwentyFirstStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-
-                TransportTarget wheatCity = wheatField.ownerSegment.GetComponent<TransportNetwork>().CityTarget;
-                yield return ConnectRoad(wheatCity);
-                yield return Explain(WheatToCity);
-                yield return AssignCart(wheatCity, 2);
-
-                uiHighlight.ShowSwipe(1);
-                inputManager.TutorialSwipeDirection = 1;
-                yield return new WaitUntil(() => rotation.currentSegment.grid == woodArea.Grid && !rotation.isRotating);
-                inputManager.TutorialSwipeDirection = 0;
-                uiHighlight.RemoveHighlight();
-
-                TransportTarget woodCity = woodcutter.ownerSegment.GetComponent<TransportNetwork>().CityTarget;
-                yield return Explain(ForestRoad);
-                yield return ConnectRoad(woodCity);
-                yield return Explain(ReassignCart);
-                yield return AssignCart(woodCity);
-                yield return Explain(CityDelivery);
-                yield return PlayRound();
-                break;
-
-            // Reihe 4 – Weizen abgeben und Pendel erklären
-            // Schritt 22 – Erst den Forderungsbutton, dann „Alles geben“ markieren.
-            // Nach dem Ausschlag bleibt das Pendel während beider Erklärungen hervorgehoben.
-            case TutorialSteps.TwentySecondStep:
-                yield return Explain();
-                yield return ShowDemandOptions(DemandChoice.All);
-                yield return new WaitUntil(() => !barometer.IsMoving);
-                uiHighlight.HighlightUI(barometerTrack, Vector2.down, allowClick: false, arrowTarget: barometer.Indicator);
-                uiHighlight.ShowDialogueAboveHighlight();
-                break;
-
-            // Schritt 23 – Euphemia erklärt, dass der abgegebene Weizen den Bürgern fehlt. „Weiter“ führt zur Erklärung des Pendels.
-            case TutorialSteps.TwentyThirdStep:
-                Coroutine entering = animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                yield return entering;
-                break;
-
-            // Schritt 24 – Euphemia erklärt das Gleichgewicht am Pendel. Nach „Weiter“ verschwindet sie. Die Spielsteuerung bleibt für Schritt 25 gesperrt.
-            case TutorialSteps.TwentyFourthStep:
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText);
-                uiHighlight.RemoveHighlight();
-                speechBubbleEuph.SetActive(false);
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                break;
-
-            // Reihe 5 – Holzforderung erfüllen
-            // Schritt 25 – Nach der Rückkehr der Wagen in Runde 3 spricht der General.
-            // Erst nach „Weiter“ und seinem Abgang erscheint die Holzforderung.
-            case TutorialSteps.TwentyFifthStep:
-                yield return PlayRound();
-                yield return animateCharacter.StartFadeIn(General, "right");
-                yield return ShowDialogue(speechBubbleGen, speechBubbleGenText);
-                speechBubbleGen.SetActive(false);
-                yield return animateCharacter.StartFadeOut(General, "right");
-
-                yield return ShowDemand(secondDemand);
-                break;
-
-            // Schritt 26 – Die Holzforderung öffnen und „Hälfte geben“ wählen.
-            // Während das Pendel ausschlägt, erklärt Euphemia, warum wir Holz zurückbehalten.
-            case TutorialSteps.TwentySixthStep:
-                yield return Explain();
-                yield return ShowDemandOptions(DemandChoice.Half);
-                uiHighlight.HighlightUI(barometerTrack, Vector2.down, allowClick: false, arrowTarget: barometer.Indicator);
-                uiHighlight.ShowDialogueAboveHighlight();
-                Coroutine woodEntry = animateCharacter.StartFadeIn(euphemia, "left");
-                yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText, HalfWoodExplanation);
-                yield return woodEntry;
-                speechBubbleEuph.SetActive(false);
-                yield return new WaitUntil(() => !barometer.IsMoving);
-                uiHighlight.RemoveHighlight();
-                yield return animateCharacter.StartFadeOut(euphemia, "left");
-                break;
-
-            // Schritt 27 – Der General fordert vier Bündel Flachs. Nach „Weiter“ erscheint die Forderung.
-            case TutorialSteps.TwentySeventhStep:
-                yield return animateCharacter.StartFadeIn(General, "right");
-                yield return ShowDialogue(speechBubbleGen, speechBubbleGenText);
-                speechBubbleGen.SetActive(false);
-                yield return animateCharacter.StartFadeOut(General, "right");
-                yield return ShowDemand(flaxDemand);
-                break;
-
-            // Schritt 28 – Vom Wald nach rechts zum Flachs wischen.
-            case TutorialSteps.TwentyEighthStep:
-                yield return Explain();
-                uiHighlight.ShowSwipe(1);
-                inputManager.TutorialSwipeDirection = 1;
-                yield return new WaitUntil(() => rotation.currentSegment.grid == flachsArea.Grid && !rotation.isRotating);
-                inputManager.TutorialSwipeDirection = 0;
-                uiHighlight.RemoveHighlight();
-                break;
-
-            // Schritt 29 – Über den Hammer das Flachsfeld wählen, ausrichten und bestätigen.
-            case TutorialSteps.TwentyNinthStep:
-                yield return Explain();
-                yield return ChooseBuilding(resourceButton, true);
-                yield return Build(flachsArea);
-                break;
-
-            // Schritt 30 – Erst Feld und Hof verbinden, dann Hof und Stadt. Keine Wagen zuweisen.
-            case TutorialSteps.ThirtiethStep:
-                TransportTarget flaxField = placedBuilding.GetComponent<TransportTarget>();
-                yield return Explain();
-                yield return ConnectRoad(flaxField);
-                yield return ConnectRoad(flaxField.ownerSegment.GetComponent<TransportNetwork>().CityTarget);
-                break;
-
-            // Schritt 31 – Um Aufschub bitten. Die Flachsforderung bleibt für das freie Spiel offen.
-            case TutorialSteps.ThirtyFirstStep:
-                yield return Explain();
-                yield return ShowDemandOptions(DemandChoice.Deferral);
-                yield return new WaitUntil(() => !barometer.IsMoving);
-                break;
-
-            // Schritt 32 – Euphemia verabschiedet sich. „Weiter“ beendet das Tutorial.
-            case TutorialSteps.ThirtySecondStep:
-                yield return Explain();
-                break;
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[1];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            uiHighlight.HighlightUI("Wheed", "down", false);
+            uiHighlight.HighlightUI("Wood", "down", false);
+            uiHighlight.HighlightUI("Flachs", "down", false);
+            yield return new WaitForSecondsRealtime(1.7f);
+            uiHighlight.RemoveHighlight();
         }
-    }
 
-    public void OnPointerClick(PointerEventData pointer)
-    {
-        if (expectedTarget)
+        // Step 3 – Euphemia erklärt die Forderung der Franzosen.
         {
-            targetSelection.HandleTargetTap(pointer.position, expectedTarget);
-            return;
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[2];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
         }
-        if (!expectedStorage) return;
-        Ray ray = mainCamera.ScreenPointToRay(pointer.position);
-        if (Physics.Raycast(ray, out var hit) && hit.collider.GetComponentInParent<SegmentStorage>() == expectedStorage)
-            storageUI.OpenUI(pointer.position);
-    }
 
-    private void StorageOpened(SegmentStorage storage)
-    {
-        if (storage == expectedStorage) expectedStorage = null;
-    }
-
-    private IEnumerator OpenFarm(SegmentStorage storage)
-    {
-        expectedStorage = storage;
-        worldHighlight.HighlightBuilding(storage.transform);
-        yield return new WaitUntil(() => !expectedStorage);
-        worldHighlight.RemoveHighlight();
-    }
-
-    private IEnumerator ConnectRoad(TransportTarget target)
-    {
-        TransportNetwork network = target.ownerSegment.GetComponent<TransportNetwork>();
-        while (!network.reachableTargets.Contains(target))
+        // Step 4 – Euphemia warnt vor den Folgen.
         {
-            yield return ChooseBuilding(roadButton, false);
-            worldHighlight.HighlightingWorldObject(target.AcessPoint);
-            worldHighlight.AddHighlight(target.ownerSegment.segmentStorage.StartPoint);
-            yield return Build(null);
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[3];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+        }
+
+        // Step 5 – Der General verlangt Weizen. Danach erscheint die erste Forderung.
+        {
+            yield return animateCharacter.StartFadeIn(General, "right");
+            onDialogueWasPressed = false;
+            speechBubbleGenText.text = generalTexts[0];
+            speechBubbleGen.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleGen.SetActive(false);
+            yield return animateCharacter.StartFadeOut(General, "right");
+            demendManger.TriggerTutorialDemand(firstDemand);
+            yield return new WaitForSecondsRealtime(previewSeconds);
+            demendUI.ClosePopUp();
+        }
+
+        // Step 6 – Der General nennt die Frist.
+        {
+            yield return animateCharacter.StartFadeIn(General, "right");
+            onDialogueWasPressed = false;
+            speechBubbleGenText.text = generalTexts[1];
+            speechBubbleGen.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleGen.SetActive(false);
+            yield return animateCharacter.StartFadeOut(General, "right");
+        }
+
+        // Step 7 – Den Hammer und anschließend das Weizenfeld auswählen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[4];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            // Hammer und anschließend das Gebäude auswählen.
+            buildingMenuOpened = false;
+            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            yield return new WaitUntil(() => buildingMenuOpened);
+            uiHighlight.RemoveHighlight();
+
+            selectedBuilding = null;
+            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+            uiHighlight.RemoveHighlight();
+            buildingUI.BuildingFinished();
+        }
+
+        // Step 8 – Das Feld auf der markierten Fläche ausrichten und bestätigen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[5];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            restriction.RestrictBuilding(wheedArea);
+            placedBuilding = null;
+            while (placedBuilding == null)
+            {
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+
+                // Nach einem Abbruch dasselbe Gebäude erneut anbieten.
+                if (buildingCancelled)
+                {
+                    buildingUI.OnBuildingButtonClicked();
+                    selectedBuilding = null;
+                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                    uiHighlight.RemoveHighlight();
+                    buildingUI.BuildingFinished();
+                }
+            }
+
+            wheatField = placedBuilding.GetComponent<TransportTarget>();
+        }
+
+        // Step 9 – Euphemia erklärt, warum das Feld einen Weg braucht.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[6];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+        }
+
+        // Step 10 – Die Anschlüsse von Weizenfeld und Hof mit einem Weg verbinden.
+        {
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[7];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            TransportNetwork network = rotation.currentSegment.GetComponent<TransportNetwork>();
+            while (!network.reachableTargets.Contains(wheatField))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(wheatFieldConnection.position);
+                worldHighlight.HighlightingWorldObject(wheatFarmConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+        }
+
+        // Step 11 – Beim Erklären der Baukosten den Holzvorrat zeigen.
+        {
+            uiHighlight.HighlightUI("Wood", "down", false);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[8];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            uiHighlight.RemoveHighlight();
+        }
+
+        // Step 12 – Mit dem rechten Wischsymbol zum Wald führen.
+        {
+            weiterButton.gameObject.SetActive(false);
+            speechBubbleEuphText.text = euphemiaTexts[9];
+
+            swipeRight.SetActive(true);
+            while (rotation.currentSegment.grid != woodArea.Grid)
+            {
+                rotatedSegment = null;
+                AllowSwipe(1);
+                yield return new WaitUntil(() => rotatedSegment != null);
+            }
+            BlockInput();
+            swipeRight.SetActive(false);
+            speechBubbleEuph.SetActive(false);
+            weiterButton.gameObject.SetActive(true);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+        }
+
+        // Step 13 – Den Holzfäller auswählen und auf der Markierung bauen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[10];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            // Hammer und anschließend das Gebäude auswählen.
+            buildingMenuOpened = false;
+            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            yield return new WaitUntil(() => buildingMenuOpened);
+            uiHighlight.RemoveHighlight();
+
+            selectedBuilding = null;
+            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+            uiHighlight.RemoveHighlight();
+            buildingUI.BuildingFinished();
+
+            restriction.RestrictBuilding(woodArea);
+            placedBuilding = null;
+            while (placedBuilding == null)
+            {
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+
+                // Nach einem Abbruch dasselbe Gebäude erneut anbieten.
+                if (buildingCancelled)
+                {
+                    buildingUI.OnBuildingButtonClicked();
+                    selectedBuilding = null;
+                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                    uiHighlight.RemoveHighlight();
+                    buildingUI.BuildingFinished();
+                }
+            }
+
+            woodcutter = placedBuilding.GetComponent<TransportTarget>();
+        }
+
+        // Step 14 – Den Holzfäller mit dem Waldhof verbinden.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[11];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            TransportNetwork network = rotation.currentSegment.GetComponent<TransportNetwork>();
+            while (!network.reachableTargets.Contains(woodcutter))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(woodcutterConnection.position);
+                worldHighlight.HighlightingWorldObject(woodFarmConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+        }
+
+        // Step 15 – Am Waldhof den ersten Wagen zum Holzfäller schicken.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[12];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            SegmentStorage storage = rotation.currentSegment.segmentStorage;
+            openedStorage = null;
+            worldHighlight.HighlightingWorldObject(woodFarmPosition.position);
+            AllowWorldObject(storage);
+            yield return new WaitUntil(() => openedStorage == storage);
             worldHighlight.RemoveHighlight();
+            BlockInput();
+
+            // Falls der Platz belegt ist, zuerst den bisherigen Wagen abwählen.
+            if (storage.HasAssignment(1))
+            {
+                changedStorage = null;
+                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
+                uiHighlight.RemoveHighlight();
+                yield return null;
+            }
+
+            selectionStorage = null;
+            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            yield return new WaitUntil(() => selectionStorage == storage);
+
+            cartAssignment = null;
+            AllowWorldObject(woodcutter);
+            worldHighlight.HighlightingWorldObject(woodcutterPosition.position);
+            yield return new WaitUntil(() => assignedStorage == storage && cartAssignment != null && cartAssignment.Target == woodcutter);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+            storageUI.CloseUI();
         }
-    }
 
-    private IEnumerator AssignCart(TransportTarget target, int slot = 1)
-    {
-        SegmentStorage storage = target.ownerSegment.segmentStorage;
-        yield return OpenFarm(storage);
-        RectTransform button = (RectTransform)(slot == 2 ? storageUI.SecondCart : firstCart).transform;
-        if (storage.HasAssignment(slot))
+        // Step 16 – Nach links zum Weizen wischen und dem Feld einen Wagen zuweisen.
         {
-            // Am Waldhof denselben Platz erst freigeben, dann über das Plus neu belegen.
-            uiHighlight.HighlightUI(button, Vector2.up);
-            yield return new WaitUntil(() => !storage.HasAssignment(slot));
-            uiHighlight.RemoveHighlight();
-            yield return null;
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            weiterButton.gameObject.SetActive(false);
+            speechBubbleEuphText.text = euphemiaTexts[13];
+            speechBubbleEuph.SetActive(true);
+
+            swipeLeft.SetActive(true);
+            while (rotation.currentSegment.grid != wheedArea.Grid)
+            {
+                rotatedSegment = null;
+                AllowSwipe(-1);
+                yield return new WaitUntil(() => rotatedSegment != null);
+            }
+            BlockInput();
+            swipeLeft.SetActive(false);
+            speechBubbleEuph.SetActive(false);
+            weiterButton.gameObject.SetActive(true);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            SegmentStorage storage = rotation.currentSegment.segmentStorage;
+            openedStorage = null;
+            worldHighlight.HighlightingWorldObject(wheatFarmPosition.position);
+            AllowWorldObject(storage);
+            yield return new WaitUntil(() => openedStorage == storage);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+
+            // Falls der Platz belegt ist, zuerst den bisherigen Wagen abwählen.
+            if (storage.HasAssignment(1))
+            {
+                changedStorage = null;
+                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
+                uiHighlight.RemoveHighlight();
+                yield return null;
+            }
+
+            selectionStorage = null;
+            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            yield return new WaitUntil(() => selectionStorage == storage);
+
+            cartAssignment = null;
+            AllowWorldObject(wheatField);
+            worldHighlight.HighlightingWorldObject(wheatFieldPosition.position);
+            yield return new WaitUntil(() => assignedStorage == storage && cartAssignment != null && cartAssignment.Target == wheatField);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+            storageUI.CloseUI();
         }
-        uiHighlight.HighlightUI(button, Vector2.up);
-        yield return new WaitUntil(() => targetSelection.isSelecting);
-        uiHighlight.RemoveHighlight();
 
-        expectedTarget = target;
-        if (target == target.ownerSegment.GetComponent<TransportNetwork>().CityTarget)
-            worldHighlight.HighlightingWorldObject(targetSelection.CityTapPosition);
-        else
-            worldHighlight.HighlightBuilding(target.transform);
-        yield return new WaitUntil(() => storage.TryGetAssignment(slot, out var assignment) && assignment.Target == target);
-        expectedTarget = null;
-        worldHighlight.RemoveHighlight();
-        storageUI.CloseUI();
-    }
-
-    private IEnumerator ShowDemand(DemandData demand)
-    {
-        if (demendManger.HasActiveDemand()) yield break;
-
-        demendManger.TriggerDemand(demand, roundManager.currentRound);
-        yield return new WaitForSecondsRealtime(previewSeconds);
-        demendUI.ClosePopUp();
-    }
-
-    private IEnumerator ShowDemandOptions(DemandChoice option)
-    {
-        RectTransform button = (RectTransform)demandButton.transform;
-        uiHighlight.HighlightUI(button, Vector2.left);
-
-        yield return new WaitUntil(() => demendUI.ActiveEntry && demendUI.ActiveEntry.gameObject.activeInHierarchy);
-        uiHighlight.RemoveHighlight();
-
-        DemandEntryUI entry = demendUI.ActiveEntry;
-        Button choice = option switch
+        // Step 16a – Euphemia erklärt die verfügbaren und gesamten Wagen.
         {
-            DemandChoice.Deferral => entry.DeferralButton,
-            DemandChoice.Half => entry.GiveHalfButton,
-            _ => entry.GiveAllButton
-        };
-        int remainingRounds = demendManger.GetRemainingRounds();
-        uiHighlight.HighlightUI((RectTransform)choice.transform, Vector2.down);
-        if (option == DemandChoice.Deferral)
-            yield return new WaitUntil(() => demendManger.GetRemainingRounds() > remainingRounds);
-        else
-            yield return new WaitUntil(() => !demendManger.HasActiveDemand());
-        uiHighlight.RemoveHighlight();
-        demendUI.CloseDemandOverview();
-    }
-
-    private void RoundEnded(int round) => completedRound = round;
-
-    private IEnumerator PlayRound()
-    {
-        int nextRound = roundManager.currentRound + 1;
-        uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, Vector2.up);
-        yield return new WaitUntil(() => roundManager.currentRound >= nextRound);
-        uiHighlight.RemoveHighlight();
-        yield return new WaitUntil(() => completedRound >= nextRound);
-    }
-
-    private IEnumerator Explain(int? textIndex = null)
-    {
-        yield return animateCharacter.StartFadeIn(euphemia, "left");
-        yield return ShowDialogue(speechBubbleEuph, speechBubbleEuphText, textIndex);
-        speechBubbleEuph.SetActive(false);
-        yield return animateCharacter.StartFadeOut(euphemia, "left");
-    }
-
-    private void MenuOpened() => menuOpened = true;
-    private void BuildingPlaced(BuildingModel building) => placedBuilding = building;
-
-    private IEnumerator ChooseBuilding(Button tool, bool showHammer)
-    {
-        if (showHammer)
-        {
-            menuOpened = false;
-            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, Vector2.up);
-            yield return new WaitUntil(() => menuOpened);
+            uiHighlight.HighlightUI(availableCartsDisplay, "down", false);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[33];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
             uiHighlight.RemoveHighlight();
         }
-        else
+
+        // Step 17 – Die erste Runde beenden und die Rückkehr der Wagen abwarten.
         {
-            buildingUI.OnBuildingButtonClicked();
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[14];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            int nextRound = roundManager.currentRound + 1;
+            nextRoundPressed = false;
+            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            yield return new WaitUntil(() => nextRoundPressed);
+            uiHighlight.RemoveHighlight();
+            yield return new WaitUntil(() => completedRound >= nextRound);
         }
 
-        uiHighlight.HighlightUI((RectTransform)tool.transform, Vector2.up);
-        yield return new WaitUntil(() => placement.isPlacing);
-        uiHighlight.RemoveHighlight();
-        buildingUI.BuildingFinished();
-    }
-
-    private IEnumerator Build(TutorialBuildingArea area)
-    {
-        placedBuilding = null;
-        if (area) restriction.RestrictBuilding(area);
-
-        while (!placedBuilding)
+        // Step 18 – Die erste Lieferung von Weizen und Holz zeigen.
         {
-            uiHighlight.BringToFront((RectTransform)placementPanel.transform);
-            inputManager.GameplayInputBlocked = false;
-            while (placement.isPlacing) yield return null;
-            inputManager.GameplayInputBlocked = true;
+            uiHighlight.HighlightUI("Wheed", "down", false);
+            uiHighlight.HighlightUI("Wood", "down", false);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[15];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            uiHighlight.RemoveHighlight();
+        }
+
+        // Step 19 – Euphemia erklärt den Ertrag pro Runde.
+        {
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[16];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+        }
+
+        // Step 21 – Den Weizenhof an die Stadt anschließen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[18];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            wheatCity = rotation.currentSegment.GetComponent<TransportNetwork>().CityTarget;
+
+            TransportNetwork network = rotation.currentSegment.GetComponent<TransportNetwork>();
+            while (!network.reachableTargets.Contains(wheatCity))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(wheatFarmConnection.position);
+                worldHighlight.HighlightingWorldObject(wheatCityConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+        }
+
+        // Step 21a – Den zweiten Wagen am Weizenhof zur Stadt schicken und zum Wald wischen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[28];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            SegmentStorage storage = rotation.currentSegment.segmentStorage;
+            openedStorage = null;
+            worldHighlight.HighlightingWorldObject(wheatFarmPosition.position);
+            AllowWorldObject(storage);
+            yield return new WaitUntil(() => openedStorage == storage);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+
+            // Falls der Platz belegt ist, zuerst den bisherigen Wagen abwählen.
+            if (storage.HasAssignment(2))
+            {
+                changedStorage = null;
+                uiHighlight.HighlightUI((RectTransform)storageUI.SecondCart.transform, "up");
+                yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(2));
+                uiHighlight.RemoveHighlight();
+                yield return null;
+            }
+
+            selectionStorage = null;
+            uiHighlight.HighlightUI((RectTransform)storageUI.SecondCart.transform, "up");
+            yield return new WaitUntil(() => selectionStorage == storage);
+
+            cartAssignment = null;
+            AllowWorldObject(wheatCity);
+            worldHighlight.HighlightingWorldObject(wheatCityPosition.position);
+            yield return new WaitUntil(() => assignedStorage == storage && cartAssignment != null && cartAssignment.Target == wheatCity);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+            storageUI.CloseUI();
+
+            swipeRight.SetActive(true);
+            while (rotation.currentSegment.grid != woodArea.Grid)
+            {
+                rotatedSegment = null;
+                AllowSwipe(1);
+                yield return new WaitUntil(() => rotatedSegment != null);
+            }
+            BlockInput();
+            swipeRight.SetActive(false);
+        }
+
+        // Step 21b – Den Waldhof mit der Stadt verbinden.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[29];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            woodCity = rotation.currentSegment.GetComponent<TransportNetwork>().CityTarget;
+
+            TransportNetwork network = rotation.currentSegment.GetComponent<TransportNetwork>();
+            while (!network.reachableTargets.Contains(woodCity))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(woodFarmConnection.position);
+                worldHighlight.HighlightingWorldObject(woodCityConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+        }
+
+        // Step 21c – Den Holzfäller abwählen und den Wagen zur Stadt schicken.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[30];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            SegmentStorage storage = rotation.currentSegment.segmentStorage;
+            openedStorage = null;
+            worldHighlight.HighlightingWorldObject(woodFarmPosition.position);
+            AllowWorldObject(storage);
+            yield return new WaitUntil(() => openedStorage == storage);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+
+            // Falls der Platz belegt ist, zuerst den bisherigen Wagen abwählen.
+            if (storage.HasAssignment(1))
+            {
+                changedStorage = null;
+                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
+                uiHighlight.RemoveHighlight();
+                yield return null;
+            }
+
+            selectionStorage = null;
+            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            yield return new WaitUntil(() => selectionStorage == storage);
+
+            cartAssignment = null;
+            AllowWorldObject(woodCity);
+            worldHighlight.HighlightingWorldObject(woodCityPosition.position);
+            yield return new WaitUntil(() => assignedStorage == storage && cartAssignment != null && cartAssignment.Target == woodCity);
+            worldHighlight.RemoveHighlight();
+            BlockInput();
+            storageUI.CloseUI();
+        }
+
+        // Step 21d – Die Runde beenden und beide Lieferungen in die Stadt abwarten.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[31];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            int nextRound = roundManager.currentRound + 1;
+            nextRoundPressed = false;
+            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            yield return new WaitUntil(() => nextRoundPressed);
+            uiHighlight.RemoveHighlight();
+            yield return new WaitUntil(() => completedRound >= nextRound);
+        }
+
+        // Step 22 – Die Weizenforderung öffnen und alles geben.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[19];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            demandOverviewOpened = false;
+            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            yield return new WaitUntil(() => demandOverviewOpened);
             uiHighlight.RemoveHighlight();
 
-            // Nach Abbruch dasselbe Werkzeug erneut anbieten.
-            if (!placedBuilding) yield return ChooseBuilding(area ? resourceButton : roadButton, false);
+            demandCompleted = false;
+            demandDeferred = false;
+            barometerFinished = false;
+            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.GiveAllButton.transform, "down");
+            yield return new WaitUntil(() => demandCompleted || demandDeferred);
+            uiHighlight.RemoveHighlight();
+            demendUI.CloseDemandOverview();
+        }
+
+        // Step 23 – Euphemia erklärt die Folgen am Pendel.
+        {
+            uiHighlight.HighlightUI(barometerTrack, "down", false, barometer.Indicator);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[20];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+        }
+
+        // Step 24 – Die Balance erklären und das Pendel wieder ausblenden.
+        {
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[21];
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            yield return new WaitUntil(() => barometerFinished || !barometer.IsMoving);
+            uiHighlight.RemoveHighlight();
+        }
+
+        // Step 25 – Nach der Runde spricht zuerst der General. Dann erscheint die Holzforderung.
+        {
+
+            int nextRound = roundManager.currentRound + 1;
+            nextRoundPressed = false;
+            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            yield return new WaitUntil(() => nextRoundPressed);
+            uiHighlight.RemoveHighlight();
+            yield return new WaitUntil(() => completedRound >= nextRound);
+            yield return animateCharacter.StartFadeIn(General, "right");
+            onDialogueWasPressed = false;
+            speechBubbleGenText.text = generalTexts[2];
+            speechBubbleGen.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleGen.SetActive(false);
+            yield return animateCharacter.StartFadeOut(General, "right");
+            demendManger.TriggerTutorialDemand(secondDemand);
+            yield return new WaitForSecondsRealtime(previewSeconds);
+            demendUI.ClosePopUp();
+        }
+
+        // Step 26 – Holz zeigen und bei der zweiten Forderung die Hälfte geben.
+        {
+            uiHighlight.HighlightUI("Wood", "down", false);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[22];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            uiHighlight.RemoveHighlight();
+
+            demandOverviewOpened = false;
+            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            yield return new WaitUntil(() => demandOverviewOpened);
+            uiHighlight.RemoveHighlight();
+
+            demandCompleted = false;
+            demandDeferred = false;
+            barometerFinished = false;
+            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.GiveHalfButton.transform, "down");
+            yield return new WaitUntil(() => demandCompleted || demandDeferred);
+            uiHighlight.RemoveHighlight();
+            demendUI.CloseDemandOverview();
+        }
+
+        // Step 26a – Während des Pendelausschlags erklärt Euphemia, warum Holz fehlen würde.
+        {
+            uiHighlight.HighlightUI(barometerTrack, "down", false, barometer.Indicator);
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[32];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            yield return new WaitUntil(() => barometerFinished || !barometer.IsMoving);
+            uiHighlight.RemoveHighlight();
+        }
+
+        // Step 27 – Der General verlangt Flachs. Danach erscheint die dritte Forderung.
+        {
+            yield return animateCharacter.StartFadeIn(General, "right");
+            onDialogueWasPressed = false;
+            speechBubbleGenText.text = generalTexts[3];
+            speechBubbleGen.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleGen.SetActive(false);
+            yield return animateCharacter.StartFadeOut(General, "right");
+            demendManger.TriggerTutorialDemand(flaxDemand);
+            yield return new WaitForSecondsRealtime(previewSeconds);
+            demendUI.ClosePopUp();
+        }
+
+        // Step 28 – Mit dem rechten Wischsymbol zum Flachssegment wechseln.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            weiterButton.gameObject.SetActive(false);
+            speechBubbleEuphText.text = euphemiaTexts[23];
+            speechBubbleEuph.SetActive(true);
+
+            swipeRight.SetActive(true);
+            while (rotation.currentSegment.grid != flachsArea.Grid)
+            {
+                rotatedSegment = null;
+                AllowSwipe(1);
+                yield return new WaitUntil(() => rotatedSegment != null);
+            }
+            BlockInput();
+            swipeRight.SetActive(false);
+            speechBubbleEuph.SetActive(false);
+            weiterButton.gameObject.SetActive(true);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+        }
+
+        // Step 29 – Das Flachsfeld auswählen und bauen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[24];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            // Hammer und anschließend das Gebäude auswählen.
+            buildingMenuOpened = false;
+            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            yield return new WaitUntil(() => buildingMenuOpened);
+            uiHighlight.RemoveHighlight();
+
+            selectedBuilding = null;
+            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+            uiHighlight.RemoveHighlight();
+            buildingUI.BuildingFinished();
+
+            restriction.RestrictBuilding(flachsArea);
+            placedBuilding = null;
+            while (placedBuilding == null)
+            {
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+
+                // Nach einem Abbruch dasselbe Gebäude erneut anbieten.
+                if (buildingCancelled)
+                {
+                    buildingUI.OnBuildingButtonClicked();
+                    selectedBuilding = null;
+                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                    uiHighlight.RemoveHighlight();
+                    buildingUI.BuildingFinished();
+                }
+            }
+
+            flaxField = placedBuilding.GetComponent<TransportTarget>();
+        }
+
+        // Step 30 – Feld, Hof und Stadt verbinden. Alle drei Wagen bleiben zugewiesen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[25];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            TransportNetwork network = rotation.currentSegment.GetComponent<TransportNetwork>();
+            while (!network.reachableTargets.Contains(flaxField))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(flaxFieldConnection.position);
+                worldHighlight.HighlightingWorldObject(flaxFarmConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+            TransportTarget city = rotation.currentSegment.GetComponent<TransportNetwork>().CityTarget;
+
+            while (!network.reachableTargets.Contains(city))
+            {
+                buildingUI.OnBuildingButtonClicked();
+                selectedBuilding = null;
+                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
+                uiHighlight.RemoveHighlight();
+                buildingUI.BuildingFinished();
+
+                worldHighlight.HighlightingWorldObject(flaxFarmConnection.position);
+                worldHighlight.HighlightingWorldObject(flaxCityConnection.position);
+                placedBuilding = null;
+                buildingCancelled = false;
+                AllowBuilding();
+                yield return new WaitUntil(() => placedBuilding != null || buildingCancelled);
+                BlockInput();
+                worldHighlight.RemoveHighlight();
+            }
+        }
+
+        // Step 31 – Für Flachs um Aufschub bitten. Die Forderung bleibt offen.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[26];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+
+            demandOverviewOpened = false;
+            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            yield return new WaitUntil(() => demandOverviewOpened);
+            uiHighlight.RemoveHighlight();
+
+            demandCompleted = false;
+            demandDeferred = false;
+            barometerFinished = false;
+            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.DeferralButton.transform, "down");
+            yield return new WaitUntil(() => demandCompleted || demandDeferred);
+            uiHighlight.RemoveHighlight();
+            demendUI.CloseDemandOverview();
+            yield return new WaitUntil(() => barometerFinished || !barometer.IsMoving);
+        }
+
+        // Step 32 – Euphemia verabschiedet sich. Die normale Steuerung und Rundenzählung für Forderungen starten.
+        {
+            yield return animateCharacter.StartFadeIn(euphemia, "left");
+            onDialogueWasPressed = false;
+            speechBubbleEuphText.text = euphemiaTexts[27];
+            speechBubbleEuph.SetActive(true);
+            yield return new WaitUntil(() => onDialogueWasPressed);
+            speechBubbleEuph.SetActive(false);
+            yield return animateCharacter.StartFadeOut(euphemia, "left");
+            demendManger.EndTutorial();
+            UnblockInput();
         }
     }
 
+    // Beide Weiter-Buttons melden den Tipp über dieselbe Variable.
+    // In RunTutorial() bei jeder neuen Sprechblase zurücksetzen und auf Weiter warten.
+    // onDialogueWasPressed = false;
+    // speechBubbleEuphText.text = euphemiaTexts[0];
+    // yield return new WaitUntil(() => onDialogueWasPressed);
     private void ContinueDialogue()
     {
-        if (steps <= TutorialSteps.FourthStep &&
-            speechBubbleEuphText.TryGetComponent<TMPEffects.Components.TMPWriter>(out var writer) && writer.IsWriting)
+        TMP_Text currentText = speechBubbleEuph.activeInHierarchy ? speechBubbleEuphText : speechBubbleGenText;
+
+        // Während der Text noch erscheint, keinen Dialog überspringen.
+        if (currentText.TryGetComponent<TMPWriter>(out var writer) && writer.IsWriting)
+        {
             return;
+        }
 
         onDialogueWasPressed = true;
     }
 
-    private void EndIntro()
-    {
-        introActive = false;
-        if (stepLabel) Destroy(stepLabel.transform.parent.gameObject);
-        expectedTarget = null;
-        expectedStorage = null;
-        buildingUI.OnBuildingMenueOpened -= MenuOpened;
-        placement.OnBuildingPlaced -= BuildingPlaced;
-        roundManager.OnRoundEnded -= RoundEnded;
-        storageUI.OnStorageOpened -= StorageOpened;
-        inputManager.TutorialSwipeDirection = 0;
-        weiterButton.onClick.RemoveListener(ContinueDialogue);
-        weiterButtonGeneral.onClick.RemoveListener(ContinueDialogue);
-        inputBlocker.raycastTarget = false;
-        inputManager.GameplayInputBlocked = false;
-    }
-
     private void OnDisable()
     {
-        if (!introActive) return;
-
         StopAllCoroutines();
-        EndIntro();
-        uiHighlight.RemoveHighlight();
-        worldHighlight.RemoveHighlight();
-        restriction.RemoveRestriction();
-        weiterButton.gameObject.SetActive(true);
-        speechBubbleEuph.SetActive(false);
-        speechBubbleGen.SetActive(false);
-        euphemia.gameObject.SetActive(false);
-        General.gameObject.SetActive(false);
+        demendManger.EndTutorial();
+        if (inputBlocker.raycastTarget)
+        {
+            worldHighlight.RemoveHighlight();
+            restriction.RemoveRestriction();
+            swipeLeft.SetActive(false);
+            swipeRight.SetActive(false);
+            UnblockInput();
+        }
+
+        weiterButton.onClick.RemoveListener(ContinueDialogue);
+        weiterButtonGeneral.onClick.RemoveListener(ContinueDialogue);
+
+        buildingUI.OnBuildingMenueOpened -= BuildingMenuOpened;
+        buildingUI.OnBuildingSelected -= BuildingSelected;
+        placement.OnBuildingPlaced -= BuildingPlaced;
+        placement.OnBreakUpBuilding -= BuildingCancelled;
+        rotation.OnSegmentRotated -= SegmentRotated;
+        storageUI.OnStorageOpened -= StorageOpened;
+        targetSelection.OnTargetSelectionStarted -= TargetSelectionStarted;
+        cartManager.OnCartAssigned -= CartAssigned;
+        cartManager.OnAssignmentChanged -= AssignmentChanged;
+        buildingUI.OnNextRoundPressed -= NextRoundPressed;
+        roundManager.OnRoundEnded -= RoundEnded;
+        demendUI.OnDemandClosed -= DemandClosed;
+        demendUI.OnDemandOverviewOpend -= DemandOverviewOpened;
+        demendManger.OnDemandCompleted -= DemandCompleted;
+        demendManger.OnDemandDeferred -= DemandDeferred;
+        barometer.OnBarometerFinished -= BarometerFinished;
     }
 }

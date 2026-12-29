@@ -19,6 +19,7 @@ public class InputManager : MonoBehaviour
     public event Action<Vector2> OnTap;
 
     public bool GameplayInputBlocked { get; set; }
+    public bool AllowBuilding { get; set; }
     public int TutorialSwipeDirection { get; set; }
 
     [SerializeField] private float swipeRange = 120f;
@@ -32,7 +33,7 @@ public class InputManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (GameplayInputBlocked && TutorialSwipeDirection == 0) return;
+        if (GameplayInputBlocked && !AllowBuilding && TutorialSwipeDirection == 0) return;
 
         foreach (var touch in Touch.activeTouches)
         {
@@ -56,6 +57,9 @@ public class InputManager : MonoBehaviour
 
                 case TouchPhase.Ended:
                     OnFingerEnded?.Invoke(TrackFingerEndPosition(touch));
+
+                    // Beim Bauen nur die Fingerbewegung weitergeben, keinen Tipp oder Wisch.
+                    if (GameplayInputBlocked) break;
 
                     if (touch.isTap == true && IsPointerOverUI(touch.screenPosition) == false)
                     {

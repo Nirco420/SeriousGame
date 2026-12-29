@@ -1,14 +1,12 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class DemendManger : MonoBehaviour
 {
     public event Action<DemandData, int> OnDemandDisplayRequested;
     public event Action OnDemandCompleted;
+    public event Action OnDemandDeferred;
 
     [SerializeField] private List<DemandData> demands = new List<DemandData>();
     [SerializeField] private MainStorrage mainStorrage;
@@ -18,24 +16,59 @@ public class DemendManger : MonoBehaviour
     private int dueRound;
     private int latestRound;
 
-    public void TriggerDemand(DemandData demand, int currentRound) //Erhält die aktuelle Forderung, berechnet die Deadline und setzt dann den Index hoch.
+    private bool tutorialActive;
+    private int tutorialEndRound;
+
+    public void StartTutorial()
     {
-        if (currentDemend != null)
+        tutorialActive = true;
+    }
+
+    public void EndTutorial()
+    {
+        if (tutorialActive == false)
         {
             return;
         }
 
+        tutorialActive = false;
+        tutorialEndRound = latestRound;
+    }
+
+    // Tutorialforderungen werden direkt im TutorialProcess aufgerufen.
+    public void TriggerTutorialDemand(DemandData demand)
+    {
+        if (tutorialActive == false || currentDemend != null)
+        {
+            return;
+        }
+
+        ShowDemand(demand, latestRound);
+    }
+
+    public void TriggerDemand(DemandData demand, int currentRound)
+    {
+        if (tutorialActive || currentDemend != null)
+        {
+            return;
+        }
+
+        nextDemandIndex++;
+        ShowDemand(demand, currentRound);
+    }
+
+    private void ShowDemand(DemandData demand, int currentRound)
+    {
         currentDemend = demand;
         dueRound = currentRound + demand.deadline;
-        nextDemandIndex++;
-
         OnDemandDisplayRequested?.Invoke(demand, currentRound);
     }
 
-    public void CheckDemandsForRound(int currentRound) //Prüfen ob schoon eine Forderung aktiv und ob in der Liste noch eine ist. Wenn ja Demand Triggern
+    public void CheckDemandsForRound(int currentRound)
     {
         latestRound = currentRound;
 
+        // Die Frist einer offenen Forderung läuft auch nach dem Tutorial weiter.
         if (currentDemend != null)
         {
             if (currentRound >= dueRound)
@@ -47,19 +80,24 @@ public class DemendManger : MonoBehaviour
             return;
         }
 
-        if (nextDemandIndex >= demands.Count)
+        CheckNextDemand();
+    }
+
+    private void CheckNextDemand()
+    {
+        if (tutorialActive || nextDemandIndex >= demands.Count)
         {
             return;
         }
 
+        // Nur für den Startzeitpunkt der normalen Forderungen ab Tutorialende zählen.
+        int roundsAfterTutorial = latestRound - tutorialEndRound;
         DemandData nextDemand = demands[nextDemandIndex];
 
-        if (currentRound < nextDemand.triggerRound)
+        if (roundsAfterTutorial >= nextDemand.triggerRound)
         {
-            return;
+            TriggerDemand(nextDemand, latestRound);
         }
-
-        TriggerDemand(nextDemand, currentRound);
     }
 
     public void GiveAll()
@@ -92,6 +130,7 @@ public class DemendManger : MonoBehaviour
 
         dueRound += currentDemend.deferralPeriod;
         barometerManager.ChangeValue(currentDemend.changeInDeferalInValue);
+        OnDemandDeferred?.Invoke();
     }
 
     public bool HasActiveDemand()
@@ -113,6 +152,12 @@ public class DemendManger : MonoBehaviour
     {
         currentDemend = null;
         OnDemandCompleted?.Invoke();
+
+        // War der Platz noch durch Flachs belegt, die erste fällige Forderung sofort anzeigen.
+        if (nextDemandIndex == 0)
+        {
+            CheckNextDemand();
+        }
     }
 
     public int GetRemainingRounds()
