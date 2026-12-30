@@ -1,117 +1,90 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using System.Collections.Generic;
 
 public class UiHighlight : MonoBehaviour
 {
     [SerializeField] private GameObject darkPanel;
     [SerializeField] private RectTransform parentCanvas;
     [SerializeField] private RectTransform highlightingArrowPrefab;
-    [SerializeField] private float duration;
+    [SerializeField] float duration;
     [SerializeField] private float range;
     [SerializeField] private float distance = 5f;
+    [SerializeField] private RectTransform swipeLeft;
+    [SerializeField] private RectTransform swipeRight;
 
-    private class Highlight
+    private RectTransform currentUIElement;
+    private Canvas highlightCanvas;
+    private GraphicRaycaster highlightRayCaster;
+    private RectTransform highlightingArrow;
+
+    private RectTransform[] uiElements;
+    private List <GameObject> arrows = new List<GameObject>();
+    private List<Component> components = new List<Component>();
+
+    public void HighlightUI(string highlightTarget, string direction)
     {
-        public RectTransform arrow;
-        public Canvas canvas;
-        public bool canvasAdded;
-        public bool oldOverrideSorting;
-        public int oldSortingOrder;
-        public GraphicRaycaster addedRaycaster;
-        public GraphicRaycaster disabledRaycaster;
-    }
+        uiElements = parentCanvas.GetComponentsInChildren<RectTransform>(true);
 
-    private List<Highlight> highlights = new List<Highlight>();
-
-    public void HighlightUI(string highlightTarget, string direction, bool allowClick = true)
-    {
-        foreach (RectTransform element in parentCanvas.GetComponentsInChildren<RectTransform>(true))
+        foreach (RectTransform element in uiElements)
         {
-            if (element.name == highlightTarget)
+            if (element.gameObject.name == highlightTarget)
             {
-                HighlightUI(element, direction, allowClick);
-                return;
+                darkPanel.SetActive(true);
+                currentUIElement = element;
+
+                if(currentUIElement.GetComponent<Canvas>() == null)
+                {
+                    highlightCanvas = currentUIElement.gameObject.AddComponent<Canvas>();
+                    components.Add(highlightCanvas);
+
+                    if(currentUIElement.GetComponent<GraphicRaycaster>() == null)
+                    {
+                        highlightRayCaster = currentUIElement.gameObject.AddComponent<GraphicRaycaster>();
+                        components.Add(highlightRayCaster);
+                    }
+                }
+
+                switch (direction)
+                {
+                    case "left":
+                        highlightingArrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 90f)), currentUIElement);
+                        SetArrowPosition(Vector2.left);
+                        highlightingArrow.DOAnchorPosX(highlightingArrow.anchoredPosition.x - range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+                        arrows.Add(highlightingArrow.gameObject);
+                        break;
+
+                    case "right":
+                        highlightingArrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, -90f)), currentUIElement);
+                        SetArrowPosition(Vector2.right);
+                        highlightingArrow.DOAnchorPosX(highlightingArrow.anchoredPosition.x + range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+                        arrows.Add(highlightingArrow.gameObject);
+                        break;
+
+                    case "up":
+                        highlightingArrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 0f)), currentUIElement);
+                        SetArrowPosition(Vector2.up);
+                        highlightingArrow.DOAnchorPosY(highlightingArrow.anchoredPosition.y + range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+                        arrows.Add(highlightingArrow.gameObject);
+                        break;
+
+                    case "down":
+                        highlightingArrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 180f)), currentUIElement);
+                        SetArrowPosition(Vector2.down);
+                        highlightingArrow.DOAnchorPosY(highlightingArrow.anchoredPosition.y - range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+                        arrows.Add(highlightingArrow.gameObject);
+                        break;
+                }
+
+                highlightCanvas.overrideSorting = true;
+                highlightCanvas.sortingOrder = 100;
+                break;
             }
         }
     }
 
-    // Bei mehrfach vorhandenen Buttons direkt die Referenz verwenden.
-    public void HighlightUI(RectTransform element, string direction, bool allowClick = true, RectTransform arrowTarget = null)
-    {
-        RectTransform currentUIElement = arrowTarget != null ? arrowTarget : element;
-        Highlight highlight = BringToFront(element.gameObject, allowClick);
-        darkPanel.SetActive(true);
-
-        switch (direction)
-        {
-            case "left":
-                highlight.arrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 90f)), currentUIElement);
-                SetArrowPosition(highlight.arrow, Vector2.left);
-                highlight.arrow.DOAnchorPosX(highlight.arrow.anchoredPosition.x - range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(highlight.arrow.gameObject);
-                break;
-
-            case "right":
-                highlight.arrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, -90f)), currentUIElement);
-                SetArrowPosition(highlight.arrow, Vector2.right);
-                highlight.arrow.DOAnchorPosX(highlight.arrow.anchoredPosition.x + range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(highlight.arrow.gameObject);
-                break;
-
-            case "up":
-                highlight.arrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 0f)), currentUIElement);
-                SetArrowPosition(highlight.arrow, Vector2.up);
-                highlight.arrow.DOAnchorPosY(highlight.arrow.anchoredPosition.y + range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(highlight.arrow.gameObject);
-                break;
-
-            case "down":
-                highlight.arrow = Instantiate(highlightingArrowPrefab, currentUIElement.position, Quaternion.Euler(new Vector3(0f, 0f, 180f)), currentUIElement);
-                SetArrowPosition(highlight.arrow, Vector2.down);
-                highlight.arrow.DOAnchorPosY(highlight.arrow.anchoredPosition.y - range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine).SetLink(highlight.arrow.gameObject);
-                break;
-        }
-    }
-
-    // Platzierungsbuttons ohne Pfeil und ohne Abdunklung freigeben.
-    public void AllowPanel(GameObject panel)
-    {
-        BringToFront(panel, true);
-    }
-
-    private Highlight BringToFront(GameObject element, bool allowClick)
-    {
-        Highlight highlight = new Highlight();
-        highlight.canvas = element.GetComponent<Canvas>();
-
-        if (highlight.canvas == null)
-        {
-            highlight.canvas = element.AddComponent<Canvas>();
-            highlight.canvasAdded = true;
-        }
-        else
-        {
-            highlight.oldOverrideSorting = highlight.canvas.overrideSorting;
-            highlight.oldSortingOrder = highlight.canvas.sortingOrder;
-        }
-
-        GraphicRaycaster raycaster = element.GetComponent<GraphicRaycaster>();
-        if (allowClick && raycaster == null)
-        {
-            highlight.addedRaycaster = element.AddComponent<GraphicRaycaster>();
-        }
-        else if (!allowClick && raycaster != null && raycaster.enabled)
-        {
-            highlight.disabledRaycaster = raycaster;
-            raycaster.enabled = false;
-        }
-
-        highlight.canvas.overrideSorting = true;
-        highlight.canvas.sortingOrder = 100;
-        highlights.Add(highlight);
-        return highlight;
-    }
-
-    private void SetArrowPosition(RectTransform highlightingArrow, Vector2 direction)
+    private void SetArrowPosition(Vector2 direction)
     {
         Vector2 anchor = new Vector2(0.5f, 0.5f) + direction * 0.5f;
 
@@ -126,40 +99,38 @@ public class UiHighlight : MonoBehaviour
 
     public void RemoveHighlight()
     {
-        // Rückwärts aufräumen, falls dasselbe Element mehrfach markiert wurde.
-        for (int i = highlights.Count - 1; i >= 0; i--)
+        for (int i = components.Count - 1; i >= 0; i--)
         {
-            Highlight highlight = highlights[i];
+            Destroy(components[i]);
+        }
+        components.Clear();
 
-            if (highlight.arrow != null)
+        if (highlightingArrow != null)
+        {
+            foreach(GameObject arrow in arrows)
             {
-                highlight.arrow.DOKill();
-                Destroy(highlight.arrow.gameObject);
+                highlightingArrow.DOKill();
+                Destroy(arrow);
             }
-
-            if (highlight.addedRaycaster != null)
-            {
-                highlight.addedRaycaster.enabled = false;
-                Destroy(highlight.addedRaycaster);
-            }
-
-            if (highlight.disabledRaycaster != null)
-            {
-                highlight.disabledRaycaster.enabled = true;
-            }
-
-            if (highlight.canvasAdded)
-            {
-                Destroy(highlight.canvas);
-            }
-            else if (highlight.canvas != null)
-            {
-                highlight.canvas.overrideSorting = highlight.oldOverrideSorting;
-                highlight.canvas.sortingOrder = highlight.oldSortingOrder;
-            }
+            arrows.Clear();
         }
 
-        highlights.Clear();
+        currentUIElement = null;
         darkPanel.SetActive(false);
+    }
+
+    public void SwipeAnimate(string direction)
+    {
+        if (direction == "left")
+        {
+            swipeLeft.gameObject.SetActive(true);
+            swipeLeft.DOAnchorPosX(swipeLeft.anchoredPosition.x - range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+        }
+
+        else if (direction == "right") 
+        {
+            swipeRight.gameObject.SetActive(true);
+            swipeRight.DOAnchorPosX(swipeLeft.anchoredPosition.x + range, duration, false).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+        }
     }
 }

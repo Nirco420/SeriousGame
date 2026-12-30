@@ -13,8 +13,6 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     [SerializeField] private List<string> generalTexts = new List<string>();
 
     [Header("Tutorial UI")]
-    [SerializeField] private GameObject swipeLeft;
-    [SerializeField] private GameObject swipeRight;
     [SerializeField] private Button hammerButton;
     [SerializeField] private Button resourceButton;
     [SerializeField] private Button roadButton;
@@ -66,6 +64,8 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     [SerializeField] private InputManager inputManager;
     [SerializeField] private Image inputBlocker;
     [SerializeField] private GameObject placementPanel;
+    private Canvas placementCanvas;
+    private GraphicRaycaster placementRaycaster;
     [SerializeField] private Camera mainCamera;
 
     private SegmentStorage allowedStorage;
@@ -292,12 +292,19 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     // Am Anfang von RunTutorial() und nach jeder erlaubten Aktion wieder sperren.
     // BlockInput();
     // uiHighlight.HighlightUI("Building Buttton", "up"); // Der Hammer bleibt anklickbar.
-    // uiHighlight.HighlightUI("Wood", "down", false);   // Holz nur anzeigen.
+    // uiHighlight.HighlightUI("Wood", "down");   // Holz hervorheben.
     private void BlockInput()
     {
         inputBlocker.raycastTarget = true;
         inputManager.GameplayInputBlocked = true;
         inputManager.AllowBuilding = false;
+
+        if (placementCanvas != null)
+        {
+            Destroy(placementRaycaster);
+            Destroy(placementCanvas);
+        }
+
         inputManager.TutorialSwipeDirection = 0;
         allowedStorage = null;
         allowedTarget = null;
@@ -323,7 +330,12 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
     {
         BlockInput();
         inputManager.AllowBuilding = true;
-        uiHighlight.AllowPanel(placementPanel);
+
+        // Die Platzierungsbuttons ohne Pfeil vor die Eingabesperre holen.
+        placementCanvas = placementPanel.AddComponent<Canvas>();
+        placementCanvas.overrideSorting = true;
+        placementCanvas.sortingOrder = 100;
+        placementRaycaster = placementPanel.AddComponent<GraphicRaycaster>();
     }
 
     // Nur in eine Richtung wischen. 1 = rechts, -1 = links.
@@ -412,9 +424,9 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             yield return new WaitUntil(() => onDialogueWasPressed);
             speechBubbleEuph.SetActive(false);
             yield return animateCharacter.StartFadeOut(euphemia, "left");
-            uiHighlight.HighlightUI("Wheed", "down", false);
-            uiHighlight.HighlightUI("Wood", "down", false);
-            uiHighlight.HighlightUI("Flachs", "down", false);
+            uiHighlight.HighlightUI("Wheed", "down");
+            uiHighlight.HighlightUI("Wood", "down");
+            uiHighlight.HighlightUI("Flachs", "down");
             yield return new WaitForSecondsRealtime(1.7f);
             uiHighlight.RemoveHighlight();
         }
@@ -474,12 +486,12 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             // Hammer und anschließend das Gebäude auswählen.
             buildingMenuOpened = false;
-            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            uiHighlight.HighlightUI("Building Buttton", "up");
             yield return new WaitUntil(() => buildingMenuOpened);
             uiHighlight.RemoveHighlight();
 
             selectedBuilding = null;
-            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            uiHighlight.HighlightUI(resourceButton.name, "up");
             yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
             uiHighlight.RemoveHighlight();
             buildingUI.BuildingFinished();
@@ -509,7 +521,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 {
                     buildingUI.OnBuildingButtonClicked();
                     selectedBuilding = null;
-                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    uiHighlight.HighlightUI(resourceButton.name, "up");
                     yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                     uiHighlight.RemoveHighlight();
                     buildingUI.BuildingFinished();
@@ -541,7 +553,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -559,7 +571,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 11 – Beim Erklären der Baukosten den Holzvorrat zeigen.
         {
-            uiHighlight.HighlightUI("Wood", "down", false);
+            uiHighlight.HighlightUI("Wood", "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[8];
@@ -572,8 +584,9 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
         {
             weiterButton.gameObject.SetActive(false);
             speechBubbleEuphText.text = euphemiaTexts[9];
+            speechBubbleEuph.SetActive(false);
 
-            swipeRight.SetActive(true);
+            uiHighlight.SwipeAnimate("right");
             while (rotation.currentSegment.grid != woodArea.Grid)
             {
                 rotatedSegment = null;
@@ -581,7 +594,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 yield return new WaitUntil(() => rotatedSegment != null);
             }
             BlockInput();
-            swipeRight.SetActive(false);
+            uiHighlight.SwipeAnimate("right");
             speechBubbleEuph.SetActive(false);
             weiterButton.gameObject.SetActive(true);
             yield return animateCharacter.StartFadeOut(euphemia, "left");
@@ -599,12 +612,12 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             // Hammer und anschließend das Gebäude auswählen.
             buildingMenuOpened = false;
-            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            uiHighlight.HighlightUI(hammerButton.name, "up");
             yield return new WaitUntil(() => buildingMenuOpened);
             uiHighlight.RemoveHighlight();
 
             selectedBuilding = null;
-            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            uiHighlight.HighlightUI(resourceButton.name, "up");
             yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
             uiHighlight.RemoveHighlight();
             buildingUI.BuildingFinished();
@@ -623,7 +636,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 {
                     buildingUI.OnBuildingButtonClicked();
                     selectedBuilding = null;
-                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    uiHighlight.HighlightUI(resourceButton.name, "up");
                     yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                     uiHighlight.RemoveHighlight();
                     buildingUI.BuildingFinished();
@@ -648,7 +661,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -686,14 +699,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             if (storage.HasAssignment(1))
             {
                 changedStorage = null;
-                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                uiHighlight.HighlightUI(firstCart.name, "up");
                 yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
                 uiHighlight.RemoveHighlight();
                 yield return null;
             }
 
             selectionStorage = null;
-            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            uiHighlight.HighlightUI(firstCart.name, "up");
             yield return new WaitUntil(() => selectionStorage == storage);
 
             cartAssignment = null;
@@ -712,7 +725,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             speechBubbleEuphText.text = euphemiaTexts[13];
             speechBubbleEuph.SetActive(true);
 
-            swipeLeft.SetActive(true);
+            uiHighlight.SwipeAnimate("left");
             while (rotation.currentSegment.grid != wheedArea.Grid)
             {
                 rotatedSegment = null;
@@ -720,7 +733,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 yield return new WaitUntil(() => rotatedSegment != null);
             }
             BlockInput();
-            swipeLeft.SetActive(false);
+            uiHighlight.SwipeAnimate("left");
             speechBubbleEuph.SetActive(false);
             weiterButton.gameObject.SetActive(true);
             yield return animateCharacter.StartFadeOut(euphemia, "left");
@@ -737,14 +750,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             if (storage.HasAssignment(1))
             {
                 changedStorage = null;
-                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                uiHighlight.HighlightUI(firstCart.name, "up");
                 yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
                 uiHighlight.RemoveHighlight();
                 yield return null;
             }
 
             selectionStorage = null;
-            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            uiHighlight.HighlightUI(firstCart.name, "up");
             yield return new WaitUntil(() => selectionStorage == storage);
 
             cartAssignment = null;
@@ -758,7 +771,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 16a – Euphemia erklärt die verfügbaren und gesamten Wagen.
         {
-            uiHighlight.HighlightUI(availableCartsDisplay, "down", false);
+            uiHighlight.HighlightUI(availableCartsDisplay.name, "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[33];
@@ -777,7 +790,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             int nextRound = roundManager.currentRound + 1;
             nextRoundPressed = false;
-            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            uiHighlight.HighlightUI(endRoundButton.name, "up");
             yield return new WaitUntil(() => nextRoundPressed);
             uiHighlight.RemoveHighlight();
             yield return new WaitUntil(() => completedRound >= nextRound);
@@ -785,8 +798,8 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 18 – Die erste Lieferung von Weizen und Holz zeigen.
         {
-            uiHighlight.HighlightUI("Wheed", "down", false);
-            uiHighlight.HighlightUI("Wood", "down", false);
+            uiHighlight.HighlightUI("Wheed", "down");
+            uiHighlight.HighlightUI("Wood", "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[15];
@@ -820,7 +833,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -858,14 +871,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             if (storage.HasAssignment(2))
             {
                 changedStorage = null;
-                uiHighlight.HighlightUI((RectTransform)storageUI.SecondCart.transform, "up");
+                uiHighlight.HighlightUI(storageUI.SecondCart.name, "up");
                 yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(2));
                 uiHighlight.RemoveHighlight();
                 yield return null;
             }
 
             selectionStorage = null;
-            uiHighlight.HighlightUI((RectTransform)storageUI.SecondCart.transform, "up");
+            uiHighlight.HighlightUI(storageUI.SecondCart.name, "up");
             yield return new WaitUntil(() => selectionStorage == storage);
 
             cartAssignment = null;
@@ -876,7 +889,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             BlockInput();
             storageUI.CloseUI();
 
-            swipeRight.SetActive(true);
+            uiHighlight.SwipeAnimate("right");
             while (rotation.currentSegment.grid != woodArea.Grid)
             {
                 rotatedSegment = null;
@@ -884,7 +897,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 yield return new WaitUntil(() => rotatedSegment != null);
             }
             BlockInput();
-            swipeRight.SetActive(false);
+            uiHighlight.SwipeAnimate("right");
         }
 
         // Step 21b – Den Waldhof mit der Stadt verbinden.
@@ -903,7 +916,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -941,14 +954,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             if (storage.HasAssignment(1))
             {
                 changedStorage = null;
-                uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+                uiHighlight.HighlightUI(firstCart.name, "up");
                 yield return new WaitUntil(() => changedStorage == storage && !storage.HasAssignment(1));
                 uiHighlight.RemoveHighlight();
                 yield return null;
             }
 
             selectionStorage = null;
-            uiHighlight.HighlightUI((RectTransform)firstCart.transform, "up");
+            uiHighlight.HighlightUI(firstCart.name, "up");
             yield return new WaitUntil(() => selectionStorage == storage);
 
             cartAssignment = null;
@@ -972,7 +985,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             int nextRound = roundManager.currentRound + 1;
             nextRoundPressed = false;
-            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            uiHighlight.HighlightUI(endRoundButton.name, "up");
             yield return new WaitUntil(() => nextRoundPressed);
             uiHighlight.RemoveHighlight();
             yield return new WaitUntil(() => completedRound >= nextRound);
@@ -989,14 +1002,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             yield return animateCharacter.StartFadeOut(euphemia, "left");
 
             demandOverviewOpened = false;
-            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            uiHighlight.HighlightUI(demandButton.name, "left");
             yield return new WaitUntil(() => demandOverviewOpened);
             uiHighlight.RemoveHighlight();
 
             demandCompleted = false;
             demandDeferred = false;
             barometerFinished = false;
-            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.GiveAllButton.transform, "down");
+            uiHighlight.HighlightUI(demendUI.ActiveEntry.GiveAllButton.name, "down");
             yield return new WaitUntil(() => demandCompleted || demandDeferred);
             uiHighlight.RemoveHighlight();
             demendUI.CloseDemandOverview();
@@ -1004,7 +1017,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 23 – Euphemia erklärt die Folgen am Pendel.
         {
-            uiHighlight.HighlightUI(barometerTrack, "down", false, barometer.Indicator);
+            uiHighlight.HighlightUI(barometerTrack.name, "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[20];
@@ -1028,7 +1041,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             int nextRound = roundManager.currentRound + 1;
             nextRoundPressed = false;
-            uiHighlight.HighlightUI((RectTransform)endRoundButton.transform, "up");
+            uiHighlight.HighlightUI(endRoundButton.name, "up");
             yield return new WaitUntil(() => nextRoundPressed);
             uiHighlight.RemoveHighlight();
             yield return new WaitUntil(() => completedRound >= nextRound);
@@ -1046,7 +1059,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 26 – Holz zeigen und bei der zweiten Forderung die Hälfte geben.
         {
-            uiHighlight.HighlightUI("Wood", "down", false);
+            uiHighlight.HighlightUI("Wood", "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[22];
@@ -1057,14 +1070,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             uiHighlight.RemoveHighlight();
 
             demandOverviewOpened = false;
-            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            uiHighlight.HighlightUI(demandButton.name, "left");
             yield return new WaitUntil(() => demandOverviewOpened);
             uiHighlight.RemoveHighlight();
 
             demandCompleted = false;
             demandDeferred = false;
             barometerFinished = false;
-            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.GiveHalfButton.transform, "down");
+            uiHighlight.HighlightUI(demendUI.ActiveEntry.GiveHalfButton.name, "down");
             yield return new WaitUntil(() => demandCompleted || demandDeferred);
             uiHighlight.RemoveHighlight();
             demendUI.CloseDemandOverview();
@@ -1072,7 +1085,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
         // Step 26a – Während des Pendelausschlags erklärt Euphemia, warum Holz fehlen würde.
         {
-            uiHighlight.HighlightUI(barometerTrack, "down", false, barometer.Indicator);
+            uiHighlight.HighlightUI(barometerTrack.name, "down");
             yield return animateCharacter.StartFadeIn(euphemia, "left");
             onDialogueWasPressed = false;
             speechBubbleEuphText.text = euphemiaTexts[32];
@@ -1105,7 +1118,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             speechBubbleEuphText.text = euphemiaTexts[23];
             speechBubbleEuph.SetActive(true);
 
-            swipeRight.SetActive(true);
+            uiHighlight.SwipeAnimate("right");
             while (rotation.currentSegment.grid != flachsArea.Grid)
             {
                 rotatedSegment = null;
@@ -1113,7 +1126,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 yield return new WaitUntil(() => rotatedSegment != null);
             }
             BlockInput();
-            swipeRight.SetActive(false);
+            uiHighlight.SwipeAnimate("right");
             speechBubbleEuph.SetActive(false);
             weiterButton.gameObject.SetActive(true);
             yield return animateCharacter.StartFadeOut(euphemia, "left");
@@ -1131,12 +1144,12 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
 
             // Hammer und anschließend das Gebäude auswählen.
             buildingMenuOpened = false;
-            uiHighlight.HighlightUI((RectTransform)hammerButton.transform, "up");
+            uiHighlight.HighlightUI(hammerButton.name, "up");
             yield return new WaitUntil(() => buildingMenuOpened);
             uiHighlight.RemoveHighlight();
 
             selectedBuilding = null;
-            uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+            uiHighlight.HighlightUI(resourceButton.name, "up");
             yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
             uiHighlight.RemoveHighlight();
             buildingUI.BuildingFinished();
@@ -1155,7 +1168,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
                 {
                     buildingUI.OnBuildingButtonClicked();
                     selectedBuilding = null;
-                    uiHighlight.HighlightUI((RectTransform)resourceButton.transform, "up");
+                    uiHighlight.HighlightUI(resourceButton.name, "up");
                     yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                     uiHighlight.RemoveHighlight();
                     buildingUI.BuildingFinished();
@@ -1180,7 +1193,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -1200,7 +1213,7 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             {
                 buildingUI.OnBuildingButtonClicked();
                 selectedBuilding = null;
-                uiHighlight.HighlightUI((RectTransform)roadButton.transform, "up");
+                uiHighlight.HighlightUI(roadButton.name, "up");
                 yield return new WaitUntil(() => selectedBuilding != null && placement.isPlacing);
                 uiHighlight.RemoveHighlight();
                 buildingUI.BuildingFinished();
@@ -1227,14 +1240,14 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
             yield return animateCharacter.StartFadeOut(euphemia, "left");
 
             demandOverviewOpened = false;
-            uiHighlight.HighlightUI((RectTransform)demandButton.transform, "left");
+            uiHighlight.HighlightUI(demandButton.name, "left");
             yield return new WaitUntil(() => demandOverviewOpened);
             uiHighlight.RemoveHighlight();
 
             demandCompleted = false;
             demandDeferred = false;
             barometerFinished = false;
-            uiHighlight.HighlightUI((RectTransform)demendUI.ActiveEntry.DeferralButton.transform, "down");
+            uiHighlight.HighlightUI(demendUI.ActiveEntry.DeferralButton.name, "down");
             yield return new WaitUntil(() => demandCompleted || demandDeferred);
             uiHighlight.RemoveHighlight();
             demendUI.CloseDemandOverview();
@@ -1281,8 +1294,6 @@ public class TutorialProcess : MonoBehaviour, IPointerClickHandler
         {
             worldHighlight.RemoveHighlight();
             restriction.RemoveRestriction();
-            swipeLeft.SetActive(false);
-            swipeRight.SetActive(false);
             UnblockInput();
         }
 
